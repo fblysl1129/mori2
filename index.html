@@ -300,6 +300,7 @@ body.sheeton #snews{padding:5px 14px!important;border-top:1px solid var(--line)}
 .fgh{display:flex;align-items:center;gap:10px;margin:12px 0 8px;font-size:15px}.wpt{margin-bottom:8px}.wpt button{min-height:36px;font-size:14px}.wpa{display:flex!important;align-items:center;justify-content:space-between;width:100%;min-height:42px;margin-bottom:9px;padding:0 14px}.wpa small{color:var(--dim);font-weight:400}.ngr .tx b{overflow-wrap:anywhere}
 .l.spat{border-left:3px solid #c98a3a;background:#17120c;border-radius:0 8px 8px 0;padding:9px 12px;font:500 16px/1.65 var(--ser);color:#e6d9c4}html.sm .l.spat{font-size:15px;line-height:1.55;padding:7px 11px}
 .nrl{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff12}.nrl img{width:36px;height:36px;border-radius:8px;object-fit:cover}.nrt{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center}.nrt b{font-size:15px}.nrt small{font-size:12.5px;opacity:.85}.nrt small.b{color:#e2685a;opacity:1}.nrt small.m{color:#d9a04f;opacity:1}.nrt small.g{color:#7fc79a;opacity:1}.nrt i{grid-column:1/-1;height:4px;border-radius:2px;background:linear-gradient(90deg,#7fc79a var(--v),#ffffff18 var(--v))}.nrt i.neg{background:linear-gradient(90deg,#c9563f var(--v),#ffffff18 var(--v))}.nrl .alt{flex:none;font-size:13px;padding:8px 10px;min-height:40px;width:auto}
+#wxin h2{font:900 22px/1.3 var(--ser);margin:4px 0 2px}#wxin h3{font-size:16px;margin:16px 0 2px}.wxs{color:#d2a54e;font-size:15px;margin:0 0 6px;line-height:1.55}.wxl{margin:0;padding-left:20px;font-size:15px;line-height:1.7}#day,#sub{pointer-events:none}.hl .pill:first-child{cursor:pointer;pointer-events:auto;position:relative;z-index:3}
 </style>
 <div id="game" hidden>
   <header id="top"><div id="scene" class="scene" aria-hidden="true"><div class="ph0"></div></div>
@@ -317,13 +318,13 @@ body.sheeton #snews{padding:5px 14px!important;border-top:1px solid var(--line)}
 <div id="bt" hidden><div id="btb"><span id="btk"></span><div id="btw"><span id="btwn"></span></div><span id="btl" aria-label="還能漏幾隻"></span></div><div id="btf"><canvas id="btc"></canvas></div><div id="bti"><button id="btm" type="button"></button><span id="bth"></span><button id="btls" type="button">橫式</button></div><div id="btt"><div id="btpp"></div><div id="bttr" class="btt"></div><div id="btz"><button id="bta" type="button">自動站位</button><button id="btgo" type="button">開戰</button><button id="btbk" type="button" hidden>全部進屋</button><button id="bts" type="button"></button><button id="btp" type="button">暫停</button></div></div><div id="btr" hidden></div></div><img id="btg" alt="" hidden><dialog id="stdg"><div id="stb"></div></dialog><div id="verb" hidden><span id="vert"></span><button id="vergo" type="button">更新</button><button id="verx" type="button" aria-label="關閉">✕</button></div><dialog id="finding"><h2>加入房間</h2><p id="findtext"></p><button id="cancel" class="alt" type="button">取消</button></dialog>
 <dialog id="newsd"><div class="nwh"><h2>經過</h2><div id="newsk" class="seg"><button type="button" data-k="st">故事</button><button type="button" data-k="ch">雜事</button></div></div><div id="newsl"></div><div class="stick"><button id="nclose" class="main" type="button">關閉</button></div></dialog>
 <dialog id="bodyd" aria-label="身體狀況"><div id="bin"></div><div class="stick"><button id="bclose" class="main" type="button">關閉</button></div></dialog>
-<dialog id="qd" aria-label="能用的東西"><div id="qin"></div><div class="stick"><button id="qclose" class="main" type="button">關閉</button></div></dialog><dialog id="pald"><div id="pin"></div><div class="stick"><button id="pclose" class="main" type="button">關閉</button></div></dialog>
+<dialog id="wxd" aria-label="天氣"><div id="wxin"></div><div class="stick"><button id="wxc" class="main" type="button">關閉</button></div></dialog><dialog id="qd" aria-label="能用的東西"><div id="qin"></div><div class="stick"><button id="qclose" class="main" type="button">關閉</button></div></dialog><dialog id="pald"><div id="pin"></div><div class="stick"><button id="pclose" class="main" type="button">關閉</button></div></dialog>
 <dialog id="menu"><h2 id="mroom"></h2><section id="invite" hidden><div>把代碼傳給對方<strong id="roomcode"></strong></div><button id="invitebtn" class="main" type="button">邀請</button></section><div hidden><p id="mlife"></p><p id="mhum"></p><div id="mstat"></div><div id="mskill"></div></div><div class="mls"><button id="mcopy" type="button"><b>邀請對方</b><small>複製房間代碼</small></button><button id="mnews" type="button"><b>翻看經過</b><small>故事和雜事分開看</small></button><button id="mcx" type="button"><b>圖鑑</b><small>角色、殭屍、物品、料理做法</small></button></div><div id="fs"><b>文字大小</b><div class="seg"><button type="button" data-z="sm">小</button><button type="button" data-z="lg">大</button></div></div><p class="mgh">存檔與更新</p><div class="three"><button id="msave" class="alt" type="button">複製存檔</button><button id="mfile" class="alt" type="button">下載存檔</button><button id="mver" class="alt" type="button">檢查更新</button></div><button id="mleave" class="mlv" type="button">回到首頁</button><p class="note" id="mkeep">進度會自動保留。能力和技能，點頭像就看得到。<span id="vtxt"></span></p><div class="stick"><button id="mclose" class="main" type="button">繼續玩</button></div></dialog>
 <dialog id="codex"><div class="cxh"><h2>圖鑑</h2><button id="cxx" class="alt" type="button">關閉</button></div><div id="cxt"><button type="button" data-k="man">角色</button><button type="button" data-k="zom">殭屍</button><button type="button" data-k="item">物品</button></div><div id="cxl"></div></dialog>
 <dialog id="end"><h2 id="endt"></h2><div id="epi"></div><p id="endp"></p><button id="endstay" class="main" type="button" hidden>留下來，繼續活下去</button><button id="endx" class="alt" type="button">先看看</button></dialog>
 <div id="hurt" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
-<script>window.__V='2026.12.27-0050';window.__N="夥伴會吵架、冷戰、和好，可以出面勸"</script>
+<script>window.__V='2026.12.27-0106';window.__N="十種天氣會影響你們、夥伴會吵架和好、文字更豐富"</script>
 <script>
 /* ================= 即時守城 ================= 5 路、8 列；y 0 是巷口、8 是圍牆。純計算，不碰畫面，所以能用程式快轉測試 */
 const BT = (() => {
@@ -1106,7 +1107,7 @@ function packR(S, p) {
   let n = 1; if (ch(k.two)) { n++; if (ch(k.more)) n++; if (LOC[p.at].dg >= 4 && ch(.25)) n++; } return [Array.from({ length: n }, () => rollZ(lv0, p.at)), 0];
 }
 const duo = (S, p) => { const q = mate(S, p); return q && !q.away && !q.down && q.at === p.at; };
-function risk(S, p, slow, h) { const L = LOC[p.at]; if (p.job === 'ranger' && (p.at === 'creek' || p.at === 'trail')) return 0; const b = .1 + L.dg * .085; return Math.max(.02, b * ez(S) * (sea(S, 'fog') ? 1.25 : sea(S, 'calm') ? .7 : 1) * (slow ? .5 : 1) + (S.wx === '陰' ? .03 : 0) - lv(p, 'loot') * .015 - (sv(p, 'per') - 5) * .012 + darkAdd(p, h) * (L.dg ? 1 : .5) + (isBM(S) ? .08 : 0) - (p.gd ? .08 : 0) - sumE(p).quiet + .06 * wv(p, 'hd') + (p.bleed ? .04 : 0)) * (duo(S, p) ? .8 : 1) * (perk(p, 'loot', 5) ? .7 : 1); }
+function risk(S, p, slow, h) { const L = LOC[p.at]; if (p.job === 'ranger' && (p.at === 'creek' || p.at === 'trail')) return 0; const b = .1 + L.dg * .085; return Math.max(.02, b * ez(S) * (sea(S, 'fog') ? 1.25 : sea(S, 'calm') ? .7 : 1) * (slow ? .5 : 1) + (WXR[S.wx] || 0) - lv(p, 'loot') * .015 - (sv(p, 'per') - 5) * .012 + darkAdd(p, h) * (L.dg ? 1 : .5) + (isBM(S) ? .08 : 0) - (p.gd ? .08 : 0) - sumE(p).quiet + .06 * wv(p, 'hd') + (p.bleed ? .04 : 0)) * (duo(S, p) ? .8 : 1) * (perk(p, 'loot', 5) ? .7 : 1); }
 const amk = w => w.am === 1 ? 'ammo' : w.am, amN = (S, p, w) => (p.bag[amk(w)] || 0) + (S.stash[amk(w)] || 0), wallUp = S => S.raid && S.base.wall > 0;
 /* 守夜時不用換手，直接拿家裡最好的遠程武器射；用完放回去 */
 const rangedOf = (S, p) => { const l = S.weps.filter(w => WI(w).r && amN(S, p, WI(w))); if (p.wep && WI(p.wep).r && amN(S, p, WI(p.wep))) l.push(p.wep); return l.sort((a, b) => WI(b).d - WI(a).d)[0]; };
@@ -1120,10 +1121,10 @@ const breakP = p => Math.max(.25, Math.min(.85, .48 + (sv(p, 'str') - 5) * .06 -
 function hitP(S, p, aim) { const f = S.raid || S.fights[p.at], z = f.zs[0], W = armed(S, p); if (!z) return 0; if (f.open === p.id || perk(p, 'fight', 3) && !(f.h1 || {})[p.id]) return 1; return Math.max(.05, Math.min(.98, (aim ? .5 : .74) + lv(p, 'fight') * .04 + (S.raid ? S.base.lv.tower * .05 : 0) + (sv(p, 'agi') - 5) * .02 + (S.raid && p.job === 'clerk' ? .12 : 0) + (W && W.r ? wallUp(S) ? .12 : .06 : 0) + sumE(p).acc + (W && W.acc || 0) + (p.foc ? .2 : 0) + (coverP(f, p) ? .12 : 0) + (duo(S, p) ? synL(S) * .03 : 0) - (p.mood < 25 ? .1 : 0) - (p.mood < 50 ? .06 : 0) - .08 * wv(p, 'hd') - .1 * wv(p, 'rh') - .04 * wv(p, 'lh') - (ZB[z.k].ev || 0))); }
 function dmgP(S, p, aim) { const f = S.raid || S.fights[p.at], z = f.zs[0], W = armed(S, p); return (W ? W.d : S.raid ? 7 : 4) * (wallUp(S) && W ? W.r ? 1.3 : .9 : 1) * (1 + lv(p, 'fight') * .08) * (perk(p, 'fight', 8) ? 1.15 : 1) * (W && W.r ? (p.job === 'vet' ? 1.3 : 1) : 1 + (sv(p, 'str') - 5) * .06) * (W && p.job === 'butcher' && EDGE.includes(p.wep.id) ? 1.2 : 1) * (1 - .2 * wv(p, 'rh') - .08 * wv(p, 'lh')) * (aim ? 1.9 : 1) * (f.open === p.id ? 2 : 1) * (comboP(f, p, z) ? 1.4 : 1) * (z && ZB[z.k].ar && !(W && (W.b || W.r)) ? .55 : 1); }
 const dmgT = (S, p, aim) => { const d = dmgP(S, p, aim); return `傷害 ${Math.max(1, Math.round(d * .8))}–${Math.max(1, Math.round(d * 1.2))}`; };
-function fleeP(S, p) { const q = mate(S, p), c = q && q.at === p.at && !q.down && !q.away; return Math.max(.1, Math.min(.97, .6 + (c ? .25 : 0) + lv(p, 'loot') * .04 + (sv(p, 'agi') - 5) * .03 - .12 * legs(p) + sumE(p).flee)); }
+function fleeP(S, p) { const q = mate(S, p), c = q && q.at === p.at && !q.down && !q.away; return Math.max(.1, Math.min(.97, .6 + (c ? .25 : 0) + lv(p, 'loot') * .04 + (sv(p, 'agi') - 5) * .03 - .12 * legs(p) + (S.wx === '霧' ? .08 : 0) + sumE(p).flee)); }
 /* 血月：每 10 天一次，三波進攻，百手壓軸 */
 const BM = 10, isBM = S => S.day % BM === 0 && S.rescue !== S.day, toBM = S => (BM - S.day % BM) % BM;
-function raidP(S) { if (S.grud && S.grud <= S.day && S.day % 5) { S.band = S.day; S.grud = 0; } if (S.day < 2) return 0; if (S.band === S.day || S.day % 5 === 0 || S.rescue === S.day) return 1; return Math.max(.02, Math.min(.42, .1 + S.day * .02) * ez(S) - (uti(S).e ? .04 : 0) - S.base.lv.tower * .07 - (S.pat || 0) * .05 - (S.nw || 0) + (S.wx === '颱風' ? -.1 : 0) + (sea(S, 'herd') ? .18 : sea(S, 'calm') ? -.2 : 0) - (gDn(S, 'watch') ? .1 : 0) - (S.fl.dog === 2 ? .04 : 0) + (S.bcr && S.bcr.d === S.day ? S.bcr.v : 0)); }
+function raidP(S) { if (S.grud && S.grud <= S.day && S.day % 5) { S.band = S.day; S.grud = 0; } if (S.day < 2) return 0; if (S.band === S.day || S.day % 5 === 0 || S.rescue === S.day) return 1; return Math.max(.02, Math.min(.42, .1 + S.day * .02) * ez(S) - (uti(S).e ? .04 : 0) - S.base.lv.tower * .07 - (S.pat || 0) * .05 - (S.nw || 0) + (WXN[S.wx] || 0) + (sea(S, 'herd') ? .18 : sea(S, 'calm') ? -.2 : 0) - (gDn(S, 'watch') ? .1 : 0) - (S.fl.dog === 2 ? .04 : 0) + (S.bcr && S.bcr.d === S.day ? S.bcr.v : 0)); }
 const raidT = S => isBM(S) ? '血月之夜，三波屍群' : S.day < 2 ? '第一晚不會遇襲' : S.band === S.day ? '今晚強盜會來' : raidP(S) === 1 ? '今晚必有屍潮' : `今晚遇襲機率 ${pc(raidP(S))}%`;
 const spend = (p, h) => { p.hrs = Math.max(0, p.hrs - h); };
 /* ================= 技能說明與特技 ================= 3 級、5 級各學會一招 */
@@ -1900,7 +1901,7 @@ const CAST = {
   horde: { d: [6, 99], w: 2, ok: S => S.day % 5 && S.band !== S.day, f: S => (S.bcr = { d: S.day, v: .12 }, pick(['「交通監視中心通報，國道往竹北方向，出現大量移動群體，預計入夜後抵達。請緊閉門窗，不要開燈。」（今晚遇襲機率上升）', '「各位聽眾，今天晚上，不要出門，不要出聲。它們往南邊來了，很多，非常多。」（今晚遇襲機率上升）'])) },
   clear: { d: [5, 60], w: 2, ok: S => S.day % 5 && S.band !== S.day, f: S => (S.bcr = { d: S.day, v: -.2 }, pick(['「陸軍通報，昨夜於光明路一帶執行清除任務，附近居民今日可短暫外出。」遠處還有零星的槍聲。（今晚遇襲機率下降）', '「頭前溪橋已經封起來了，它們過不來，今天晚上應該會比較安靜。應該啦。」（今晚遇襲機率下降）'])) },
   typh: { d: [4, 99], w: 1, ok: S => S.wx !== '颱風', f: S => (S.wxn = '颱風', '「中央氣象署最後一次更新的資料顯示，颱風將於明日清晨登陸。請做好防颱準備。」播完，那個人小聲地說：「好像也沒差了。」（明天有颱風）') },
-  rain: { d: [3, 99], w: 1, ok: S => S.wx !== '雨', f: S => (S.wxn = '雨', '「明天會下雨，記得把桶子拿出去接。」講話的是一個老先生，用的是村里的喇叭，講完還咳了兩聲。（明天會下雨）') },
+  rain: { d: [3, 99], w: 1, ok: S => !wetW(S), f: S => (S.wxn = '雨', '「明天會下雨，記得把桶子拿出去接。」講話的是一個老先生，用的是村里的喇叭，講完還咳了兩聲。（明天會下雨）') },
   list: { d: [3, 99], w: 2, f: S => (each(S, q => mood(q, S.P.b ? 3 : 1)), pick(['「以下是今天報平安的名單。陳美玲，平安。許家豪，平安。許家豪的狗，平安。」唸了二十分鐘，沒有一個認識的，還是從頭聽到尾。', '「尋人。王秀英，六十八歲，走失的時候穿紫色背心。她的兒子說，媽，我在原來的地方等。」同一則，已經播第六天了。', '「今天新增的名單，比昨天少。」唸名單的人停了一下，「少，不一定是壞事。有可能是大家都忙著吃飯。」'])) },
   tips: { d: [2, 30], w: 2, f: S => (each(S, q => { xp(S, q, 'med', 8); xp(S, q, 'cook', 8); }), pick(['「生活宣導：溪水務必煮沸三分鐘。傷口請用清水沖洗，不要塗牙膏。再說一次，不要塗牙膏。」（醫護、料理經驗增加一點）', '「教大家用保麗龍箱加濕毛巾保存食物，可以多放一天。」講解得非常仔細，連毛巾要擰幾次都說了。（醫護、料理經驗增加一點）'])) },
   song: { d: [5, 99], w: 2, f: S => (each(S, q => mood(q, 5)), pick(['沒有人說話，只有一首歌，是一首很老的台語歌，中間還跳針。放完以後，有人說：「這是我太太最喜歡的。明天同一時間，再放一次。」', '「現在為您播放，兒童節目《晚安故事》第三集。」是停電以前錄好的，沒有人記得要關掉。故事裡的兔子，今天也順利回家了。', '「整點報時，現在時間，上午八點整。」嗶、嗶、嗶、嗶——嗶。原來還有人在守著那個時鐘。'])) },
@@ -2007,7 +2008,8 @@ const CLO = { cap: { n: '工地安全帽', s: 'head', f: .06 }, helm: { n: '機�
   glov: { n: '工作手套', s: 'hand', f: .02, acc: .03 }, lglv: { n: '皮手套', s: 'hand', f: .03, bite: .15 },
   jean: { n: '牛仔褲', s: 'legs', f: .03, bite: .08 }, work: { n: '工作褲', s: 'legs', f: .03, cap: 2 }, camo: { n: '迷彩褲', s: 'legs', f: .04, quiet: .02 },
   snk: { n: '慢跑鞋', s: 'feet', f: .01, flee: .08 }, boot: { n: '登山鞋', s: 'feet', f: .03, flee: .03 }, rbt: { n: '雨鞋', s: 'feet', f: .02, bite: .06 } };
-const cloT = (c, q, a) => { const r = v => Math.round(v * 100), m = QF[q || 0], o = [`防護 ${r(c.f * m + (a === 'thick' ? .03 : 0))}%`]; if (c.bite || a === 'nobite') o.push(`被咬 -${r((c.bite || 0) * m + (a === 'nobite' ? .15 : 0))}%`); if (c.acc) o.push(`命中 +${r(c.acc * m)}%`); if (c.flee || a === 'swift') o.push(`逃跑 +${r((c.flee || 0) * m + (a === 'swift' ? .06 : 0))}%`); if (c.quiet || a === 'quiet') o.push(`遇襲 -${r((c.quiet || 0) * m + (a === 'quiet' ? .03 : 0))}%`); if (c.cap || a === 'pocket') o.push(`背包 +${(c.cap || 0) + (a === 'pocket' ? 2 : 0)}`); return o.join('・'); };
+const WXC = { '雨衣': '擋雨', '厚外套': '擋寒流', '皮衣': '擋寒流', '雨鞋': '走淹水的路', '登山鞋': '走淹水的路', '工地安全帽': '擋太陽', '毛帽': '擋太陽' };
+const cloT = (c, q, a) => { const r = v => Math.round(v * 100), m = QF[q || 0], o = [`防護 ${r(c.f * m + (a === 'thick' ? .03 : 0))}%`]; if (WXC[c.n]) o.push(WXC[c.n]); if (c.bite || a === 'nobite') o.push(`被咬 -${r((c.bite || 0) * m + (a === 'nobite' ? .15 : 0))}%`); if (c.acc) o.push(`命中 +${r(c.acc * m)}%`); if (c.flee || a === 'swift') o.push(`逃跑 +${r((c.flee || 0) * m + (a === 'swift' ? .06 : 0))}%`); if (c.quiet || a === 'quiet') o.push(`遇襲 -${r((c.quiet || 0) * m + (a === 'quiet' ? .03 : 0))}%`); if (c.cap || a === 'pocket') o.push(`背包 +${(c.cap || 0) + (a === 'pocket' ? 2 : 0)}`); return o.join('・'); };
 for (const k in CLO) IT[k] = { ...(IT[k] || {}), n: CLO[k].n, wr: `${SLN[CLO[k].s]}・${cloT(CLO[k])}` };
 const isC = i => !!CLO[i], WI = w => { const I = IT[w.id], q = w.q || 0, a = w.a; if (!q && !w.v) return I; return { ...I, d: Math.max(1, Math.round(I.d * QD[q] * (1 + (w.v || 0) / 100) * (a === 'cruel' ? 1.1 : 1))), u: Math.round(I.u * QU[q] * (a === 'tough' ? 1.4 : 1)), c: (I.c || .08) + (a === 'sharp' ? .14 : 0), st: (I.st || 0) + (a === 'heavy' ? .16 : 0), acc: a === 'light' ? .07 : 0 }; };
 const rollQ = (S, p, k) => { const b = Math.min(.55, S.day * .018) + (p && p.qd || 0) * .05 + (k || 0), r = R(); return r < .004 + .012 * b ? 4 : r < .02 + .06 * b ? 3 : r < .1 + .17 * b ? 2 : r < .36 + .25 * b ? 1 : 0; };
@@ -2234,7 +2236,7 @@ for (const k in ALT) if (DIL[k]) { const o = DIL[k].t; DIL[k].t = S => { const a
 Object.assign(EV, SVE);
 /* 今晚的天候，會影響守城 */
 const BM2 = { fog: ['起霧', '弓箭和自動弩射不遠'], rain: ['下雨', '火溝只剩一半威力，敵人走得慢一點'], wind: ['強風', '弓箭比較容易射偏'], clear: ['月光很亮', '每個人都打得比較準'], heat: ['悶熱', '大家出手慢一點，火燒得更旺'], dark: ['伸手不見五指', '敵人靠近才看得清楚，但它們也走得慢'], none: ['平靜', ''] };
-const btMod = S => ({ '雨': ['rain', 'rain', 'fog'], '颱風': ['wind'], '悶熱': ['heat'], '陰': ['fog', 'dark', 'none'], '晴': ['clear', 'none', 'none', 'dark'] }[S.wx] || ['none']);
+const btMod = S => ({ '雷雨': ['rain'], '豪雨': ['rain'], '霧': ['fog'], '強風': ['wind'], '寒流': ['dark', 'clear', 'fog'], '雨': ['rain', 'rain', 'fog'], '颱風': ['wind'], '悶熱': ['heat'], '陰': ['fog', 'dark', 'none'], '晴': ['clear', 'none', 'none', 'dark'] }[S.wx] || ['none']);
 const SKN = { smash: ['猛擊', '打飛身邊所有敵人'], repair: ['搶修', '附近的陷阱和牆馬上補好'], aid: ['急救', '附近的人一起回血，倒地的也會起來'], snipe: ['狙擊', '重傷血最多的敵人'], rally: ['打氣', '全部的人出手變快 7 秒'], shout: ['威嚇', '附近的敵人停住 3 秒'] };
 const NSK = { tu: 'rally', ye: 'aid', chen: 'rally', jiao: 'rally', wu: 'smash', hei: 'snipe', yun: 'repair', zhou: 'shout' }, pSk = p => { const k = Object.keys(SK).reduce((a, k) => (p.sk[k] || 0) > (p.sk[a] || 0) ? k : a, 'fight'); return { fight: 'smash', build: 'repair', med: 'aid', loot: 'snipe', cook: 'rally', farm: 'shout' }[k] || 'smash'; };
 const BARK = { tu: ['走開，不要踩菜！', '老命一條，來啊！', '這比颱風還吵。', '後面的跟上！'], ye: ['一、二、三……', '有人受傷要說！', '不要硬撐！', '我的手沒有抖。'], chen: ['為什麼這麼多！', '大家不要慌，我也不慌！', '左、左邊！', '老師在這裡！'], jiao: ['沒付錢不准進來！', '再過來啊！', '欸，那支箭很貴！', '你們有沒有禮貌！'], wu: ['報告，左翼清空！', '再來！', '交給我！', '排長，你看到了嗎！'], hei: ['嘖。', '下一個。', '別擋路。', '我看到了。'], yun: ['耐久剩三成！', '計算錯誤，再來！', '這個角度剛好。', '電流穩定！'], zhou: ['站住！', '各位，守好位置。', '還有二十分鐘天亮。', '不要追出去！'] };
@@ -2481,7 +2483,7 @@ const nTy = n => ({ 衝動: 'rage', 固執: 'rage', 膽小: 'flee', 貪小便宜
 const RCT = { rage: ['{a}看見{b}倒下去，丟下位置衝了出去，誰喊都沒有用。', '{b}倒下的時候，{a}發出一種沒有人聽過的聲音，然後就不在牆邊了。'], help: ['{a}離開了自己的位置，去拖{b}。後來說，沒有想那麼多。', '那麼吵的時候，{a}還是聽見了{b}在叫，跑了過去。'], flee: ['{b}倒下以後，{a}躲到了後面。天亮時一直在洗手，沒有看任何人。', '{a}說，看到{b}的血，腳就自己往後跑了。沒有人怪這個，但也沒有人接話。'] };
 function lifeDay(S) {
   bondDay(S);
-  if (S.rx && S.rx.length) { rxTell(S, S.rx.shift(), null); return; } if (!npcs(S).length || relDay(S) || !ch(.42)) return;
+  if (S.rx && S.rx.length) { rxTell(S, S.rx.shift(), null); return; } if (wxHome(S)) return; if (!npcs(S).length || relDay(S) || !ch(.42)) return;
   S.lf = S.lf || {}; const l = LIFE.map((x, i) => i).filter(i => (!LIFE[i][0] || LIFE[i][0].split(' ').every(k => np1(S, k))) && (!LIFE[i][1] || LIFE[i][1](S)) && !(S.day - (S.lf[i] || -99) < 25)); if (!l.length) return; const pr2 = l.filter(i => LIFE[i][0].includes(' ')), i = pick(pr2.length && ch(.7) ? pr2 : l), L = LIFE[i]; S.lf[i] = S.day; each(S, p => mood(p, L[3] || 3)); say(S, 'love', L[2]);
 }
 /* ================= 抉擇的另一種樣子 ================= ET：同一件事的其他開場；RV：同一個選擇的其他結局寫法（得失不變） */
@@ -2740,7 +2742,7 @@ const tkS = (c, p) => c.tk ? `${/'wil'/.test(c.pr) ? `意志 ${sv(p, 'wil')}` : 
 const prob = (c, S, p) => Math.max(.05, Math.min(.95, c.pr(S, p) + (c.tk ? tkB(p, c.tk) : 0)));
 function pickEv(S, p) {
   const m = mate(S, p), l = Object.keys(EV).filter(k => { const e = EV[k]; return !e.part && e.at.split(' ').includes(p.at) && S.day >= (e.d || 0) && !(e.no && e.no(S)) && !(m && m.ev === k) && (!S.evd[k] || !e.mor && S.day - S.evd[k] >= 8); });
-  return l.length ? pick(l.flatMap(k => EV[k].mor ? [k, k] : [k])) : '';
+  return l.length ? pick(l.flatMap(k => EV[k].wx ? [k, k, k] : EV[k].mor ? [k, k] : [k])) : '';
 }
 function runEv(S, p, e, i) {
     const c = e.c[i], n = optN(c, S, p), a = { ...p.bag }, o = { hp: p.hp, mood: p.mood, food: p.food, inf: p.inf || 0, hrs: p.hrs, bl: p.bleed }; if (n) pay(p.bag, n);
@@ -2975,7 +2977,7 @@ function menu0(S, pid) {
     bagSec(); bodySec(); return out;
   }
 
-  if (S.dil && S.dil.v[pid] === undefined) { const m = sec('ev', DIL[S.dil.k].nq ? '家裡的事' : '門口'); opts(m, 'dil', DIL[S.dil.k].c, S, p, i => q && S.dil.v[q.id] === i ? `${N(q)}選這個` : ''); out[out.length - 1].d = 1; return out; }
+  if (S.dil && S.dil.v[pid] === undefined) { const m = sec('ev', DIL[S.dil.k].wx ? '天氣' : DIL[S.dil.k].nq ? '家裡的事' : '門口'); opts(m, 'dil', DIL[S.dil.k].c, S, p, i => q && S.dil.v[q.id] === i ? `${N(q)}選這個` : ''); out[out.length - 1].d = 1; return out; }
   /* 在家 */
   if (q && !q.away && q.at !== 'home') { const t = trav(S, p, q.at); sec('help', '會合').push({ a: 'help', i: 'L_' + q.at, l: q.down ? `趕去救${N(q)}` : S.fights[q.at] ? `趕去幫${N(q)}` : `去找${N(q)}`, s: LOC[q.at].n, h: t, hot: q.down || S.fights[q.at] ? 1 : 0, off: hrs(t) }); }
   const go = sec('go', '外出');
@@ -3071,7 +3073,7 @@ const A = {
   give(S, p, i) { const q = mate(S, p); add(p.bag, i, -1); add(q.bag, i, 1); mood(q, 2); say(S, 'good', `${N(p)}把${IT[i].n}塞進${N(q)}的背包。`, p); },
   giveup(S) { if (S.sos) S.sos.n = 0; },
   kit(S, p, x) { const [i, d] = x.split(':'); p.kit = { ...(p.kit || {}) }; add(p.kit, i, d === '+' ? 1 : -1); },
-  go(S, p, k) { p.ride = canRide(S, p, k) ? 1 : 0; if (p.ride) { const u = fuelN(k); while ((S.fuel || 0) < u) { add(S.stash, 'gas', -1); S.fuel = (S.fuel || 0) + 3; } S.fuel -= u; } const tk = {}; for (const i in p.kit || {}) { const n = Math.min(p.kit[i], S.stash[i] || 0, cap(p) - cnt(p.bag)); if (n > 0) { add(S.stash, i, -n); add(p.bag, i, n); add(tk, i, n); } }  p.k0 = tk; p.at = k; S.stat.trip++; const L = LOC[k]; const f1 = !S.seen[k], qq = mate(S, p); S.seen[k] = (S.seen[k] || 0) + 1; say(S, 'act', `${N(p)}${p.ride ? '騎機車' : ''}到了${L.n}。${f1 ? L.t : S.L[k] <= 0 ? '這裡差不多被搬空了。' : L.r[S.seen[k] % L.r.length]}${qq && qq.at === k && !qq.away ? `${N(qq)}已經在這裡了。` : ''}`, p); if (S.fights[k]) say(S, 'bad', `裡面已經打起來了。${N(p)}衝了進去！`, p); else if (S.wx === '颱風' && !p.coat && ch(.5)) { hurt(p, 6); const t = wound(S, p, 'cut', pick(['lh', 'bd', 'll'])); say(S, 'bad', `路上，一塊鐵皮被颱風掀起來，削中了${N(p)}。（血量 -6）${t}。`, p); } },
+  go(S, p, k) { p.ride = canRide(S, p, k) ? 1 : 0; if (p.ride) { const u = fuelN(k); while ((S.fuel || 0) < u) { add(S.stash, 'gas', -1); S.fuel = (S.fuel || 0) + 3; } S.fuel -= u; } const tk = {}; for (const i in p.kit || {}) { const n = Math.min(p.kit[i], S.stash[i] || 0, cap(p) - cnt(p.bag)); if (n > 0) { add(S.stash, i, -n); add(p.bag, i, n); add(tk, i, n); } }  p.k0 = tk; p.at = k; S.stat.trip++; const L = LOC[k]; const f1 = !S.seen[k], qq = mate(S, p); S.seen[k] = (S.seen[k] || 0) + 1; say(S, 'act', `${N(p)}${p.ride ? '騎機車' : ''}到了${L.n}。${f1 ? L.t : S.L[k] <= 0 ? '這裡差不多被搬空了。' : L.r[S.seen[k] % L.r.length]}${wxArr(S, k)}${qq && qq.at === k && !qq.away ? `${N(qq)}已經在這裡了。` : ''}`, p); wxGo(S, p); if (S.fights[k]) say(S, 'bad', `裡面已經打起來了。${N(p)}衝了進去！`, p); else if (S.wx === '颱風' && !p.coat && ch(.5)) { hurt(p, 6); const t = wound(S, p, 'cut', pick(['lh', 'bd', 'll'])); say(S, 'bad', `路上，一塊鐵皮被颱風掀起來，削中了${N(p)}。（血量 -6）${t}。`, p); } },
   search(S, p, how) {
     const L = LOC[p.at], slow = how === 'slow', sl = lv(p, 'loot'), rich = S.L[p.at] > 0;
     xp(S, p, 'loot', slow ? 6 : 4);
@@ -3087,7 +3089,7 @@ const A = {
     if (both(S, p)) { const cl0 = coList(S, D => !D.home && D.at.split(' ').includes(p.at)); if (cl0.length) { S.coN = (S.coN || 0) + 1; if (ch(Math.min(.6, .12 + .1 * S.coN))) { S.coN = 0; startCo(S, pick(cl0)); return; } } }
     if (S.day >= 2 && p.svd !== S.day) { p.svp = (p.svp || 0) + 1; if (ch(Math.min(.3, .05 + .03 * p.svp))) { p.svp = 0; p.svd = S.day; p.mt = svNew(S, p); p.mt.r = ri(0, 99); openEv(S, p, S.day >= 6 && ch(.2) ? 'rob' : 'sv'); return; } }
     const ek = pickEv(S, p); if (ek) { p.evp = (p.evp || 0) + 1; if (ch(Math.min(.5, .1 + .07 * p.evp))) { p.evp = 0; openEv(S, p, ek); return; } }
-    let n = rich ? ri(1, 2) + (slow ? 1 : 0) + (ch(.25 + sl * .12 + (sv(p, 'per') - 5) * .04) ? 1 : 0) : ch(.3) ? 1 : 0; if (L.water) n += 1; if (safe) n += 1; if (duo(S, p) && ch(.2)) n += 1; if (sea(S, 'fog') && ch(.4)) n += 1; if (perk(p, 'loot', 8) && ch(.4)) n += 1; if (n > 0 && ch(.35 * hands(p))) n -= 1; if (rich && perk(p, 'loot', 10)) n = Math.max(1, n); if (p.bleed) { hurt(p, 2 * bleeds(p)); if (p.hp <= 0) p.hp = 3; }
+    let n = rich ? ri(1, 2) + (slow ? 1 : 0) + (ch(.25 + sl * .12 + (sv(p, 'per') - 5) * .04) ? 1 : 0) : ch(.3) ? 1 : 0; if (L.water) n += 1; if (safe) n += 1; if (duo(S, p) && ch(.2)) n += 1; if ((sea(S, 'fog') || S.wx === '霧') && ch(.4)) n += 1; if (perk(p, 'loot', 8) && ch(.4)) n += 1; if (n > 0 && ch(.35 * hands(p))) n -= 1; if (rich && perk(p, 'loot', 10)) n = Math.max(1, n); if (p.bleed) { hurt(p, 2 * bleeds(p)); if (p.hp <= 0) p.hp = 3; }
     const lf = left(S, p.at); if (rich && n > 1 && lf < .7 && ch(lf < .35 ? .75 : .35)) n--; if (rich) S.L[p.at]--;
     const tb = L.tb.split(' '), g = {}; let full = 0;
     for (let i = 0; i < n; i++) { const k = lootK(S, p, pickT(S, tb, g)); if (!k) continue; p.qd = Math.max(p.qd || 0, L.dg); const m = ['nail', 'ammo'].includes(k) ? ri(2, 4) : k === 'soy' ? 2 : ['wood', 'dirty', 'scrap'].includes(k) ? ri(1, 2) : 1, r = Math.min(m, cap(p) - cnt(p.bag)); if (r > 0) { add(p.bag, k, r); add(g, k, r); } if (r < m) full = 1; }
@@ -3234,7 +3236,7 @@ function blackout(S, team, at) {
 function checkReady(S, force) {
   const ps = here(S); if (!ps.length || !(ps.every(p => p.ready))) return; if (!force && each1(S, p => p.away)) return;
   each(S, p => { if (p.away && p.at !== 'home') { p.at = 'home'; unload(S, p); } p.ev = ''; p.ready = 0; p.eve = ''; });
-  S.dil = S.co = S.sos = null; S.fights = {}; S.phase = 'eve'; say(S, 'day', `第 ${S.day} 天・夜晚`); if (S.day % 5 === 0 || S.rescue === S.day) say(S, isBM(S) ? 'moon' : 'bad', isBM(S) ? '血月升起，整個天空都是紅的。街上每一個都停下來，抬頭看了一會兒，然後開始跑。' : S.rescue === S.day ? '最後一夜。全竹北的死人，都往這棟房子走過來了。' : '街上的蟲鳴突然全停了。今晚有屍潮。');
+  S.dil = S.co = S.sos = null; S.fights = {}; S.phase = 'eve'; say(S, 'day', `第 ${S.day} 天・夜晚`); if (!isBM(S) && S.rescue !== S.day && ch(.7)) say(S, 'act', S.free && ch(.35) ? pk(S, SNE[seaI(S)]) : pk(S, WXE[S.wx] || WXE['晴'])); if (S.day % 5 === 0 || S.rescue === S.day) say(S, isBM(S) ? 'moon' : 'bad', isBM(S) ? '血月升起，整個天空都是紅的。街上每一個都停下來，抬頭看了一會兒，然後開始跑。' : S.rescue === S.day ? '最後一夜。全竹北的死人，都往這棟房子走過來了。' : '街上的蟲鳴突然全停了。今晚有屍潮。');
 }
 function checkEve(S, force) {
   const ps = here(S); if (!ps.every(p => p.eve)) return; if (!force && each1(S, p => p.away)) return;
@@ -3288,10 +3290,10 @@ function raidLost(S) {
 function dawn(S) { DAWN = 1; try { dawn0(S); } finally { DAWN = 0; } }
 function dawn0(S) {
   S.pat = 0; for (const k in S.P) S.P[k].trn = 0;
-  S.day++; S.phase = 'day'; S.wx = S.day < 3 ? '晴' : S.wxn ? S.wxn : pick(S.free ? SEN[seaI(S)].wx : WH); S.wxn = ''; const B = S.base; say(S, 'day', `第 ${S.day} 天・${S.wx}`); if (WXT[S.wx] && S.wx !== S.wx0) say(S, 'act', pick(WXT2[S.wx])); S.wx0 = S.wx; S.dil = S.co = S.sos = null; each(S, p => { p.gd = p.warm = 0; });
+  S.day++; S.phase = 'day'; S.wxy = S.wx; S.wx = S.day < 3 ? '晴' : S.wxn ? S.wxn : wxRoll(S, S.day); wxPlan(S); const B = S.base; say(S, 'day', `第 ${S.day} 天・${S.wx}`); if (WXT[S.wx] && S.wx !== S.wx0) say(S, 'act', pick(WXT2[S.wx])); S.wx0 = S.wx; S.dil = S.co = S.sos = null; each(S, p => { p.gd = p.warm = 0; });
   each(S, p => {
     if (p.away) { [...dishes, 'can', 'noodle', 'snack', 'spud', 'corn'].forEach(i => { if (p.food < 55 && take(S.stash, i, 1)) { p.food = cl(p.food + IT[i].f); p.wat = cl(p.wat + (IT[i].w || 0)); } }); while (p.wat < 55 && take(S.stash, 'water', 1)) p.wat = cl(p.wat + 34); }
-    p.food = cl(p.food - (sea(S, 'cold') ? 30 : 24) - (seaI(S) === 1 ? 3 : 0)); p.wat = cl(p.wat - (S.wx === '悶熱' ? 33 : 27) - (seaI(S) === 3 ? 3 : 0)); mood(p, (p.food < 25 || p.wat < 25 ? -9 : -4) - dread(S)); if (S.pet) mood(p, 4);
+    p.food = cl(p.food - (sea(S, 'cold') ? 30 : S.wx === '寒流' ? 32 : 24) - (seaI(S) === 1 ? 3 : 0)); p.wat = cl(p.wat - (S.wx === '悶熱' ? 33 : 27) - (seaI(S) === 3 ? 3 : 0)); mood(p, (p.food < 25 || p.wat < 25 ? -9 : -4) - dread(S)); if (S.pet) mood(p, 4);
     let d = 0; if (!p.food) d += 14; if (!p.wat) d += 18; if (p.bleed) d += Math.min(15, 4 + 5 * bleeds(p)); if (p.sick) d += 7; if (p.inf >= 60) d += 9; if (d) { hurt(p, d); say(S, 'bad', `${N(p)}${[!p.food && '餓著肚子', !p.wat && '口乾舌燥', p.bleed && '傷口還在流血', p.sick && '發著高燒', p.inf >= 60 && '黑色的血管爬到脖子'].filter(Boolean).join('、')}醒來。（-${d}）`, p); } else cure(p, (8 + B.lv.bed * 5 + (B.lv.med || 0) * 4) * (1 - .4 * wv(p, 'bd')));
     if (p.inf) { p.inf = cl(p.inf + 10 - sv(p, 'vit') * .7 - (B.lv.med || 0) * 2.5); if (p.inf >= 100 && S.phase === 'day') { p.inf = 40; p.hp = Math.min(p.hp, 30); mood(p, -20); say(S, 'bad', `半夜，${N(p)}的眼睛翻白，力氣大得不像自己。用棉被和繩子綁到天亮，才勉強清醒過來。（死裡逃生剩 ${S.lives - 1} 次）`, p); if (loseLife(S)) return; } else if (p.inf >= 60) say(S, 'bad', `${N(p)}的感染惡化了，一直說好餓，卻什麼都吃不下。快找抗生素，診所和醫院最有機會。`, p); }
     healDay(S, p, B).forEach(([k, t]) => say(S, k, t, p)); if (p.sick && ch(.15) && !(p.wd || []).some(w => w.f)) p.sick = 0;
@@ -3301,10 +3303,11 @@ function dawn0(S) {
   if (S.phase !== 'day') return;
   if (crew(S, 'med', 8)) each(S, q => { q.inf = Math.max(0, (q.inf || 0) - 5); });
   const dry = crew(S, 'farm', 3); if (crew(S, 'build', 5) && B.wall < WMAX[B.lv.wall]) { B.wall = Math.min(WMAX[B.lv.wall], B.wall + (crew(S, 'build', 10) ? 25 : 8)); say(S, 'act', crew(S, 'build', 10) ? '天剛亮，圍牆已經補得平平整整，連舊的刀痕都磨掉了。（圍牆 +25）' : '天還沒全亮，圍牆已經有人補過一輪。（圍牆 +8）'); }
-  const rain = S.wx === '雨' || S.wx === '颱風'; let r = 0; S.plots.forEach(t => { if (!t) return; if (t.wet || rain || dry || pjd(S, 'glass')) t.g += (sea(S, 'sun') ? 2 : 1) * (seaI(S) === 1 && !inSea(S, t.c) && !pjd(S, 'glass') && S.day % 2 ? 0 : 1); t.wet = 0; if (t.g >= CROP[t.c].d) r++; }); if (r) say(S, 'good', `有 ${r} 塊田可以收成了。`);
+  const rain = wetW(S); let r = 0; S.plots.forEach(t => { if (!t) return; if (t.wet || rain || dry || pjd(S, 'glass')) t.g += (sea(S, 'sun') ? 2 : 1) * (seaI(S) === 1 && !inSea(S, t.c) && !pjd(S, 'glass') && S.day % 2 ? 0 : 1); t.wet = 0; if (t.g >= CROP[t.c].d) r++; }); if (r) say(S, 'good', `有 ${r} 塊田可以收成了。`);
   foodDay(S);
   if (B.lv.well) add(S.stash, 'water', 3 * B.lv.well); if (B.lv.coop) add(S.stash, 'eggs', 2 * B.lv.coop); if (B.lv.well || B.lv.coop) say(S, 'act', `早上收了${[B.lv.coop && `雞蛋×${2 * B.lv.coop}`, B.lv.well && `井水×${3 * B.lv.well}`].filter(Boolean).join('、')}。`);
-  const wr = sea(S, 'dry') ? 0 : B.lv.rain ? B.lv.rain + (rain ? 2 : 0) : rain ? 1 : 0; if (wr) { add(S.stash, B.lv.rain ? 'water' : 'dirty', wr); say(S, 'act', `接到${B.lv.rain ? '乾淨的水' : '一些生水'}×${wr}。`); }
+  const wr = sea(S, 'dry') ? 0 : B.lv.rain ? B.lv.rain + (S.wx === '豪雨' ? 4 : rain ? 2 : 0) : S.wx === '豪雨' ? 3 : rain ? 1 : 0; if (wr) { add(S.stash, B.lv.rain ? 'water' : 'dirty', wr); say(S, 'act', `接到${B.lv.rain ? '乾淨的水' : '一些生水'}×${wr}。`); }
+  if (S.wx === '豪雨') { S.base.wall = Math.max(0, S.base.wall - 6); say(S, 'bad', pick(['水泡了一整夜，圍牆的木頭腳都軟了。（圍牆 -6）', '牆角被水掏空了一塊，用磚頭先塞著。（圍牆 -6）'])); }
   if (S.wx === '颱風') { S.base.wall = Math.max(0, S.base.wall - 12); say(S, 'bad', '颱風把圍牆吹鬆了一段。（-12）'); }
   { const more = []; for (const g in REG) { const l = Object.values(LOC).filter(x => x.g === g && x.day === S.day).map(x => x.n); if (!l.length) continue; if (regDay(g) === S.day && OPEN[g]) say(S, 'story', `${OPEN[g]}地圖上多了${l.join('、')}。`); else more.push(...l); } if (more.length) say(S, 'act', `${S.day < 4 ? '路口的死人少了一些，現在可以去' : '地圖上又多了'}${more.join('、')}。`); }
   for (const k in LOC) { if (k !== 'trail' && LOC[k].loot < 50 && S.L[k] < Math.ceil(LOC[k].loot * capL(S, k)) && S.day % regL(S, k) === 0 || k === 'trail' && S.L[k] < LOC[k].loot && S.day % 2) S.L[k]++; }
@@ -3333,7 +3336,7 @@ function dawn0(S) {
   thDawn(S); castDay(S);
   if (S.fl.photo) each(S, p => mood(p, 2));
   const rl = !told && S.day >= 8 && S.day % 5 && S.rescue !== S.day && wealth(S) >= richAt(S) && S.day - (S.rl || 0) >= 3 && ch(.55) ? Object.keys(RDIL).filter(k => !(S.day - S.dils[k] < 12)) : []; if (rl.length) S.rl = S.day;
-  const lg = S.free && !told && S.day % 5 && ch(.5) ? Object.keys(DIL).filter(k => DIL[k].lg && !(S.day - S.dils[k] < 15)) : [], jn = !told && !rl.length && S.day >= 3 && S.day % 5 && S.rescue !== S.day && roomN(S) > 0 && S.day - (S.jl || 0) >= 3 && ch(npcs(S).length ? S.hum <= -6 ? .2 : .45 : 1) ? pick(npcFree(S)) : '', dk = S.bod ? (S.bod = 0, 'bodies') : !told && S.day % 5 && S.weps.length >= 5 && DIL.smith.ok(S) ? 'smith' : !told && !rl.length && S.day % 5 && S.rescue !== S.day && (S.nqk = nqPick(S)) ? S.nqk : jn ? (S.jn = jn, S.jl = S.day, S.jx = pick(['none', 'none', 'hurt', 'gift', 'thin']), 'join') : rl.length ? pick(rl) : lg.length ? pick(lg) : Object.keys(DIL).filter(k => !DIL[k].lg && !DIL[k].nq && !DIL[k].rich && k !== 'bodies' && !S.dils[k] && DIL[k].ok(S) && (k === 'crowd' || !told && S.day % 5 && (!S.sent || DIL[k].lin) && ch(.6))).pop(); if (dk) { S.dv = ri(0, 9999); S.dil = { k: dk, v: {} }; S.dils[dk] = S.day; say(S, 'story', DIL[dk].t(S)); } else if (!told && S.P.b && !each1(S, p => p.away) && ch(.45)) { const l = coList(S, D => D.home); if (l.length) startCo(S, pick(l)); }
+  const lg = S.free && !told && S.day % 5 && ch(.5) ? Object.keys(DIL).filter(k => DIL[k].lg && !(S.day - S.dils[k] < 15)) : [], jn = !told && !rl.length && S.day >= 3 && S.day % 5 && S.rescue !== S.day && roomN(S) > 0 && S.day - (S.jl || 0) >= 3 && ch(npcs(S).length ? S.hum <= -6 ? .2 : .45 : 1) ? pick(npcFree(S)) : '', dk = S.bod ? (S.bod = 0, 'bodies') : !told && S.day % 5 && S.weps.length >= 5 && DIL.smith.ok(S) ? 'smith' : !told && !rl.length && S.day % 5 && S.rescue !== S.day && (S.nqk = wxPick(S) || nqPick(S)) ? S.nqk : jn ? (S.jn = jn, S.jl = S.day, S.jx = pick(['none', 'none', 'hurt', 'gift', 'thin']), 'join') : rl.length ? pick(rl) : lg.length ? pick(lg) : Object.keys(DIL).filter(k => !DIL[k].lg && !DIL[k].nq && !DIL[k].rich && k !== 'bodies' && !S.dils[k] && DIL[k].ok(S) && (k === 'crowd' || !told && S.day % 5 && (!S.sent || DIL[k].lin) && ch(.6))).pop(); if (dk) { S.dv = ri(0, 9999); S.dil = { k: dk, v: {} }; S.dils[dk] = S.day; say(S, 'story', DIL[dk].t(S)); } else if (!told && S.P.b && !each1(S, p => p.away) && ch(.45)) { const l = coList(S, D => D.home); if (l.length) startCo(S, pick(l)); }
 }
 /* 只剩倒下的人時（隊友撤退、斷線），直接結算，避免卡住 */
 /* 倒數結束：在戰鬥中就等打完；在外面就自己走回家收工 */
@@ -3585,7 +3588,183 @@ VAR.push(
 );
 CHAT.tu.push('說他兒子小時候偷摘西瓜，被他追了半個村子。說完又補一句：「是我自己種的西瓜。」', '看著天空，說明天會下雨。問他怎麼知道，他說不知道，亂講的。'); CHAT.ye.push('說她其實暈血，考試那天是閉著眼睛考過的。', '在手心畫了一個笑臉，畫完去握每個人的手。'); CHAT.chen.push('改正了牆上的一個錯字，改完一直道歉。', '說學生以前都叫他「慢慢老師」，因為他每句話前面都會加「慢慢來」。'); CHAT.jiao.push('說她年輕的時候，是整條街最漂亮的。沒有人說話。「幹嘛，不信喔？」', '教怎麼挑高麗菜，手上沒有高麗菜，就拿一顆頭骨大小的石頭示範。'); CHAT.wu.push('問，退伍以後的人，到底都在做什麼。問得很認真。', '說他媽媽滷的豬腳，全世界第一名。說完吞了一下口水，不講了。'); CHAT.hei.push('說這棟房子有四個地方可以溜進來。隔天，那四個地方都修好了。', '借了一本書，三天後還回來，書角都壓平了。'); CHAT.yun.push('說她先生以前會把冷笑話寫在便利貼上，貼在她的安全帽裡面。', '問，今天開心的程度，從一到十是多少。聽完，記在本子上。'); CHAT.zhou.push('說他太太走之前，叫他不要老是板著臉。他一邊說，一邊試著笑了一下。', '幫大家的鞋子都上了鞋油，說亮一點，跑起來比較快。');
 for (const [w, k, t, m] of [[EV, 'granny', '告訴她，那已經', 'talk'], [EV, 'couple', '當面說她被咬', 'talk'], [EV, 'rob', '嚇退他們', 'scare'], [EV, 'rob', '跟帶頭的談', 'talk'], [EV, 'beg', '綁起來問話', 'ask'], [EV, 'taxi', '跟他說，客人', 'talk'], [EV, 'bc_drop', '提議大家平分', 'talk'], [EV, 'kin2', '放下武器', 'talk'], [DIL, 'toll', '站上圍牆', 'scare'], [DIL, 'note', '派人去談', 'talk'], [DIL, 'spy', '搜他的身', 'ask'], [DIL, 'rcall2', '說這裡住了', 'scare'], [DIL, 'rcall2', '反問他', 'ask']]) { const c = w[k] && w[k].c.find(c => c.t.startsWith(t)); if (!c || !c.pr) throw new Error('交涉 ' + k + t); c.tk = m; }
-return { QN, WI, AFW, AFC, CLO, SLOTS, SLN, wName, wLine, cLine, eqp, sumE, sameQ, sameC, SMUP, upWhy, mkW, mkC, rollQ, isC, SMITH, smWhy, SALV, salvG, spare, SWN, TALKJ, tkT, castDay, killH, IT, LOC, ZB, SK, JOB, BLD, CROP, WMAX, DAYH, BP, WT, effs, wn, worst, wound, limp, healT, canTreat, TD, ZONE, tdOf, wealth, foodV, dullN, tired, dread, fearW, PJ, pjs, uti, genOn, lit, fridge, estRaid, COOK, DISH, dishes, SEN, seaI, seaL, inSea, warmH, GOAL, gSt, gDn, gWhy, CSE, fday, tMap, fmK, trN, trFull, nTy, _raid: startRaid, GENN, NPC, JOBS, QK, nv, nW, nState, rel, relN, foes, relA, relDay, nqPick, NQ, SPAT, PSPAT, WARMS, SPE, MENDT, FISTT, npcWill, eatN, eatAll, foodAll, FOODS, BM2, SKN, NSK, mt, NONEV: SVE, TRL, MOODN, npcs, nlv, npcCap, trs, trCap, btEnd, btSim, fuelMax, BLK, blkDay, blkLeft, left, leftW, PERK, perk, crew, SEA, title, NOTE, goal, ez, bleeds, WHAT, XPT, fresh, join, menu, act, chat, lv, rlv, nrl, SKM, cap, cnt, checkReady, checkEve, say, settle, expire, fix, EV, DIL, FUT, TK, epi, HUMW, fill, CO, QZ, synL, SYNW, coT, duo, trav, manyP, packR, REG, regDay, goD, canKit, KITMAX, clk, part, raidT, isBM, toBM, ST, sv, mx, WEAR, dayH, dist };
+/* ================= 天氣與季節 ================= 每種天氣都有看得見的影響；穿對衣服可以擋掉 */
+const WXI = {
+  '晴': { s: '沒有壞處', o: ['晚上月光亮，大家打得比較準'] }, '陰': { s: '遇襲 +3%', o: ['晚上可能起霧或很暗'] },
+  '雨': { s: '接得到水、菜不用澆', o: ['出門沒穿雨衣會淋濕，理智 -4，可能發燒', '晚上火溝只剩一半威力'] }, '雷雨': { s: '接得到水，雷聲會引來它們', o: ['夜襲機率 +8%，但白天遇襲 -3%', '出門沒穿雨衣會淋濕'] },
+  '豪雨': { s: '到處淹水，接得到很多水', o: ['溪邊、田裡、海邊沒穿雨鞋會受傷', '圍牆 -6', '出門沒穿雨衣會淋濕'] }, '霧': { s: '遇襲 +5%，東西比較好找', o: ['逃跑成功率比較高', '晚上弓箭射不遠'] },
+  '強風': { s: '風聲蓋住腳步，遇襲 -4%', o: ['院子裡會吹來木頭和雜物', '晚上弓箭容易射偏'] }, '寒流': { s: '飽足多掉 8', o: ['出門沒穿外套，血量 -5、理智 -3', '晚上它們走得比較慢'] },
+  '悶熱': { s: '水分多掉 6', o: ['中午在外面會中暑，戴帽子可以擋', '晚上大家出手慢一點'] }, '颱風': { s: '圍牆 -12，夜襲 -10%', o: ['沒穿雨衣出門可能被割傷', '晚上弓箭容易射偏'] }
+};
+const wetW = S => ['雨', '雷雨', '豪雨', '颱風'].includes(S.wx), WXR = { '陰': .03, '霧': .05, '強風': -.04, '雷雨': -.03, '豪雨': -.02 }, WXN = { '颱風': -.1, '雷雨': .08, '豪雨': -.05, '霧': .04, '寒流': -.04 };
+SEN[0].wx = ['晴', '晴', '晴', '陰', '強風', '強風', '雨', '霧']; SEN[1].wx = ['陰', '陰', '晴', '雨', '寒流', '寒流', '霧', '強風']; SEN[2].wx = ['雨', '雨', '雷雨', '豪雨', '霧', '陰', '晴', '悶熱']; SEN[3].wx = ['悶熱', '悶熱', '晴', '晴', '雷雨', '颱風', '颱風', '豪雨'];
+const WH2 = ['晴', '晴', '晴', '陰', '陰', '雨', '雨', '悶熱', '颱風', '霧', '霧', '強風', '雷雨', '寒流', '豪雨'], wxRoll = (S, d) => pick(S.free ? SEN[seaI(S)].wx : d < 6 ? ['晴', '晴', '陰', '雨', '悶熱'] : WH2);
+/* 明天的天氣先決定好，看天色大概猜得到（七成五準）；廣播說的一定準 */
+const wxPlan = S => { S.wxn = S.wxp = wxRoll(S, S.day + 1); S.wxg = ch(.75) ? S.wxn : wxRoll(S, S.day + 1); }, wxFc = S => S.wxn && S.wxn !== S.wxp ? [S.wxn, 1] : S.wxg ? [S.wxg, 0] : null;
+/* 出門時的天氣：一天算一次 */
+const LOWL = ['creek', 'paddy', 'pond', 'mang', 'port', 'farm', 'orch', 'trail'], OUTL = [...LOWL, 'temple', 'camp', 'gate', 'hut', 'night', 'gas'];
+function wxGo(S, p) {
+  if (p.wxd === S.day) return; const e = eqp(p), c = e.coat && e.coat.id, w = S.wx; let t = '';
+  if (wetW(S)) { if (c === 'coat') t = pick(['雨衣悶得像蒸籠，可是肩膀是乾的。', '雨打在雨衣上劈哩啪啦，走在裡面，像躲在自己的帳篷裡。']); else { mood(p, -4); p.wxd = S.day; if (!p.sick && ch(c ? .06 : .12)) { p.sick = 1; t = pick(['從頭濕到腳，牙齒一直打架。到了下午，額頭開始發燙。', '鞋子裡全是水，每一步都有聲音。後來覺得熱，才知道是發燒了。']) + '（理智 -4、發燒）'; } else t = pick(['走不到一百公尺，衣服就貼在背上了。', '雨水從領口灌進去，一路流到腰。', '雨大到睜不開眼睛，手遮在額頭上，也只看得見自己的手。']) + '（沒穿雨衣，理智 -4）'; } }
+  if (w === '豪雨' && LOWL.includes(p.at) && !(e.feet && ['rbt', 'boot'].includes(e.feet.id)) && ch(.45)) { hurt(p, 5); if (p.hp <= 0) p.hp = 3; const x = wound(S, p, 'cut', pick(['ll', 'rl'])); t += `水淹過小腿，底下有什麼劃了一下。（血量 -5${x ? `，${x}` : ''}）`; }
+  if (w === '寒流') { if (c === 'jkt' || c === 'leath') t = pick(['把外套的拉鍊拉到下巴，呼出來的氣是白的。', '外套口袋裡有一張舊發票，和一點點溫度。']); else { hurt(p, 5); if (p.hp <= 0) p.hp = 3; mood(p, -3); t = pick(['風從袖口鑽進去，手指凍到握不住東西。', '耳朵先是痛，後來就沒有感覺了。', '冷到肩膀一直是縮著的，走路像在道歉。']) + '（沒穿外套，血量 -5、理智 -3）'; } }
+  if (w === '悶熱' && clk(p) >= 10 && clk(p) < 16) { if (e.head && ['cap', 'bean'].includes(e.head.id)) t = '帽子底下全是汗，但太陽總算沒有直接咬上來。'; else if (ch(.5)) { p.wat = cl(p.wat - 9); t = pick(['柏油路上的熱氣把遠處的東西都燒歪了。一陣頭暈，扶著牆才站穩。', '汗流進眼睛裡，鹹的。水壺已經空了一半。']) + '（水分 -9）'; } }
+  if (t) { p.wxd = S.day; say(S, 'act', t, p); }
+}
+/* 到了一個地方，天氣讓它看起來不一樣 [在外面, 在屋裡] */
+const WXA = {
+  '晴': [['太陽很好，好到不像話。影子一個一個，清清楚楚。', '風吹過來有青草的味道，一瞬間會忘記自己為什麼在這裡。', '天空很藍，沒有一架飛機。'], ['光從破掉的窗戶斜斜照進來，灰塵在裡面慢慢轉。', '陽光照到的地方是暖的，照不到的地方有聲音。']],
+  '陰': [['天色灰灰的，分不出早上還是下午。', '雲壓在屋頂上，遠處有幾個影子站著，也像在看天。'], ['裡面很暗，眼睛要過一會兒才分得出哪些是貨架，哪些是人。', '沒有陽光，冷氣孔裡垂下來的東西，看不清楚是線還是頭髮。']],
+  '雨': [['雨水把地上的血洗成一條一條淡淡的線。', '水窪裡漂著一隻拖鞋，繞著圈子，靠不了岸。', '雨聲把什麼都蓋住了，自己的腳步聲、別人的腳步聲。'], ['屋頂在漏水，滴答、滴答，中間有一聲不太一樣。', '門口的地墊吸飽了水，踩下去會冒泡。', '外面在下雨，裡面有好幾串濕腳印，方向都是往裡走。']],
+  '雷雨': [['閃電亮起來的那一秒，看見街上站了好多人。暗下去，又什麼都沒有了。', '每一聲雷，它們就全部一起抬頭。'], ['打雷的時候，整排玻璃都在抖。', '閃電把牆上的影子照出來，數了數，多了一個。']],
+  '豪雨': [['水淹到人行道上來了，汽車的喇叭在水裡短路，一直發出很悶的聲音。', '水溝蓋被頂開，漂出一大堆寶特瓶，和一隻手套。手套裡面不是空的。'], ['一樓已經進水，貨架底層的東西全泡爛了。', '水從樓梯上一階一階流下來，像有人在樓上忘了關水龍頭。']],
+  '霧': [['霧濃到看不見自己的鞋子。前面有個人影，走近了，是郵筒。', '霧裡有鈴鐺的聲音，忽遠忽近。', '伸出手，手就不見了。'], ['霧從門縫跟著進來，貼著地板走。', '窗外一片白，好像這棟房子漂在什麼上面。']],
+  '強風': [['九降風把塑膠袋吹得滿天都是，有一個掛在電線上，像一面投降的旗子。', '風大到要側著走。鐵捲門整條街一起響。', '招牌剩下一顆螺絲，在頭上晃來晃去。'], ['風灌進來，所有的門輪流開開關關，好像有人在找東西。', '紙張飛了一地，都是今年的行事曆。']],
+  '寒流': [['水窪結了一層薄冰，冰底下有一張臉。', '太冷了，它們的關節會響，遠遠就聽得見。'], ['裡面比外面還冷。椅子上坐著一個人，睫毛上有霜。', '呼出來的白煙散掉以後，後面還有另一團。']],
+  '悶熱': [['熱氣從地上往上蒸，味道也是。', '蟬叫得很大聲，叫一叫，忽然全部停下來。', '柏油軟掉了，上面有一排腳印，走到一半就陷在那裡。'], ['裡面像烤箱，味道濃到眼睛會流淚。', '冰箱打開來，沒有燈，只有一群蒼蠅。']],
+  '颱風': [['路樹倒了一整排，根朝上，像在喊救命。', '雨是橫著打過來的。一台腳踏車自己騎過馬路，上面沒有人。'], ['整棟房子在搖，天花板掉下來一塊，砸在剛剛站的地方。', '風聲像有人在哭，哭得很專心。']]
+};
+const wxArr = (S, k) => { const a = WXA[S.wx]; return a && ch(.6) ? pk(S, a[OUTL.includes(k) ? 0 : 1]) : ''; };
+/* 天黑以後的一句 */
+const WXE = {
+  '晴': ['星星多得離譜。以前這裡的晚上，只看得見百貨公司的燈。', '月亮很亮，亮到可以在院子裡看書。沒有人看書。'], '陰': ['今晚沒有月亮。伸手出去，手就交給黑暗了。', '天一黑，雲就更低，低到好像可以碰到。'],
+  '雨': ['雨還在下。滴進水桶的聲音，一下一下，聽久了會以為是腳步。', '晾在屋裡的衣服滴著水，整間屋子都是洗衣粉和霉的味道。'], '雷雨': ['雷聲從海那邊滾過來。每響一次，街上就有東西跟著叫。', '閃電一亮，每個人的臉都白了一下，然後大家假裝沒事。'],
+  '豪雨': ['水淹到第二階了。大家把東西往樓上搬，搬到手發抖。', '水面上漂過一張沙發，上面坐著一隻，經過的時候，轉頭看了看這裡。'], '霧': ['霧貼在窗戶上，像有人從外面對著玻璃哈氣。', '外面什麼都看不見。看不見，反而比較好睡，也比較睡不著。'],
+  '強風': ['風把整條巷子的鐵門搖得哐哐響，分不出哪一聲是真的有人在敲。', '九降風從門縫鑽進來，吹熄了三次蠟燭。'], '寒流': ['大家把棉被全部搬到客廳，擠在一起睡。沒有人說不好意思。', '冷到連外面的都安靜了，偶爾傳來一聲關節的脆響。'],
+  '悶熱': ['熱到睡不著，又不敢開窗。每個人都躺著，每個人都醒著。', '蚊子比殭屍還煩。啪的一聲，全家都坐起來。'], '颱風': ['蠟燭、收音機、泡麵。跟以前的颱風夜一樣，只是明天不會放假。', '屋頂被掀起來一角，兩個人輪流壓著，壓到半夜。']
+};
+const SNE = [['曬在院子裡的蘿蔔乾收進來了，屋子裡都是太陽的味道。', '風裡有稻草燒過的味道。以前這個時候，新埔的柿餅該上架了。', '田裡的蟲叫一天比一天少。'], ['湯煮好了，大家先用碗暖手，暖夠了才喝。', '以前這時候該換新月曆了。現在用的這本，是自己畫的。', '有人說冬至要吃湯圓，於是大家用地瓜捏了一鍋，歪歪的，每一顆都有人搶。'], ['牆角長出一朵小香菇。討論了很久，沒有人敢吃。', '雨下到連青蛙都不想叫了。', '棉被有一股濕濕的味道，蓋在身上，像蓋著另一個人。'], ['傍晚的天空是紫紅色的。老一輩的說，這是颱風要來了。', '切了一顆西瓜，沒有冰過，還是搶到連皮都刮乾淨。', '蟬蛻掛在樹上，空空的，還抓得很緊。']];
+Object.assign(WXT, { '霧': 1, '強風': 1, '寒流': 1, '雷雨': 1, '豪雨': 1, '晴': 1 });
+Object.assign(WXT2, {
+  '晴': ['出太陽了。有人把棉被抱到院子裡曬，拍了兩下，灰塵金金的。', '一早就是大晴天。鳥叫得很大聲，好像這裡從來沒有發生過什麼。', '天亮得很乾淨，連遠處五指山的稜線都看得見。', '陽光照進來，照到牆上那排刻痕。又多了一條。'],
+  '霧': ['一開門，外面是白的。巷子不見了，對面的房子也不見了。', '霧裡有人在咳嗽。聽了一會兒，那個咳嗽聲沒有在呼吸。', '霧把聲音變得很近，近到好像就在門口。'],
+  '強風': ['九降風來了。新竹的風，連死人都要低頭走路。', '風吹了一整夜，早上院子裡多了三片鐵皮、一頂安全帽，和一隻不知道誰的鞋。', '風大到講話要用喊的，所以大家乾脆都不講。'],
+  '寒流': ['水桶結了一層冰，要用刀柄敲開。', '冷到不想把手伸出被子。外面那些，手一直都是伸著的。', '早上每個人都在搓手，呼出來的白煙，在客廳裡混成一團。'],
+  '雷雨': ['天還沒亮就開始打雷。每一聲，窗外就有更多東西抬起頭。', '閃電劈在隔壁的水塔上，焦味飄了一個早上。', '雷雨。雨是好的，雷是不好的。'],
+  '豪雨': ['雨大到看不見對面。巷子變成一條河，漂著別人家的東西。', '半夜水就淹進院子了。沙包堆了兩層，才擋住。', '雨下成這樣，以前手機會一直叫，叫大家不要出門。']
+});
+WXT2['雨'].push('毛毛雨，下得不乾不脆，像在猶豫。', '雨聲把大家都留在被窩裡，多睡了半個小時。'); WXT2['颱風'].push('半夜就聽見屋頂在叫。天亮一看，對面的屋頂真的不見了。', '颱風登陸。電線桿倒在路中間，上面還貼著尋貓啟事。'); WXT2['悶熱'].push('空氣是黏的。連罐頭打開來，都是溫的。', '熱到連吵架都沒有力氣。'); WXT2['陰'].push('天空一直想下雨，一直沒有下。大家的膝蓋都不太舒服。');
+/* 早上在家裡遇到的天氣小事 [天氣, 內容, 效果]；季節用數字 */
+const WXH = [
+  ['雨', '客廳漏水了，鍋子、臉盆、安全帽全部拿出來接。滴下來的聲音高高低低，有人聽出了一首兒歌。', S => { stow(S, 'dirty', 2); return '生水 +2'; }],
+  ['雨', '雨水順著牆縫流進倉庫，泡濕了一疊布。攤在椅背上晾，整間屋子像在搬家。', S => add(S.stash, 'cloth', -Math.min(2, S.stash.cloth || 0)) || '布料泡壞了一些'],
+  ['雷雨', '雷打中了巷口的老榕樹，從中間裂成兩半。早上去看，樹心還在冒煙，撿回來的木頭是乾的。', S => { stow(S, 'wood', 4); return '木板 +4'; }],
+  ['雷雨', '一聲很近的雷，隔壁那台停了好久的車忽然叫起來，叫了整整十分鐘。大家抱著武器，蹲在牆後面，一直蹲到它沒電。', S => { each(S, p => mood(p, -3)); return '理智 -3'; }],
+  ['豪雨', '水從後門倒灌進來，水面上漂著一箱沒開過的泡麵，慢慢靠過來，像在按門鈴。', S => { stow(S, 'noodle', 3); return '泡麵 +3'; }],
+  ['豪雨', '菜園淹水了。挖了一條溝把水引出去，挖到一隻手錶，還在走。', S => { stow(S, 'scrap', 1); return '廢鐵 +1'; }],
+  ['霧', '霧散以後，才看見圍牆外面有一圈腳印，繞了房子好幾圈，最後停在窗戶底下。腳印是小孩的。', S => { each(S, p => mood(p, -4)); return '理智 -4'; }],
+  ['霧', '霧裡傳來叫賣的聲音：「修理玻璃，紗窗，紗門——」越來越近，又越來越遠。沒有人敢開門，也沒有人忘得掉。', S => { each(S, p => mood(p, 2)); return '理智 +2'; }],
+  ['強風', '風送來一整面廣告帆布，掛在圍牆上，是某個建案：「給家人，一個安心的未來。」拆下來，剛好可以擋雨。', S => { stow(S, 'cloth', 3); return '布料 +3'; }],
+  ['強風', '院子裡堆滿了吹來的東西：半張桌子、三根木條、一個寫著「主任」的名牌。', S => { stow(S, 'wood', 3); stow(S, 'nail', 2); return '木板 +3、釘子 +2'; }],
+  ['寒流', '水管凍裂了，噴出來的水在牆上結成一片冰花。很漂亮，也很浪費。', S => { add(S.stash, 'water', -Math.min(2, S.stash.water || 0)); return '乾淨的水少了一些'; }],
+  ['寒流', '隔壁屋簷下，三隻殭屍凍在一起，一動也不動。用鐵撬輕輕一敲，像敲冰塊。口袋裡的東西，倒是都還好好的。', S => { stow(S, 'can', 1); stow(S, 'bandage', 1); return '罐頭 +1、繃帶 +1'; }],
+  ['悶熱', '倉庫裡傳來「波」的一聲，一罐罐頭自己爆開了。清了一個早上，味道還在。', S => { add(S.stash, 'can', -Math.min(1, S.stash.can || 0)); return '罐頭 -1'; }],
+  ['悶熱', '太熱了，有人提議玩水。就半桶，用手潑，潑到後來沒有人記得那是要喝的水。', S => { add(S.stash, 'dirty', -Math.min(1, S.stash.dirty || 0)); each(S, p => mood(p, 7)); return '理智 +7'; }],
+  ['颱風', '風眼經過的時候，忽然什麼聲音都沒有了，天是藍的。大家走到院子裡，站了十分鐘，誰也沒說話，然後趕快回去把門釘好。', S => { each(S, p => mood(p, 4)); return '理智 +4'; }],
+  ['颱風', '屋頂上卡了一艘小船。沒有人知道這裡離海八公里，它是怎麼來的。船裡有繩子、一把魚叉，和兩件救生衣。', S => { S.weps.push(mkW(S, 'harp')); stow(S, 'cloth', 2); return '魚叉、布料 +2'; }],
+  ['晴', '難得的好天氣，把所有的鞋子都拿出來曬。排成一排，才發現有三雙，主人已經不在了。', S => { each(S, p => mood(p, 2)); return '理智 +2'; }],
+  ['晴', '一隻白鷺鷥停在圍牆上，看了看裡面，拉了一坨大便，飛走了。大家笑了好久。', S => { each(S, p => mood(p, 5)); return '理智 +5'; }],
+  [0, '有人在巷口的樹上發現一串忘了採的柿子，紅得發亮，已經被鳥吃掉一半。剩下的一半，大家分得很公平。', S => { stow(S, 'persi', 3); return '柿子 +3'; }],
+  [0, '稻草堆在院子裡，曬了一天，鬆鬆軟軟的。舊床墊全部換成新的稻草，那天晚上，每個人都睡得很沉。', S => { each(S, p => { mood(p, 4); cure(p, 6); }); return '理智 +4、血量 +6'; }],
+  [1, '尾牙的日子。湊了六道菜，有兩道是地瓜。雞頭用紙折的，對著誰，誰就要去洗碗。', S => { each(S, p => mood(p, 7)); return '理智 +7'; }],
+  [1, '有人用紅紙寫了春聯，紙不夠紅，字倒是很黑：「平安」。貼上去以後，每個進門的人都會摸一下。', S => { each(S, p => mood(p, 5)); return '理智 +5'; }],
+  [2, '衣服晾了四天，還是濕的。乾脆穿著濕衣服在屋裡跳繩，跳到乾。', S => { each(S, p => mood(p, 3)); return '理智 +3'; }],
+  [2, '竹林裡冒出一整排筍子，天還沒亮就要去挖，太陽一出來就苦了。', S => { stow(S, 'shoot', 3); return '竹筍 +3'; }],
+  [3, '七月半。門口擺了一張桌子，三樣菜，一杯水。外面走來走去的那些，今天經過的時候，好像都慢了一點。', S => { each(S, p => mood(p, 4)); return '理智 +4'; }],
+  [3, '有人用鹽水和一點糖，調了一大桶「運動飲料」。難喝，可是每個人都喝完了。', S => { each(S, p => { p.wat = cl(p.wat + 14); }); return '水分 +14'; }]
+];
+function wxHome(S) { if (S.day < 3 || S.day - (S.wxhd === undefined ? -9 : S.wxhd) < 3 || !ch(.4)) return 0; S.wxh = S.wxh || {}; const l = WXH.map((_, i) => i).filter(i => (WXH[i][0] === S.wx || S.free && WXH[i][0] === seaI(S)) && !(S.day - (S.wxh[i] === undefined ? -99 : S.wxh[i]) < 24)); if (!l.length) return 0; const i = pick(l), r = WXH[i][2](S); S.wxh[i] = S.wxhd = S.day; say(S, 'story', WXH[i][1] + `（${r}）`); return 1; }
+/* ---- 天氣造成的抉擇 ---- */
+const lossW = (X, n) => X.wall(-n), WXD = {
+  roof: { w: '颱風 強風', t: '屋頂的鐵皮掀起來一大片，啪啪啪地拍，再拍下去整片都會飛走。釘回去要爬上去，風把梯子吹得一直往旁邊滑。', c: [
+    { t: '爬上去釘', n: { nail: 2 }, pr: (S, p) => .5 + (sv(p, 'agi') - 5) * .07, r: X => X.ok ? (X.wall(8), X.all(4), '趴在屋頂上，嘴裡咬著釘子，一根一根敲。往下看的時候，整條街都是抬著頭的臉。釘完最後一根，風忽然小了。') : (X.hp(-12), X.wall(-4), '第三根釘子敲到一半，腳下一滑。下面剛好是菜園，土是軟的。躺在那裡看著天空，好一會兒才確定自己沒事。') },
+    { t: '用繩子從裡面綁住', n: { cloth: 2 }, r: X => (X.all(-2), '繩子勒進手掌裡，輪流拉到天亮。鐵皮還在，手上的痕跡也還在。') }, { t: '讓它飛走', r: X => (X.wall(-10), '它飛起來的時候居然很安靜，轉了兩圈，落在三條街外。接著，那裡傳來一大片騷動的聲音。') }] },
+  flood: { w: '豪雨 颱風', t: '一個媽媽揹著孩子站在水裡，水已經到她的腰。她沒有喊，只是把孩子舉高一點，看著這邊的圍牆。後面的水面上，有幾個頭在慢慢靠近。', c: [
+    { t: '丟繩子，把她們拉進來', pr: (S, p) => .62 + (sv(p, 'str') - 5) * .06, r: X => (X.hum(3), X.ok ? (X.all(8), X.sg('snack', 2), '孩子先上來，然後是媽媽。她的腳上纏著水草，水草底下有一個手印。雨停以後她們要去找爸爸，走之前，孩子把口袋裡的糖果留在桌上，數了兩次。') : (X.all(-9), '孩子上來了。繩子那一頭，忽然變得很輕。後來鄰居的老夫妻把孩子接走了，他一路都沒有哭，只是一直問水什麼時候會退。')) },
+    { t: '把門板拆下來丟給她們', n: { wood: 3 }, r: X => (X.hum(2), X.all(3), '門板漂過去，她把孩子放上去，自己扶著，順著水往高的地方走。走遠了以後，孩子對這邊揮了揮手。') }, { t: '關上窗戶', r: X => (X.hum(-3), X.all(-9), '雨很大，什麼都聽不見。這句話，後來在心裡講了很多次。') }] },
+  coldg: { w: '寒流', t: '門口縮著三個人，是附近躲在貨櫃裡的一家。爸爸說不用進去，只要借一點火，奶奶的手已經不會動了。', c: [
+    { t: '讓他們進來烤火', n: { wood: 3 }, r: X => (X.hum(2), X.all(6), stow(X.S, 'jkt', 1), '奶奶的手指慢慢變回紅色。她第一句話是：「你們家地板掃得很乾淨。」走的時候，硬是留下一件厚外套，說家裡少一個人穿了。') }, { t: '給一條棉被和熱水', n: { cloth: 2, water: 1 }, r: X => (X.hum(1), X.all(3), '爸爸接過熱水，先吹涼，餵給奶奶，再餵給孩子，最後自己喝那一點剩下的。') }, { t: '說沒有多的柴', r: X => (X.hum(-2), X.all(-5), '他說：「沒關係，打擾了。」三個人擠在一起走遠，從後面看，像一個很胖的人。') }] },
+  heat: { w: '悶熱', t: '水桶見底的速度比平常快很多。有人提議去把消防栓打開，那裡面還有水，只是打開的聲音，整條街都會聽見。', c: [
+    { t: '去開，快去快回', pr: (S, p) => .55 + (sv(p, 'agi') - 5) * .06, r: X => X.ok ? (X.sg('water', 5), X.all(5), '水柱沖上天，掉下來的時候變成一陣小雨。搬了五桶，衣服全濕了，每個人都在笑，一邊笑一邊跑。') : (X.sg('water', 2), X.hp(-9), '扳手一轉，水聲大得像在鼓掌。第二桶還沒裝滿，巷子兩頭就都有人影了。回來的時候少了一個桶，多了一道傷。') }, { t: '等天黑，挖一個集水坑', n: { cloth: 1 }, h: 1, r: X => (X.sg('dirty', 3), '塑膠布上結了一層水珠，一顆一顆滾到中間。等了一晚，三瓶。有人說，這是他喝過最慢的水。') }, { t: '大家少喝一點', r: X => (each(X.S, p => { p.wat = cl(p.wat - 10); }), '一人一天三口。第三口含在嘴裡，捨不得吞。') }] },
+  fogv: { w: '霧', t: '霧裡有人在喊：「有人嗎？我看不到路。」聲音很年輕，喊兩聲，停一下，像在等回答。其他的腳步聲，也跟著那個聲音在移動。', c: [
+    { t: '敲鍋子，引他過來', pr: (S, p) => .55 + (sv(p, 'per') - 5) * .05, r: X => (X.hum(2), X.ok ? (X.all(6), X.sg('elec', 2), '他從白茫茫的一片裡走出來，是個送貨員，手上還抱著一個箱子：「請問，這裡是二十三號嗎？」他把箱子留下來了，說反正也送不到了。') : (X.wall(-8), X.all(-4), '鍋子敲了，來的卻不只他一個。圍牆被撞得直晃。後來霧散了，沒有看見那個年輕人，只有一頂帽子。')) }, { t: '小聲告訴他往哪裡走', r: X => (X.hum(1), X.all(1), '「往左，再往左，摸著牆走。」腳步聲慢慢遠了。過了很久，更遠的地方，傳來一聲很輕的「謝謝」。') }, { t: '不要出聲', r: X => (X.hum(-1), X.all(-5), '他又喊了七次。第八次，喊到一半。') }] },
+  bolt: { w: '雷雨', t: '閃電打中後院的電線桿，著火了。火星一直往倉庫那邊飄，雨還不夠大，澆不熄。', c: [
+    { t: '用水潑', n: { dirty: 2 }, r: X => (X.all(2), '兩桶水下去，嘶的一聲，白煙冒了起來。倉庫的門燙得不能摸，裡面的東西都還在。') }, { t: '用濕棉被去蓋', n: { cloth: 2 }, pr: (S, p) => .65 + (sv(p, 'str') - 5) * .04, r: X => X.ok ? (X.all(4), X.sg('scrap', 3), '整個人撲上去，壓住，數到二十。掀開來，火熄了。燒斷的那一截電線桿，拆下來剛好當料。') : (X.hp(-10), '棉被也著了。後來是在地上滾了三圈，才把自己身上的火滾熄。') }, { t: '先把東西搬出來', r: X => { const S = X.S; ['wood', 'cloth'].forEach(i => { const n = Math.floor((S.stash[i] || 0) * .2); if (n) add(S.stash, i, -n); }); return '搬出來一大半，剩下的燒了一整夜。站在旁邊看的時候，臉是熱的，背是冷的。'; } }] },
+  wind: { w: '強風', t: '風把對面大樓頂樓的東西吹下來了，一捆一捆的，砸在馬路上，是帆布和睡袋。撿的話，要跑到路中間。頂樓的邊緣，還有一台冷氣在搖。', c: [
+    { t: '跑出去撿', pr: (S, p) => .6 + (sv(p, 'agi') - 5) * .07, r: X => X.ok ? (X.sg('cloth', 5), X.sg('tape', 1), '抱起來就跑，冷氣掉在身後三步的地方，聲音大得像世界又結束了一次。') : (X.sg('cloth', 2), X.hp(-10), '一塊鐵片打在背上。東西還是抱回來了，抱得很緊，拿都拿不下來。') }, { t: '等風停再說', r: X => (X.sg('cloth', 1), '等風停了，那裡只剩一件被踩爛的雨衣。別人的動作比較快。') }, { t: '叫大家離窗戶遠一點', r: X => (X.all(2), '全部的人坐到樓梯間去。過了十分鐘，那台冷氣掉下來了，砸在大家剛剛站著看的地方。') }] },
+  dry: { w: '晴', d: 8, t: '天氣好得不得了。有人小聲問：「今天可不可以，不要去找東西？就今天。」沒有人說話，但是大家都看著院子裡那片草地。', c: [
+    { t: '好，今天去野餐', n: { can: 1, water: 1 }, h: 2, r: X => (X.all(16), '走了三百公尺，到河堤上，鋪了一塊桌布。有人躺著，有人把鞋子脫掉。遠處有幾隻在走，今天看起來，也像是來散步的。') }, { t: '在院子裡坐一下就好', h: 1, r: X => (X.all(8), '曬了一個小時的太陽。起來的時候，臉上有草的印子。') }, { t: '把該做的事做完', r: X => (X.wall(6), X.all(-2), '牆補好了，衣服也洗了。傍晚的時候，那片草地上只剩下影子。') }] }
+};
+for (const k in WXD) DIL['wx_' + k] = { nq: 1, wx: 1, ok: () => false, t: () => WXD[k].t, c: WXD[k].c };
+function wxPick(S) { if (S.day < 4 || S.day - (S.wxdd === undefined ? -9 : S.wxdd) < 4 || !ch(.5)) return ''; S.wxs = S.wxs || {}; const l = Object.keys(WXD).filter(k => WXD[k].w.split(' ').includes(S.wx) && S.day >= (WXD[k].d || 0) && !(S.day - (S.wxs[k] === undefined ? -99 : S.wxs[k]) < 22)); if (!l.length) return ''; const k = pick(l); S.wxs[k] = S.wxdd = S.day; return 'wx_' + k; }
+/* ---- 出門時，天氣才會有的遭遇 ---- */
+const wOn = (...w) => S => !w.includes(S.wx), sOn = n => S => seaI(S) !== n, CITY = 'conv hard market oldst mkt2 ustr mall stn hstn xshop apt condo school';
+Object.assign(EV, {
+  w_bus: { at: 'conv ustr stn mkt2 oldst hstn', no: wOn('雨', '雷雨', '豪雨'), wx: 1, t: '公車候車亭底下擠著五個人躲雨。走近才看出來，四個不是人，它們肩並肩站著，水從下巴滴下來。中間那個活的，抱著公事包，眼睛一直眨，不敢動。', c: [
+    { t: '丟石頭到馬路對面', pr: (S, p) => .6 + (sv(p, 'per') - 5) * .06, r: X => X.ok ? (X.hum(2), X.g('coffee'), X.g('umbr'), X.m(7), '四個頭一起轉過去，慢慢走進雨裡。他等它們走遠，腿一軟坐下來：「我以為我會站到死。」他把雨傘和一包咖啡塞過來，說反正都濕了。') : (X.hum(1), X.f('walk', 'office'), '石頭打在站牌上，彈了回來。四個頭轉過來，有兩個先走了過來。') }, { t: '直接打', r: X => (X.hum(1), X.f('walk', 'walk', 'office'), '傘骨、玻璃、雨水，全部混在一起。中間那個人抱著公事包，從縫裡鑽出去跑了，沒有回頭。') }, { t: '慢慢退開', r: X => (X.m(-6), X.hum(-1), '他看見你了。他的嘴巴動了動，沒有出聲。雨下得更大。') }] },
+  w_drain: { at: 'conv market hard school hosz stn apt', no: wOn('豪雨', '颱風'), wx: 1, t: '路口淹成一個池子，中間的水溝蓋不見了，水在那裡轉成一個漩渦。漩渦旁邊卡著一個登山背包，鼓鼓的。', c: [
+    { t: '用棍子勾過來', pr: (S, p) => .55 + (sv(p, 'agi') - 5) * .06, r: X => X.ok ? (X.g('can', 2), X.g('torch'), X.g('bandage'), '勾到了背帶，一點一點拖過來。裡面的東西用塑膠袋包了三層，是個很仔細的人。') : (X.hp(-6), X.wd('spr', 'll'), '背包晃了兩下，被吸了下去。自己的腳也差一點。') }, { t: '抱著電線桿，伸手去拿', pr: (S, p) => .45 + (sv(p, 'str') - 5) * .08, r: X => X.ok ? (X.g('can', 3), X.g('medkit'), '手指勾住背帶的那一刻，水底下有另一隻手，也勾住了。拔河拔贏了。') : (X.hp(-10), X.m(-5), '水底下的那隻手，先抓到的是手腕。') }, { t: '繞路', r: () => '走遠了，還聽得見水在吞東西的聲音。' }] },
+  w_uncle: { at: 'creek paddy pond port', no: wOn('雨', '豪雨', '颱風'), wx: 1, t: '一個阿伯穿著雨衣，站在水邊顧抽水機。水一直漲，機器一直咳。「這台一停，後面八戶就淹了。」他說，眼睛沒有離開過機器，「我顧了二十六年，沒有停過。」', c: [
+    { t: '留下來幫他', h: 2, r: X => (X.hum(2), X.m(9), X.g('fish', 2), X.g('rbt'), '兩個人輪流拉繩子。水退下去一個手掌高的時候，他從懷裡拿出兩條用報紙包著的魚乾，又看了看鞋子：「你那個不行啦，這雙給你。」') }, { t: '給他一瓶汽油', n: { gas: 1 }, r: X => (X.hum(2), X.m(5), X.fl('pump', 1), '他把油倒進去，一滴都沒有灑出來。機器咳了兩聲，順了。他終於轉過頭來笑，門牙少一顆。') }, { t: '勸他先走', pr: (S, p) => .3 + (sv(p, 'wil') - 5) * .05, tk: 'talk', r: X => X.ok ? (X.hum(1), X.m(3), '他拍了拍機器，像在拍一頭牛：「好啦，你也休息一下。」機器停了。他走的時候，一直回頭。') : (X.m(-3), '他搖搖頭。走到很遠，還聽得見機器在咳。') }] },
+  w_kite: { at: 'port pond mang camp trail paddy', no: wOn('強風'), wx: 1, t: '風這麼大，天上卻有一隻風箏，飛得很穩。順著線往下找，線綁在一個屋頂的水塔上，旁邊放著一張紙：「還有人看得見嗎？」', c: [
+    { t: '爬上去，拉三下線', pr: (S, p) => .6 + (sv(p, 'agi') - 5) * .06, r: X => X.ok ? (X.hum(1), X.m(12), X.g('snack', 2), '拉了三下。過了一會兒，更遠的地方，另一隻風箏升了起來，尾巴是紅色的。水塔後面藏著一包餅乾，上面寫著：「給上來的人。」') : (X.hp(-7), X.m(4), '爬到一半，梯子鬆了，摔在帆布上。躺著看那隻風箏，看了好久。') }, { t: '把線收下來', r: X => (X.g('cloth', 1), X.g('tape', 1), X.m(-4), '風箏掉下來的時候，紙上的眼睛還是笑的。線很長，收了二十分鐘。') }, { t: '在紙上加一行字', r: X => (X.m(6), '寫了「有」。只有一個字，寫得很大。') }] },
+  w_crane: { at: CITY, no: wOn('強風', '颱風'), wx: 1, t: '百貨公司的垂直廣告布被風扯開，整面拍打著大樓，每拍一次，樓上的玻璃就掉下來幾片。底下的馬路上，散著從櫥窗吹出來的衣服。', c: [
+    { t: '看準空檔衝進去撿', pr: (S, p) => .55 + (sv(p, 'agi') - 5) * .07, r: X => X.ok ? (X.g(pick(['jkt', 'leath', 'jean', 'snk'])), X.g('cloth', 2), '數好節奏，拍三下，停一下。衝出去，抱起來，衝回來。吊牌還在，打七折。') : (X.hp(-9), X.wd('cut', 'rh'), X.g('cloth', 2), '玻璃比布先到。') }, { t: '撿外圍的就好', r: X => (X.g('cloth', 2), '撿到兩件童裝，和一隻模特兒的手。手放回去了。') }, { t: '走騎樓，不要靠近', r: () => '走過去的時候，廣告上的女生一直在看，一直在笑。' }] },
+  w_white: { at: CITY + ' night gate temple', no: wOn('霧'), wx: 1, t: '霧裡站著一排人，手牽著手，站得很整齊，每個人之間隔一步。最前面的是個小女孩，她小聲說：「你要不要牽？牽著就不會走丟。」', c: [
+    { t: '牽上去', pr: (S, p) => .66 + (sv(p, 'per') - 5) * .04, r: X => X.ok ? (X.hum(1), X.m(10), X.g('can'), '走了十幾分鐘，誰都沒有說話。霧散的時候，大家同時放開手，才第一次看見彼此的臉。有人往口袋裡塞了一個罐頭。') : (X.f('walk', 'run'), X.m(-6), '走著走著，後面那隻手越來越冰。數了數人數，多了兩個。') }, { t: '問她，最後面那個是誰', pr: (S, p) => .5 + (sv(p, 'per') - 5) * .08, r: X => X.ok ? (X.hum(2), X.m(6), X.g('bandage', 2), '她回頭數，數到最後一個，不說話了。大家輕輕地，一個一個鬆開手。後來有個大人追上來，塞了兩捲繃帶，手還在抖。') : (X.m(-5), '「是我媽媽。」她說。媽媽低著頭，頭髮遮住了臉。沒有人敢去撥開。') }, { t: '說自己認得路', r: X => (X.m(-2), '他們從旁邊走過去，一個接一個，腳步聲很輕。最後一個，沒有腳步聲。') }] },
+  w_ship: { at: 'port mang pond', no: wOn('霧'), wx: 1, t: '霧角響了。一艘漁船從白茫茫裡慢慢滑過來，船上沒有人，引擎卻是熱的。甲板上的魚還在跳。', c: [
+    { t: '跳上去看看', pr: (S, p) => .6 + (sv(p, 'agi') - 5) * .05, r: X => X.ok ? (X.g('fish', 3), X.g('gas', 1), X.m(-2), '船艙裡一桌飯菜，六副碗筷，都還冒著煙。拿了魚和一桶油就下來了，沒有動那桌飯。') : (X.g('fish', 1), X.f('crawl', 'walk'), '艙門開了。六個人，穿著六件一樣的雨衣。') }, { t: '從岸上勾魚就好', r: X => (X.g('fish', 2), '勾到兩條。船沒有停，又慢慢滑進霧裡，好像只是順路經過。') }, { t: '把船綁好', h: 1, r: X => (X.hum(1), X.m(5), '打了一個水手結，不知道對不對。也許，有人會游回來。') }] },
+  w_sleep: { at: CITY + ' gas night', no: wOn('寒流'), wx: 1, t: '提款機的小隔間裡，有個人用紙箱把自己包起來，只露出眼睛。玻璃上全是霧氣，他用手指在上面寫：「今天幾號？」', c: [
+    { t: '告訴他，再分他一點吃的', n: { can: 1 }, r: X => (X.hum(2), X.m(7), X.g('elec', 2), X.g('scrap', 1), '他算了算手指，笑了：「那我撐過生日了。」他把提款機後面拆下來的零件，全部塞了過來。') }, { t: '在玻璃上寫日期', r: X => (X.hum(1), X.m(3), '他看了很久，在日期旁邊，畫了一個小蛋糕。') }, { t: '叫他把紙箱讓出來', off: (S, p) => p.wep ? '' : '手上沒有武器', r: X => (X.hum(-4), X.m(-9), X.g('cloth', 2), '他慢慢站起來，把紙箱一片一片摺好，交過來。走進風裡的時候，他穿著一件短袖。') }] },
+  w_frozen: { at: 'creek paddy pond trail orch camp hut', no: wOn('寒流'), wx: 1, t: '十幾隻殭屍站在冷風裡，全部凍住了，身上結著霜，太陽一照，亮晶晶的。中間有一個穿制服的，腰上掛著一整串裝備。', c: [
+    { t: '輕輕走進去拿', pr: (S, p) => .6 + (sv(p, 'agi') - 5) * .07, r: X => X.ok ? (X.g('ammo', 3), X.g('torch'), X.m(3), '側著身體，屏住呼吸，一步一步。解開扣環的時候，它的眼珠轉了一下。只有眼珠。') : (X.f('cop', 'walk'), '踩斷了一根樹枝，也可能是手指。冰裂開的聲音，從四面八方傳來。') }, { t: '趁現在，能打幾個算幾個', off: (S, p) => p.wep ? '' : '手上沒有武器', r: X => (X.S.stat.kill = (X.S.stat.kill || 0) + 4, X.m(-3), X.g('scrap', 2), '敲下去的聲音很清脆。敲到第四個，太陽從雲後面出來了，第五個的手指，動了一下。趕快走。') }, { t: '繞開', r: () => '走遠了再回頭，它們還是站著，好像在等誰喊「解凍」。' }] },
+  w_pool: { at: 'school uni camp condo', no: wOn('悶熱'), wx: 1, t: '游泳池裡居然還有半池水，綠綠的。三個國中生泡在裡面，書包放在岸上，看見有人來，其中一個說：「叔叔，你會去跟老師講嗎？」說完，自己愣住了。', c: [
+    { t: '也下去泡一下', h: 1, r: X => (X.m(14), X.hp(4), X.hum(1), '水是溫的，味道不太好。他們教了一種遊戲，看誰憋氣比較久。輸的人要說一個以前的祕密。') }, { t: '叫他們上來，太危險了', pr: (S, p) => .55 + (sv(p, 'wil') - 5) * .06, tk: 'talk', r: X => X.ok ? (X.hum(2), X.m(4), X.g('snack', 2), '三個人剛爬上岸，深水區就冒了一個泡。然後，又一個。他們把書包裡的零食全部倒出來：「都給你。」') : (X.m(-3), '「再五分鐘。」他們說。五分鐘以後，又說了一次。') }, { t: '裝幾瓶水就走', r: X => (X.g('dirty', 3), '瓶子咕嚕咕嚕地裝滿。身後有人在笑，好久沒有聽到那種笑聲了。') }] },
+  w_ice: { at: 'conv market night mkt2 mall', no: wOn('悶熱'), wx: 1, t: '一台冰淇淋車停在路邊，發電機還在轉，音樂也還在放。老闆趴在窗口，看起來像睡著了。冷凍櫃的燈，是亮的。', c: [
+    { t: '繞到後面開冷凍櫃', pr: (S, p) => .6 + (sv(p, 'per') - 5) * .05, r: X => X.ok ? (X.m(13), X.g('gas', 1), (X.p.wat = cl(X.p.wat + 16)), '芋頭、花生、還有一點點鳳梨。用手指挖著吃，吃到頭痛。臨走時，把油也抽走了。') : (X.f('fat'), X.m(4), '挖到第二口，老闆醒了。') }, { t: '先把音樂關掉', r: X => (X.m(3), X.g('elec', 2), '音樂停下來的那一秒，才發現附近有多少東西，本來是跟著它在走的。它們站在原地，不知道要去哪裡。') }, { t: '不要靠近', r: X => (X.m(-3), '走了兩條街，還聽得見那首歌。') }] },
+  w_thun: { at: 'gate hsr stn govt sci condo uni', no: wOn('雷雨'), wx: 1, t: '每打一次雷，廣場上的殭屍就全部跪下去，摀住耳朵。雷停了，又站起來。這樣重複了好幾次。廣場的另一頭，有一台翻倒的補給車。', c: [
+    { t: '算準雷聲，衝過去', pr: (S, p) => .52 + (sv(p, 'per') - 5) * .04 + (sv(p, 'agi') - 5) * .04, r: X => X.ok ? (X.g('can', 3), X.g('medkit'), X.g('ammo', 2), X.m(4), '看見閃電，數到三，跑。雷聲在頭頂炸開，幾百個人在旁邊跪著，像在求什麼。拿到東西，再等下一次閃電。') : (X.g('can', 1), X.f('run', 'office'), '跑到一半，雷沒有來。') }, { t: '等下一道雷，從旁邊溜過去', r: X => (X.g('snack', 2), '貼著牆走，走一段，停一段。只在邊上撿到兩包餅乾，不過，一根頭髮都沒有少。') }, { t: '看一會兒就走', r: X => (X.m(-4), '其中有一個，跪下去的時候，把身邊的小孩抱在懷裡。它們大概不知道自己在做什麼。') }] },
+  w_rainb: { at: 'creek paddy trail orch port pond farm hut', no: S => S.wx !== '晴' || !['雨', '雷雨', '豪雨', '颱風'].includes(S.wxy), wx: 1, t: '雨停了，天空掛著一道彩虹，完整的一整圈。田埂上坐著一對老夫妻，中間放著一壺茶，好像已經坐了很久。', c: [
+    { t: '過去坐一下', h: 1, r: X => (X.m(15), X.g('herb', 1), X.g('orange', 2), '茶是涼的，很好喝。老先生說，他們每次吵架，只要下過雨就會和好。老太太說：「那是因為他淋到感冒，要我照顧。」') }, { t: '揮揮手就好', r: X => (X.m(7), '他們也揮了揮手，兩個人一起，動作一模一樣。') }] },
+  s_persi: { at: 'orch trail hut paddy', no: sOn(0), wx: 1, t: '曬柿餅的竹架還在，一整片橘色，在風裡輕輕晃。一個阿婆拿著竹竿在趕鳥，看不太清楚，把來的人也當成鳥，揮了一竿子。', c: [
+    { t: '幫她把架子收進去', h: 1, r: X => (X.hum(1), X.m(8), X.g('persi', 4), '收完，她用手摸了摸你的臉：「不是阿明喔。」然後抓了一大把柿餅，「沒關係，阿明也愛吃。」') }, { t: '用東西跟她換', n: { snack: 1 }, r: X => (X.g('persi', 4), X.m(3), '她咬了一口餅乾，皺眉頭：「太甜。」還是整包收下了。') }, { t: '趁她轉身，拿幾個', r: X => (X.g('persi', 3), X.hum(-2), X.m(-4), '她沒有看見。她對著空掉的那一格說：「鳥仔，留一點給別人。」') }] },
+  s_fire: { at: 'paddy farm orch hut camp', no: sOn(0), wx: 1, t: '田裡在燒稻草，煙直直往上。燒的人全身包得只剩眼睛，他說煙可以蓋掉人的味道，在煙裡走，它們聞不到。', c: [
+    { t: '跟他學怎麼燒', h: 1, r: X => (X.m(4), X.S.pat = (X.S.pat || 0) + 1, X.g('wood', 2), '他教你怎麼疊才不會起火，只會起煙。回家以後，在圍牆外也燒了一小堆。今天晚上，應該會安靜一點。') }, { t: '在煙裡走一段', pr: () => .7, r: X => X.ok ? (X.g('rice', 2), X.m(3), '煙裡有好幾隻，就站在旁邊，鼻子一抽一抽的，找不到人。從它們中間走過去，在田埂上撿到一袋米。') : (X.hp(-5), X.m(-3), '忍不住咳了一聲。只有一聲。') }] },
+  s_lunar: { at: 'temple oldst mkt2 night conv', no: sOn(1), wx: 1, t: '有人在騎樓擺了一張桌子，賣春聯，一張換一樣東西。寫字的是個退休的校長，手凍得發紫，每一筆還是很直。', c: [
+    { t: '用罐頭換一張', n: { can: 1 }, r: X => (X.hum(1), X.all(9), '他問要寫什麼。想了很久，說，寫「全家都在」。他寫完，自己看了一會兒，才捨得遞過來。') }, { t: '幫他把手搓熱', r: X => (X.hum(2), X.m(8), '他的手很小，很乾。「我以前打過很多學生的手心。」他說，「現在想，應該要多握一下。」') }, { t: '問他要不要跟著走', pr: (S, p) => .4 + (sv(p, 'wil') - 5) * .05, tk: 'talk', r: X => X.ok ? (X.hum(1), X.m(4), X.g('book', 2), '「我還有四十幾張沒有寫。」他說，「不過這些書，你先幫我帶走。」') : (X.m(-1), '他搖搖頭，蘸了墨，繼續寫下一張。') }] },
+  s_shoot: { at: 'trail orch hut creek', no: sOn(2), wx: 1, t: '竹林裡霧濛濛的，地上到處是剛冒頭的筍子。一個少年拿著鋤頭，挖得很急，旁邊的竹簍已經滿了：「天亮以前要挖完，我媽說的。」天早就亮了。', c: [
+    { t: '跟他一起挖', h: 1, r: X => (X.g('shoot', 4), X.m(4), '他說話的時候，一直往山下看。竹簍滿了，他又拿出另一個。「我媽在下面等。」他說。山下，沒有炊煙。') }, { t: '叫他先吃點東西', n: { snack: 1 }, r: X => (X.hum(2), X.m(5), X.g('shoot', 5), '他吃到一半，哭了出來，哭完，把整簍筍子推了過來：「她吃不到了。你們幫她吃。」') }, { t: '自己在旁邊挖幾個', r: X => (X.g('shoot', 2), '挖了兩根。鋤頭的聲音，一直到很遠都還聽得見。') }] },
+  s_ghost: { at: 'temple oldst night gate mkt2', no: sOn(3), wx: 1, t: '七月。廟口擺了滿滿一桌供品，都是真的：餅乾、汽水、一整隻雞。香還在燒。旁邊沒有半個人，只有一塊牌子：「給好兄弟，活人請勿動手。」', c: [
+    { t: '拜一拜，然後拿一點', r: X => (X.g('snack', 2), X.g('soda', 2), X.m(ch(.5) ? 3 : -3), '雙手合十，說了聲不好意思。風吹過來，香灰掉了一截，剛好落在餅乾旁邊，像在說，這包可以。') }, { t: '全部拿走', r: X => (X.g('snack', 3), X.g('soda', 3), X.g('can', 2), X.hum(-2), X.m(-8), '背包塞滿了。走了一段路，總覺得後面有人跟著，回頭看，一個也沒有。一整條街，一個也沒有。') }, { t: '再添一樣東西上去', n: { water: 1 }, r: X => (X.hum(2), X.all(7), '把水倒進空杯子裡，擺正。唸了幾個名字。這幾個月，名字越唸越長了。') }] },
+  s_sea: { at: 'port mang pond', no: sOn(3), wx: 1, t: '沙灘上插著一支陽傘，底下躺著一個戴墨鏡的男人，身邊有冰桶。他抬了抬墨鏡：「我等這個假，等了三年。」海裡，有幾十個頭載浮載沉。', c: [
+    { t: '坐下來，喝一瓶', r: X => (X.m(12), X.g('soda', 1), '他說，公司的主管就在海裡，左邊數過來第三個。他每天來這裡，對著他喝汽水。') }, { t: '問他晚上怎麼辦', r: X => (X.m(4), X.g('fish', 2), X.g('gog'), '「退潮，它們就跟著退。漲潮我就走。」他指指手錶，把蛙鏡和兩條魚送了過來，「這個，比上班簡單。」') }, { t: '叫他別鬧了，快走', r: X => (X.m(-2), '他把墨鏡戴了回去：「你先走啦，我還有四天。」') }] }
+});
+for (const k in EV) if (/^[ws]_/.test(k)) EV[k].d = EV[k].d || 3;
+/* ================= 每天都會看到的句子，多幾種寫法 ================= */
+VAR.push(
+  [/^(\{.\})傷口還在流血醒來。（(-\d+)）$/, ['$1醒來的時候，床單上有一塊新的紅色。傷口還在流血。（$2）', '$1一翻身就痛醒了。繃帶已經濕透，血還沒有停。（$2）', '$1是被自己的血冷醒的。得先把傷口處理好。（$2）', '$1坐起來，眼前黑了一下。血順著手指，一滴一滴落在拖鞋上。（$2）', '$1昨晚沒有包紮。早上，枕頭邊多了一圈深色的印子。（$2）']],
+  [/^(\{.\})的戰鬥升到 (\d+) 級！/, ['$1的戰鬥升到 $2 級！', '$1出手的時候，已經不會先閉眼睛了。戰鬥升到 $2 級！', '$1的手心長了繭，剛好是刀柄的形狀。戰鬥升到 $2 級！', '$1現在知道要打哪裡了，也知道打完要往哪裡退。戰鬥升到 $2 級！'], 1],
+  [/^(\{.\})的搜刮升到 (\d+) 級！/, ['$1的搜刮升到 $2 級！', '$1看一眼鞋櫃，就知道這一家住過幾個人。搜刮升到 $2 級！', '$1學會先聽，再摸，最後才看。搜刮升到 $2 級！', '別人找過的地方，$1還是能再找出一點什麼。搜刮升到 $2 級！'], 1],
+  [/^(\{.\})的農耕升到 (\d+) 級！/, ['$1的農耕升到 $2 級！', '$1蹲在田邊，抓一把土，就知道該不該澆水。農耕升到 $2 級！', '$1指甲縫裡的土，已經洗不掉了。農耕升到 $2 級！'], 1],
+  [/^(\{.\})的醫護升到 (\d+) 級！/, ['$1的醫護升到 $2 級！', '$1包紮的時候，手不抖了。醫護升到 $2 級！', '$1現在會先說「會有一點痛」，再動手。醫護升到 $2 級！'], 1],
+  [/^(\{.\})的料理升到 (\d+) 級！/, ['$1的料理升到 $2 級！', '同樣的地瓜，$1煮出來就是比較好吃。料理升到 $2 級！', '$1不用試味道了，聞一下就知道差什麼。料理升到 $2 級！'], 1],
+  [/^(\{.\})的木工升到 (\d+) 級！/, ['$1的木工升到 $2 級！', '$1釘的釘子，現在十根有九根是直的。木工升到 $2 級！', '$1敲兩下木頭，就聽得出裡面有沒有空。木工升到 $2 級！'], 1],
+  [/^接到一些生水×(\d+)。$/, ['接到一些生水×$1。', '水桶裡積了生水×$1，上面漂著一片葉子。要煮過才能喝。', '屋簷滴下來的水，一個晚上，生水×$1。', '臉盆、鍋子、安全帽，能接水的都拿出去了。生水×$1。']],
+  [/^颱風把圍牆吹鬆了一段。（(-\d+)）$/, ['颱風把圍牆吹鬆了一段。（$1）', '早上去看牆，釘子一根一根浮了起來，像起了雞皮疙瘩。（圍牆 $1）', '一棵路樹倒在圍牆上。樹沒事，牆有事。（圍牆 $1）']],
+  [/^(\{.\})做好了繃帶×(\d+)。$/, ['$1做好了繃帶×$2。', '$1把舊床單撕成一條一條，煮過，晾乾，捲好。繃帶×$2。', '$1撕布的時候，看見上面有小熊的圖案，停了一下，還是撕了。繃帶×$2。', '$1捲了繃帶×$2，每一捲都捲得很緊。']],
+  [/^(\{.\})低頭忙了一陣，做出(.+)×(\d+)。$/, ['$1低頭忙了一陣，做出$2×$3。', '$1做東西的時候，舌頭會微微伸出來。$2×$3，好了。', '$1把桌上的碎屑掃進手心，$2×$3，排成一排。']],
+  [/^(\{.\})吞下抗生素，坐著等手不再發抖。/, ['$1吞下抗生素，坐著等手不再發抖。', '$1把抗生素一顆一顆排在桌上，數好天數，才吞下第一顆。', '$1吞了抗生素，對著鏡子看自己的眼睛，看了很久。還是自己的眼睛。', '$1吃了藥，把袖子拉開看了一眼，又趕快拉下來。黑色的線，好像短了一點。'], 1],
+  [/^(\{.\})打開急救包，從頭到腳處理了一遍。/, ['$1打開急救包，從頭到腳處理了一遍。', '$1咬著毛巾，把每一道傷口都清乾淨、縫好、包起來。', '$1照著說明書一步一步來，說明書的最後一行寫著：「請儘速就醫。」'], 1],
+  [/^血月升起，整個天空都是紅的。街上每一個都停下來，抬頭看了一會兒，然後開始跑。$/, ['血月升起，整個天空都是紅的。街上每一個都停下來，抬頭看了一會兒，然後開始跑。', '月亮升上來的時候，沒有人說話。那個顏色照在每個人臉上，看起來，大家都像受了傷。', '血月。連風都停了。街的那一頭，傳來好幾百雙腳，同時開始跑的聲音。']],
+  [/^昨晚的月亮邊緣開始滲血。兩天後就是血月。$/, ['昨晚的月亮邊緣開始滲血。兩天後就是血月。', '月亮長出一圈紅邊，像發炎的眼睛。再兩天，就是血月。', '有人半夜起來上廁所，看見月亮，回來就睡不著了。兩天後，血月。']],
+  [/^水龍頭還有水，趁早裝了乾淨的水×(\d+)。$/, ['水龍頭還有水，趁早裝了乾淨的水×$1。', '水龍頭咳了兩聲，吐出一口黃的，然後才是清的。裝了乾淨的水×$1。', '能裝水的都裝滿了，連花瓶都拿出來用。乾淨的水×$1。']],
+  [/^(\{.\})收成了(.+)！$/, ['$1收成了$2！', '$1把土撥開，裡面躺著$2。蹲著笑了一會兒，才開始挖。', '$1收了$2，抱回來的時候，懷裡都是泥土的味道。', '$1收成了$2。這是這個世界上，少數講信用的東西。']],
+  [/^前幾天的事，還沒有結束。$/, ['前幾天的事，還沒有結束。', '有些事以為過去了，其實只是走得比較慢。', '那件事，自己找上門來了。']],
+  [/^裡面已經打起來了。(\{.\})衝了進去！$/, ['裡面已經打起來了。$1衝了進去！', '還沒進門，就聽見打翻東西的聲音。$1丟下背包，衝了進去！', '$1在外面聽見那個聲音，腳比腦袋先動。']]
+);
+/* 收工、修牆的句子太常見，直接在原來那一組多加幾種 */
+{ const f = s => VAR.find(v => v[0].source.includes(s)); const a = f('收工了，把門閂推上'); a && a[1].push('$1把口袋裡的東西一樣一樣拿出來，排在桌上，看著它們，坐了一會兒。', '$1收工了。先洗手，再洗臉，最後才敢照鏡子。', '$1把椅子頂在門把底下。頂好了，又去推了推窗戶。', '$1收工了，在牆上的日曆畫掉一格。', '$1把鞋帶解開，又重新綁好，才去吃飯。', '$1收工了，坐在樓梯上，把今天見過的臉，在心裡過了一遍。'); const b = f('\\})喝了乾淨的水'); b && b[1].push('$1喝了水，把最後一滴倒在手心，抹了抹臉。', '$1舉起杯子，對著空氣敬了一下，喝掉。'); }
+return { WXI, wxFc, WXH, WXD, WXA, wxHome, wxPick, wxGo, wetW, SEN, seaL, QN, WI, AFW, AFC, CLO, SLOTS, SLN, wName, wLine, cLine, eqp, sumE, sameQ, sameC, SMUP, upWhy, mkW, mkC, rollQ, isC, SMITH, smWhy, SALV, salvG, spare, SWN, TALKJ, tkT, castDay, killH, IT, LOC, ZB, SK, JOB, BLD, CROP, WMAX, DAYH, BP, WT, effs, wn, worst, wound, limp, healT, canTreat, TD, ZONE, tdOf, wealth, foodV, dullN, tired, dread, fearW, PJ, pjs, uti, genOn, lit, fridge, estRaid, COOK, DISH, dishes, SEN, seaI, seaL, inSea, warmH, GOAL, gSt, gDn, gWhy, CSE, fday, tMap, fmK, trN, trFull, nTy, _raid: startRaid, GENN, NPC, JOBS, QK, nv, nW, nState, rel, relN, foes, relA, relDay, nqPick, NQ, SPAT, PSPAT, WARMS, SPE, MENDT, FISTT, npcWill, eatN, eatAll, foodAll, FOODS, BM2, SKN, NSK, mt, NONEV: SVE, TRL, MOODN, npcs, nlv, npcCap, trs, trCap, btEnd, btSim, fuelMax, BLK, blkDay, blkLeft, left, leftW, PERK, perk, crew, SEA, title, NOTE, goal, ez, bleeds, WHAT, XPT, fresh, join, menu, act, chat, lv, rlv, nrl, SKM, cap, cnt, checkReady, checkEve, say, settle, expire, fix, EV, DIL, FUT, TK, epi, HUMW, fill, CO, QZ, synL, SYNW, coT, duo, trav, manyP, packR, REG, regDay, goD, canKit, KITMAX, clk, part, raidT, isBM, toBM, ST, sv, mx, WEAR, dayH, dist };
 })();
 if (typeof module !== 'undefined') module.exports = Game;
 </script>
@@ -4435,6 +4614,12 @@ const openCx = () => { $('menu').close(); codex(); $('codex').showModal(); }; $(
 $('dueb').onclick = () => send('delay');
 $('sback').onclick = () => { tab = tab === 'pack' ? packFrom : ''; drawDock(); pin(); };
 $('create').onclick = () => { create(false); if (S && !S.solo && !pal()) toast('房間開好了，到「選單」就能邀請對方'); }; $('solo').onclick = () => create(true); $('joinf').onsubmit = e => { e.preventDefault(); joinRoom(); }; $('cancel').onclick = leave;
+/* 點天數看天氣 */
+const openWx = () => { if (!S || !Game.WXI[S.wx]) return; const b = $('wxin'), I = Game.WXI[S.wx], fc = Game.wxFc(S); b.textContent = ''; b.append(el('h2', '', `今天：${S.wx}`), el('p', 'wxs', I.s)); const u = el('ul', 'wxl'); I.o.forEach(t => u.append(el('li', '', t))); b.append(u);
+  if (S.day > 1 && fc) { const J = Game.WXI[fc[0]] || { s: '' }; b.append(el('h3', '', `明天${fc[1] ? '' : '可能'}：${fc[0]}`), el('p', 'wxs', `${J.s}。${fc[1] ? '廣播說的。' : '看天色猜的，不一定準。'}`)); }
+  if (S.free) { const E = Game.SEN[Game.seaI(S)]; b.append(el('h3', '', `季節：${E.n}（還有 ${Game.seaL(S)} 天）`), el('p', 'wxs', E.d + '。')); }
+  b.append(el('p', 'note', '雨衣擋雨、厚外套和皮衣擋寒流、雨鞋和登山鞋走淹水的地方、帽子擋太陽。')); $('wxd').showModal(); };
+{ const q = $('day').parentElement; q.setAttribute('role', 'button'); q.tabIndex = 0; q.onclick = openWx; q.onkeydown = e => { if (e.key === 'Enter') openWx(); }; $('wxc').onclick = () => $('wxd').close(); }
 $('invitebtn').onclick = invite; $('mcopy').onclick = invite; $('gear').onclick = openMenu; $('pal').onclick = () => { if (pal()) { $('pald').showModal(); drawPald(); $('pald').scrollTop = 0; } }; $('hint1').onclick = () => { const m = me(); if (m && $('hint1').classList.contains('gl')) openBody(m.id, 'note'); else if (m && /狀態列/.test($('hint1').textContent)) openBody(m.id); }; $('mskill').onclick = () => { $('menu').close(); openBody(me().id, 'skill'); }; $('qclose').onclick = () => $('qd').close(); $('qd').addEventListener('click', e => { if (e.target === $('qd')) $('qd').close(); }); $('bclose').onclick = () => $('bodyd').close(); $('me').onclick = () => { if (me()) openBody(me().id); }; $('nclose').onclick = () => $('newsd').close(); $('snews').onclick = openNews; $('mnews').onclick = () => { $('menu').close(); openNews(); }; document.querySelectorAll('#newsk button').forEach(b => { b.onclick = () => { nwF = b.dataset.k; drawNews(); }; }); $('logdn').onclick = () => { const b = $('log'); b.scrollTop = Math.min(logBot(), b.scrollTop + b.clientHeight * .85); }; $('say1').onclick = () => { $('chatf').hidden = !$('chatf').hidden; if (!$('chatf').hidden) calls($('cq'), () => { $('chatf').hidden = true; }); }; $('pclose').onclick = () => $('pald').close(); $('link').onclick = () => { if (S && !S.solo && !links) return toast('目前連不上線。在 Claude 裡預覽時不能連線，要放到網址上，用手機瀏覽器開才行。'); if (S && !S.solo && !pal()) openMenu(); }; $('mclose').onclick = () => $('menu').close(); $('mleave').onclick = leave; $('endstay').onclick = () => { $('end').close(); send('stay'); }; $('endx').onclick = () => $('end').close();
 $('msave').onclick = () => copy('MORI1.' + btoa(unescape(encodeURIComponent(JSON.stringify({ S, cid })))), '存檔已複製，可以貼到記事本');
 /* ---------- 線上更新：放在網站上時才會檢查 ---------- */
