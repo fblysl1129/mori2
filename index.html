@@ -312,7 +312,7 @@ body.sheeton #snews{padding:5px 14px!important;border-top:1px solid var(--line)}
 <dialog id="end"><h2 id="endt"></h2><div id="epi"></div><p id="endp"></p><button id="endstay" class="main" type="button" hidden>留下來，繼續活下去</button><button id="endx" class="alt" type="button">先看看</button></dialog>
 <div id="hurt" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
-<script>window.__V='2026.12.26-2331'</script>
+<script>window.__V='2026.12.26-2335'</script>
 <script>
 /* ================= 即時守城 ================= 5 路、8 列；y 0 是巷口、8 是圍牆。純計算，不碰畫面，所以能用程式快轉測試 */
 const BT = (() => {
@@ -1855,7 +1855,7 @@ Object.assign(EV, {
 });
 const S0kin = S => S.day < 9 ? ['thug'] : ['thug', 'thug'];
 /* 打在活人身上，寫法不一樣 */
-const HITHU = { fist: ['一拳打在{Z}的下巴上，牙齒撞出聲音', '用肩膀把{Z}撞在牆上', '膝蓋頂進{Z}的肚子'], blunt: ['的{W}敲在{Z}的手臂上，他痛得叫了出來', '的{W}掃中{Z}的小腿，他跪了下去', '的{W}打在{Z}的肩膀上，棍子差點脫手'], edge: ['的{W}劃過{Z}的手臂，血一下子染紅袖子', '的{W}砍在{Z}的大腿上，他罵了一聲髒話', '的{W}擦過{Z}的肋骨，他倒退了兩步'], shot: ['的{W}射中{Z}的肩膀', '的{W}打中{Z}的腿，他抱著膝蓋倒下去', '的{W}擦過{Z}的脖子，他伸手去摸，滿手都是血'] };
+const HITHU = { fist: ['一拳打在{Z}的下巴上，牙齒撞出聲音', '用肩膀把{Z}撞在牆上', '膝蓋頂進{Z}的肚子'], blunt: ['{W}敲在{Z}的手臂上，他痛得叫了出來', '{W}掃中{Z}的小腿，他跪了下去', '{W}打在{Z}的肩膀上，棍子差點脫手'], edge: ['{W}劃過{Z}的手臂，血一下子染紅袖子', '{W}砍在{Z}的大腿上，他罵了一聲髒話', '{W}擦過{Z}的肋骨，他倒退了兩步'], shot: ['{W}射中{Z}的肩膀', '{W}打中{Z}的腿，他抱著膝蓋倒下去', '{W}擦過{Z}的脖子，他伸手去摸，滿手都是血'] };
 const DIEH = ['{Z}倒在地上，沒有再站起來。他們原本也只是想活下去。', '{Z}張開嘴想說什麼，最後只吐出一口氣。', '{Z}倒下去的時候，還伸手想抓住什麼。', '{Z}靠著牆坐了下來，像只是累了。血從他身體底下慢慢流出來，是紅的。'];
 /* 門口的事，也有好幾種開頭 */
 const ALT = {
