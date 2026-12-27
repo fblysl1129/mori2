@@ -382,7 +382,7 @@ html.lg .note{font-size:16.5px}html.lg #pal{font-size:15.5px}html.lg .gt{font-si
 <dialog id="end"><h2 id="endt"></h2><div id="epi"></div><p id="endp"></p><button id="endstay" class="main" type="button" hidden>留下來，繼續活下去</button><button id="endx" class="alt" type="button">先看看</button></dialog>
 <div id="hurt" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
-<script>window.__V='2026.12.27-1706';window.__N="守城加強：大場面前後門耐久 109→178（圍牆滿級時，防爆門減傷後等效約 278），側門 46→74、地下室門 32→52。自動弩傷害 8/12/18→12/18/27，射速 1.5 秒→1.2 秒，耐久也提高。"</script>
+<script>window.__V='2026.12.27-1710';window.__N="陷阱加強＋新增2種：尖刺坑/火溝/滾木/電網傷害與耐久上調約四成，路障/誘餌/掩體耐久提高。新陷阱碎玻璃毯（減速25%＋持續流血4/7/11，空瓶成本）與汽油桶（靠近自動引爆，範圍傷害45/70/100並擊退，爆完消失）。"</script>
 <script>
 /* ================= 即時守城 ================= 5 路、8 列；y 0 是巷口、8 是圍牆。純計算，不碰畫面，所以能用程式快轉測試 */
 const BT = (() => {
@@ -393,7 +393,7 @@ const EK = {
   boss: { sp: .13, big: 1, spawn: 1 }, thug: { sp: .42 }, gunner: { sp: .34, r: 3.2 }, shield: { sp: .3, sh: 1 }, bomber: { sp: .4, r: 2.4, bomb: 1 }, chief: { sp: .24, big: 1, aura: 1 }
 };
 const EL = { rage: '狂暴', iron: '鐵皮', regen: '再生', split: '分裂' };
-const TR = { spike: { hp: [40, 70, 110], v: [7, 11, 16] }, net: { hp: [70, 120, 190], block: 1 }, bolt: { hp: [50, 75, 110], v: [12, 18, 27], block: 1 }, fire: { hp: [50, 80, 120], v: [5, 8, 12] }, shock: { hp: [45, 70, 100], v: [.9, 1.3, 1.7] }, log: { hp: [60, 80, 100], v: [24, 36, 52] }, lure: { hp: [110, 170, 250], block: 1 }, bag: { hp: [90, 150, 230] } };
+const TR = { spike: { hp: [55, 90, 140], v: [10, 16, 24] }, net: { hp: [95, 160, 250], block: 1 }, bolt: { hp: [50, 75, 110], v: [12, 18, 27], block: 1 }, fire: { hp: [65, 105, 155], v: [8, 12, 18] }, shock: { hp: [60, 95, 135], v: [1.2, 1.8, 2.4] }, log: { hp: [80, 110, 140], v: [34, 50, 72] }, lure: { hp: [150, 230, 340], block: 1 }, bag: { hp: [120, 200, 310] }, glass: { hp: [35, 55, 80], v: [4, 7, 11] }, barrel: { hp: [30, 45, 60], v: [45, 70, 100], block: 1 } };
 const cell = (B, x, y) => B.tr.find(t => t.x === x && t.y === y);
 const fx = (B, k, x, y, v) => { B.fx.push({ n: ++B.fn, k, x: +x.toFixed(2), y: +y.toFixed(2), v }); if (B.fx.length > 40) B.fx.splice(0, B.fx.length - 40); };
 /* ================= 圍城與守屋 ================= 7×11 的俯視地圖。siege：四面圍籬、中間是房子；home：看進屋裡，六個門窗 */
@@ -471,6 +471,8 @@ function stepB(B, dt) {
     if (t.k === 'spike' && t.cd <= 0 && on.length) { t.cd = 1; on.slice(0, 3).forEach(e => hurtE(B, e, D.v[t.l])); t.hp -= 1.2 * Math.min(3, on.length); }
     if (t.k === 'fire' && B.fire && t.cd <= 0 && on.length) { t.cd = 1; on.forEach(e => hurtE(B, e, D.v[t.l] * (OUT(t.x) ? md === 'rain' ? .5 : md === 'heat' ? 1.4 : 1 : 1), 1)); t.hp -= .8; }
     if (t.k === 'shock' && B.pw && t.cd <= 0 && on.length) { t.cd = 3.2; on.forEach(e => { e.st = T + D.v[t.l]; hurtE(B, e, 3, 1); }); t.hp -= 2; fx(B, 'z', t.x, t.y); }
+    if (t.k === 'glass' && t.cd <= 0 && on.length) { t.cd = 1; on.forEach(e => hurtE(B, e, D.v[t.l], 1)); t.hp -= .5; }
+    if (t.k === 'barrel' && on.length) { B.en.filter(e => e.hp > 0 && !e.dig && near2(e, t, 1.5)).forEach(e => { hurtE(B, e, D.v[t.l], 1); const dx = e.x - t.x, dy = e.y - t.y, L = Math.hypot(dx, dy) || 1; e.x += dx / L * .35; e.y += dy / L * .35; }); fx(B, 's', t.x, t.y, '砰！'); t.hp = 0; }
     if (t.k === 'lure' && t.cd <= 0) { t.cd = 1.2; if (B.en.some(e => near2(e, t, 2.7) && !e.dig)) fx(B, 's', t.x, t.y, '♪'); }
     if (t.k === 'bolt' && t.cd <= 0) { const e = B.en.filter(e => e.hp > 0 && !e.dig && seeB(t, e, RA + .4)).sort((a, b) => Math.abs(a.x - t.x) - Math.abs(b.x - t.x))[0]; if (e) { t.cd = 1.2; hurtE(B, e, D.v[t.l], 1); fx(B, 'a', t.x, t.y, [+e.x.toFixed(2), +e.y.toFixed(2)]); } } }
   for (const p of B.pp) {
@@ -486,7 +488,7 @@ function stepB(B, dt) {
   for (const e of B.en) { if (e.hp <= 0) continue; if (e.dtt > T) { e.hp -= e.dot * dt; if (e.hp <= 0) continue; } const E = EK[e.k] || EK.walk, Z = B.zb[e.k]; if (e.el === 'regen') e.hp = Math.min(e.mx, e.hp + e.mx * .025 * dt); if (e.st > T) continue; e.cd -= dt; e.sc -= dt;
     if (E.sc && e.sc < 0) { e.sc = 9; if (B.en.length < 26) { spawnB(B, 'walk', 13, '', e.g % 2, e.v); fx(B, 's', e.x, e.y, '尖嘯'); } } if (E.spawn && e.sc < 0) { e.sc = 7; if (B.en.length < 26) spawnB(B, pick(['walk', 'run', 'office']), 12, '', e.g, e.v, { x: e.x, y: e.y, s: e.s }); }
     if (E.heal && e.sc < 0) { e.sc = 3; B.en.forEach(o => { if (o !== e && near2(o, e, 1.6) && o.hp < o.mx) { o.hp = Math.min(o.mx, o.hp + 8); fx(B, 'g', o.x, o.y); } }); }
-    const P = pathB(B, e), n = P.length - 1, slow = B.tr.some(t => t.hp > 0 && (t.k === 'net' || t.k === 'shock' && !B.pw) && near2(t, e, .9)) ? .65 : 1, v = E.sp * 1.25 * ES * slow * (aura && !E.aura ? 1.25 : 1) * (e.el === 'rage' ? 1.5 : 1) * (.9 + (e.i % 5) * .05), atk = Z.a * B.ez * (e.el === 'rage' ? 1.25 : 1), N = P[Math.min(e.s, n)], go = q => { const vv = Math.abs(q.y - e.y) > .03, s = v * dt * (vv ? .6 : 1); if (vv) { if (Math.abs(q.x - e.x) > .06) { const d = q.x - e.x; e.x += Math.sign(d) * Math.min(v * dt, Math.abs(d)); return 0; } const d = q.y - e.y; if (Math.abs(d) <= s) { e.y = q.y; return 1; } e.y += Math.sign(d) * s; return 0; } e.y = q.y; const d = q.x - e.x; if (Math.abs(d) <= s) { e.x = q.x; return 1; } e.x += Math.sign(d) * s; return 0; };
+    const P = pathB(B, e), n = P.length - 1, slow = (B.tr.some(t => t.hp > 0 && (t.k === 'net' || t.k === 'shock' && !B.pw) && near2(t, e, .9)) ? .65 : 1) * (B.tr.some(t => t.hp > 0 && t.k === 'glass' && near2(t, e, .9)) ? .75 : 1), v = E.sp * 1.25 * ES * slow * (aura && !E.aura ? 1.25 : 1) * (e.el === 'rage' ? 1.5 : 1) * (.9 + (e.i % 5) * .05), atk = Z.a * B.ez * (e.el === 'rage' ? 1.25 : 1), N = P[Math.min(e.s, n)], go = q => { const vv = Math.abs(q.y - e.y) > .03, s = v * dt * (vv ? .6 : 1); if (vv) { if (Math.abs(q.x - e.x) > .06) { const d = q.x - e.x; e.x += Math.sign(d) * Math.min(v * dt, Math.abs(d)); return 0; } const d = q.y - e.y; if (Math.abs(d) <= s) { e.y = q.y; return 1; } e.y += Math.sign(d) * s; return 0; } e.y = q.y; const d = q.x - e.x; if (Math.abs(d) <= s) { e.x = q.x; return 1; } e.x += Math.sign(d) * s; return 0; };
     if (e.dig) { if (Math.abs(N.x - e.x) > .05) { const d = N.x - e.x; e.x += Math.sign(d) * Math.min(v * .6 * dt, Math.abs(d)); continue; } e.dig = 0; fx(B, 'b', e.x, e.y); fx(B, 's', e.x, e.y, '從地下鑽出來了！'); }
     const hold = N.gt !== undefined && B.gates[N.gt].hp > 0 && !e.loot && Math.abs(N.x - e.x) < .08 && Math.abs(N.y - e.y) < .08;
     { const foe = alive.filter(p => !p.dn && (E.r ? near2(p, e, E.r) || p.y > .5 && seeB(p, e, E.r) : near2(p, e, 1.02))).sort((a, b) => Math.abs(a.x - e.x) - Math.abs(b.x - e.x)).find(p => sepB(B, e, p) || E.r || (eng[p.id] || 0) < (cover(B, p, e) ? 2 : 1));
@@ -532,6 +534,8 @@ function stepS(B, dt) {
     if (t.k === 'spike' && t.cd <= 0 && on.length) { t.cd = 1; on.slice(0, 3).forEach(e => hurtE(B, e, D.v[t.l])); t.hp -= 1.2 * Math.min(3, on.length); }
     if (t.k === 'fire' && B.fire && t.cd <= 0 && on.length) { t.cd = 1; on.forEach(e => hurtE(B, e, D.v[t.l] * (md === 'rain' ? .5 : md === 'heat' ? 1.4 : 1), 1)); t.hp -= .8; }
     if (t.k === 'shock' && B.pw && t.cd <= 0 && on.length) { t.cd = 3.2; on.forEach(e => { e.st = T + D.v[t.l]; hurtE(B, e, 3, 1); }); t.hp -= 2; fx(B, 'z', t.x, t.y); }
+    if (t.k === 'glass' && t.cd <= 0 && on.length) { t.cd = 1; on.forEach(e => hurtE(B, e, D.v[t.l], 1)); t.hp -= .5; }
+    if (t.k === 'barrel' && on.length) { B.en.filter(e => e.hp > 0 && !e.dig && near2(e, t, 1.5)).forEach(e => { hurtE(B, e, D.v[t.l], 1); const dx = e.x - t.x, dy = e.y - t.y, L = Math.hypot(dx, dy) || 1; e.x += dx / L * .35; e.y += dy / L * .35; }); fx(B, 's', t.x, t.y, '砰！'); t.hp = 0; }
     if (t.k === 'lure' && t.cd <= 0) { t.cd = 1.2; if (B.en.some(e => near2(e, t, 2.7) && !e.dig)) fx(B, 's', t.x, t.y, '♪'); }
     if (t.k === 'bolt' && t.cd <= 0) { const e = B.en.filter(e => e.hp > 0 && !e.dig && near2(e, t, RA + .4)).sort((a, b) => Math.hypot(a.x - t.x, a.y - t.y) - Math.hypot(b.x - t.x, b.y - t.y))[0]; if (e) { t.cd = 1.2; hurtE(B, e, D.v[t.l], 1); fx(B, 'a', t.x, t.y, [+e.x.toFixed(2), +e.y.toFixed(2)]); } } }
   for (const p of B.pp) {
@@ -546,7 +550,7 @@ function stepS(B, dt) {
   for (const e of B.en) { if (e.hp <= 0) continue; if (e.dtt > T) { e.hp -= e.dot * dt; if (e.hp <= 0) continue; } const E = EK[e.k] || EK.walk, Z = B.zb[e.k]; if (e.el === 'regen') e.hp = Math.min(e.mx, e.hp + e.mx * .025 * dt); if (e.st > T) continue; e.cd -= dt; e.sc -= dt;
     if (E.sc && e.sc < 0) { e.sc = 9; if (B.en.length < 26) { spawnS(B, 'walk', 13, '', e.g, e.v); fx(B, 's', e.x, e.y, '尖嘯'); } } if (E.spawn && e.sc < 0) { e.sc = 7; if (B.en.length < 26) spawnS(B, pick(['walk', 'run', 'office']), 12, '', e.g, ri(0, 4), { x: e.x, y: e.y, s: e.s }); }
     if (E.heal && e.sc < 0) { e.sc = 3; B.en.forEach(o => { if (o !== e && near2(o, e, 1.6) && o.hp < o.mx) { o.hp = Math.min(o.mx, o.hp + 8); fx(B, 'g', o.x, o.y); } }); }
-    const r = route(B.mode, e.g, e.v), pts = [...r.wp, r.gp], n = pts.length, slow = B.tr.some(t => t.hp > 0 && (t.k === 'net' || t.k === 'shock' && !B.pw) && near2(t, e, .95)) ? .65 : 1, v = E.sp * 1.12 * ES * slow * (aura && !E.aura ? 1.25 : 1) * (e.el === 'rage' ? 1.5 : 1) * (.9 + (e.i % 5) * .05), atk = Z.a * B.ez * (e.el === 'rage' ? 1.25 : 1), g = B.gates[e.g], go = (q, d = .08) => { const dx = q[0] - e.x, dy = q[1] - e.y, L = Math.hypot(dx, dy); if (L <= d) return 1; const s = Math.min(L, v * dt); e.x += dx / L * s; e.y += dy / L * s; return 0; };
+    const r = route(B.mode, e.g, e.v), pts = [...r.wp, r.gp], n = pts.length, slow = (B.tr.some(t => t.hp > 0 && (t.k === 'net' || t.k === 'shock' && !B.pw) && near2(t, e, .95)) ? .65 : 1) * (B.tr.some(t => t.hp > 0 && t.k === 'glass' && near2(t, e, .95)) ? .75 : 1), v = E.sp * 1.12 * ES * slow * (aura && !E.aura ? 1.25 : 1) * (e.el === 'rage' ? 1.5 : 1) * (.9 + (e.i % 5) * .05), atk = Z.a * B.ez * (e.el === 'rage' ? 1.25 : 1), g = B.gates[e.g], go = (q, d = .08) => { const dx = q[0] - e.x, dy = q[1] - e.y, L = Math.hypot(dx, dy); if (L <= d) return 1; const s = Math.min(L, v * dt); e.x += dx / L * s; e.y += dy / L * s; return 0; };
     if (!e.dig) {
       const foe = alive.filter(p => !p.dn && near2(p, e, E.r ? Math.min(2.6, E.r) : 1.02)).sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y))[0], shut = e.s <= n && g.hp > 0;
       if (foe) { const safe = B.mode === 'siege' ? inHouse(foe.x, foe.y) && B.hs > 0 : 0; if (!safe && (!shut || e.i % 3 === 0 || E.r)) { if (e.cd <= 0) { e.cd = E.r ? 2.4 : 1.4; if (E.r) fx(B, 'e', e.x, e.y, [+foe.x.toFixed(2), +foe.y.toFixed(2)]); if (R() < .82 - foe.eva) hurtP(B, foe, atk * .75 * (shut ? .55 : 1) * (.8 + R() * .4), e, E.r); if (E.bomb) { fx(B, 'b', foe.x, foe.y); B.tr.forEach(t => { if (near2(t, foe, 1.4)) t.hp -= 22; }); g.hp = Math.max(0, g.hp - 14); } } if (!E.r && !shut && !e.loot) continue; } }
@@ -606,6 +610,8 @@ function step(B, dt) {
     if (t.k === 'spike' && t.cd <= 0 && on.length) { t.cd = 1; on.slice(0, 3).forEach(e => hurtE(B, e, D.v[t.l])); t.hp -= 1.2 * Math.min(3, on.length); }
     if (t.k === 'fire' && B.fire && t.cd <= 0 && on.length) { t.cd = 1; on.forEach(e => hurtE(B, e, D.v[t.l] * (md === 'rain' ? .5 : md === 'heat' ? 1.4 : 1), 1)); t.hp -= .8; }
     if (t.k === 'shock' && B.pw && t.cd <= 0 && on.length) { t.cd = 3.2; on.forEach(e => { e.st = T + D.v[t.l]; hurtE(B, e, 3, 1); }); t.hp -= 2; fx(B, 'z', t.x, t.y); }
+    if (t.k === 'glass' && t.cd <= 0 && on.length) { t.cd = 1; on.forEach(e => hurtE(B, e, D.v[t.l], 1)); t.hp -= .5; }
+    if (t.k === 'barrel' && on.length) { B.en.filter(e => e.hp > 0 && !e.dig && Math.abs(e.x - t.x) <= 1 && Math.abs(e.y - t.y) <= 1.5).forEach(e => { hurtE(B, e, D.v[t.l], 1); e.y = Math.max(-.2, e.y - .5); }); fx(B, 's', t.x, t.y, '砰！'); t.hp = 0; }
     if (t.k === 'lure' && t.cd <= 0) { t.cd = 1; const l = B.en.filter(e => e.hp > 0 && !e.dig && !EK[e.k].big && !B.band && Math.abs(e.x - t.x) === 1 && e.y > t.y - 3.6 && e.y < t.y - .4 && R() < .55); l.forEach(e => { e.x = t.x; }); if (l.length) fx(B, 's', t.x, t.y, '♪'); }
     if (t.k === 'bolt' && t.cd <= 0) { const e = B.en.filter(e => e.hp > 0 && !e.dig && Math.abs(e.x - t.x) <= 1 && e.y > -.2 && e.y < t.y + .6 && t.y - e.y < RA + .3).sort((a, b) => b.y - a.y)[0]; if (e) { t.cd = 1.2; hurtE(B, e, D.v[t.l], 1); fx(B, 'a', t.x, t.y, [e.x, +e.y.toFixed(2)]); } }
   }
@@ -626,7 +632,7 @@ function step(B, dt) {
     if (E.dig && e.dig && e.y > 4.3) { e.dig = 0; fx(B, 'b', e.x, e.y); }
     if (E.sc && e.sc < 0) { e.sc = 9; if (B.en.length < 26) { spawn(B, 'walk', 13); fx(B, 's', e.x, e.y, '尖嘯'); } } if (E.spawn && e.sc < 0) { e.sc = 6; if (B.en.length < 26) spawn(B, pick(['walk', 'run', 'office']), 12, '', Math.max(0, Math.min(W - 1, e.x + ri(-1, 1))), Math.max(0, e.y - .3)); }
     if (E.heal && e.sc < 0) { e.sc = 3; B.en.forEach(o => { if (o !== e && Math.abs(o.x - e.x) <= 1 && Math.abs(o.y - e.y) < 1.6 && o.hp < o.mx) { o.hp = Math.min(o.mx, o.hp + 8); fx(B, 'g', o.x, o.y); } }); }
-    const slow = B.tr.some(t => t.k === 'net' && t.hp > 0 && t.x === e.x && Math.abs(t.y - e.y) < .9) ? .6 : !B.pw && B.tr.some(t => t.k === 'shock' && t.hp > 0 && t.x === e.x && Math.abs(t.y - e.y) < .9) ? .75 : 1, v = E.sp * ES * slow * (aura && !E.aura ? 1.25 : 1) * (e.el === 'rage' ? 1.55 : 1) * (.9 + (e.i % 5) * .05), atk = Z.a * B.ez * (e.el === 'rage' ? 1.25 : 1);
+    const slow = (B.tr.some(t => t.k === 'net' && t.hp > 0 && t.x === e.x && Math.abs(t.y - e.y) < .9) ? .6 : !B.pw && B.tr.some(t => t.k === 'shock' && t.hp > 0 && t.x === e.x && Math.abs(t.y - e.y) < .9) ? .75 : 1) * (B.tr.some(t => t.k === 'glass' && t.hp > 0 && t.x === e.x && Math.abs(t.y - e.y) < .9) ? .75 : 1), v = E.sp * ES * slow * (aura && !E.aura ? 1.25 : 1) * (e.el === 'rage' ? 1.55 : 1) * (.9 + (e.i % 5) * .05), atk = Z.a * B.ez * (e.el === 'rage' ? 1.25 : 1);
     if (!e.dig) {
       const foe = alive.filter(p => !p.dn && Math.abs(p.x - e.x) < .75 && (E.r ? p.y - e.y < E.r && p.y - e.y > -.6 : Math.abs(p.y - e.y) < .85)).sort((a, b) => Math.abs(a.y - e.y) - Math.abs(b.y - e.y))[0];
       if (foe) { if (e.cd <= 0) { e.cd = E.r ? 2.4 : 1.4; if (E.r) fx(B, 'e', e.x, e.y, [foe.x, foe.y]); if (R() < .82 - foe.eva) hurtP(B, foe, atk * .75 * (.8 + R() * .4), e, E.r); if (E.bomb) { fx(B, 'b', foe.x, foe.y); B.tr.forEach(t => { if (Math.abs(t.x - foe.x) <= 1 && Math.abs(t.y - foe.y) <= 1) t.hp -= 22; }); } } if (!E.r || Math.abs(foe.y - e.y) < 1) continue; }
@@ -1505,14 +1511,16 @@ const pjs = (S, k) => (S.pj || {})[k] || 0, pjd = (S, k) => pjs(S, k) >= PJ[k].s
 /* ================= 防線（塔防） ================= 三段各兩格：0-1 巷口、2-3 空地、4-5 牆邊。殭屍的 z.p：3 巷口 → 2 空地 → 1 牆邊 → 0 撞牆 */
 const ZONE = ['巷口', '空地', '牆邊'];
 const TD = {
-  spike: { n: '尖刺坑', i: '_spike', c: l => ({ wood: 2 + l, nail: 2 }), v: [3, 5, 8], d: l => `踩進這一段的，每回合最多 3 隻受傷 ${TD.spike.v[l]}` },
+  spike: { n: '尖刺坑', i: '_spike', c: l => ({ wood: 2 + l, nail: 2 }), v: [10, 16, 24], d: l => `踩進這一段的，每回合最多 3 隻受傷 ${TD.spike.v[l]}` },
   net: { n: '路障', i: '_net', c: l => ({ wood: 2 + l, scrap: 1 }), v: [30, 42, 54], d: l => `這一段的腳步慢 ${TD.net.v[l]}%` },
   bolt: { n: '自動弩', i: '_turret', c: l => ({ wood: 2, scrap: 3 + 2 * l, tape: 1 }), v: [12, 18, 27], d: l => `每 1.2 秒射最前面的一隻，傷害 ${TD.bolt.v[l]}，放哪裡都射得到` },
-  fire: { n: '火溝', i: '_fire', c: l => ({ scrap: 2 + l, bottle: 2, gas: 1 }), v: [2, 3, 5], d: l => `這一段全部燒傷 ${TD.fire.v[l]}，每晚用 1 罐汽油` },
-  lure: { n: '誘餌', i: '_lure', c: l => ({ scrap: 2, cloth: 1 + l, elec: 1 }), v: [110, 170, 250], d: l => '收音機一直響，把旁邊兩路的敵人引過來' },
-  bag: { n: '掩體', i: '_bag', c: l => ({ cloth: 1, wood: 1 + l, ...(l ? { scrap: l } : {}) }), v: [0, 0, 0], d: () => '站在後面比較不容易被打中' },
-  shock: { n: '電網', i: '_shock', c: l => ({ scrap: 2, elec: 2 + l }), v: [16, 24, 32], d: l => `這一段有 ${TD.shock.v[l]}% 機率被電到不能動` },
-  log: { n: '滾木', i: '_log', c: l => ({ wood: 4 + l, cloth: 1 }), v: [9, 14, 20], d: l => `自己決定什麼時候放，這一段全部受傷 ${TD.log.v[l]}，每一波一次` }
+  fire: { n: '火溝', i: '_fire', c: l => ({ scrap: 2 + l, bottle: 2, gas: 1 }), v: [8, 12, 18], d: l => `這一段全部燒傷 ${TD.fire.v[l]}，每晚用 1 罐汽油` },
+  lure: { n: '誘餌', i: '_lure', c: l => ({ scrap: 2, cloth: 1 + l, elec: 1 }), v: [150, 230, 340], d: l => '收音機一直響，把旁邊兩路的敵人引過來' },
+  bag: { n: '掩體', i: '_bag', c: l => ({ cloth: 1, wood: 1 + l, ...(l ? { scrap: l } : {}) }), v: [120, 200, 310], d: () => '站在後面比較不容易被打中' },
+  shock: { n: '電網', i: '_shock', c: l => ({ scrap: 2, elec: 2 + l }), v: [22, 32, 42], d: l => `這一段有 ${TD.shock.v[l]}% 機率被電到不能動（戰鬥中麻痺 ${[1.2, 1.8, 2.4][l]} 秒）` },
+  glass: { n: '碎玻璃毯', i: '_spike', c: l => ({ bottle: 2 + l, scrap: 1 }), v: [4, 7, 11], d: l => `踩過去的腳步慢 25%，每秒受傷 ${TD.glass.v[l]}，不擋路` },
+  barrel: { n: '汽油桶', i: '_fire', c: l => ({ gas: 1, scrap: 2 + l }), v: [45, 70, 100], d: l => `敵人靠近就引爆，半徑 1.5 格內全部受傷 ${TD.barrel.v[l]} 並被震退，爆完就沒了` },
+  log: { n: '滾木', i: '_log', c: l => ({ wood: 4 + l, cloth: 1 }), v: [34, 50, 72], d: l => `自己決定什麼時候放，這一段全部受傷 ${TD.log.v[l]}，每一波一次` }
 };
 const tdOf = S => S.td || (S.td = [null, null, null, null, null, null]), inZ = (f, i) => f.zs.filter(z => z.hp > 0 && z.p === 3 - Math.floor(i / 2));
 const placeZ = (S, zs) => zs.forEach((z, i) => { z.p = ZB[z.k].q || i < Math.ceil(zs.length * .3) ? 2 : 3; });
@@ -1523,9 +1531,11 @@ function tdTick(S, p, f, share) {
     if (t.k === 'spike') l.slice(0, 3).forEach(z => { z.hp -= Math.round(v * share); });
     if (t.k === 'fire' && f.fire) l.forEach(z => { z.hp -= Math.max(1, Math.round(v * share)); });
     if (t.k === 'shock') l.forEach(z => { if (ch(v / 100)) { z.st = 1; z.hp -= 1; } });
+    if (t.k === 'glass') l.forEach(z => { z.hp -= Math.max(1, Math.round(v * share)); });
+    if (t.k === 'barrel' && l.length) { l.forEach(z => { z.hp -= Math.round(v * share); if (z.p < 3) z.p++; }); T[i] = null; }
   });
   sweep(S, p, f);
-  f.zs.forEach(z => { if (!(z.p > 0)) return; if (z.st) { z.st = 0; return; } const Z = ZB[z.k]; let c = (Z.q ? .85 : Z.big || z.k === 'fat' ? .42 : .6) * share; T.forEach((t, i) => { if (t && t.k === 'net' && 3 - Math.floor(i / 2) === z.p) c *= 1 - TD.net.v[t.l] / 100; }); if (ch(c)) z.p--; });
+  f.zs.forEach(z => { if (!(z.p > 0)) return; if (z.st) { z.st = 0; return; } const Z = ZB[z.k]; let c = (Z.q ? .85 : Z.big || z.k === 'fat' ? .42 : .6) * share; T.forEach((t, i) => { if (t && 3 - Math.floor(i / 2) === z.p) { if (t.k === 'net') c *= 1 - TD.net.v[t.l] / 100; if (t.k === 'glass') c *= .75; } }); if (ch(c)) z.p--; });
   f.zs.sort((a, b) => (a.p || 0) - (b.p || 0));
 }
 const tough = S => 1 + Math.max(0, S.day - 8) * .022;
@@ -1703,7 +1713,7 @@ function btStart(S) {
 /* 打完了，把結果寫回去 */
 function btEnd(S, B) {
   const r = S.raid; if (!r || S.phase !== 'raid') return; const li0 = S.li; const won = B.phase === 'won', keep = B.st; for (const i in keep) if (keep[i] > 0) S.stash[i] = keep[i]; else delete S.stash[i]; r.kill = B.kill; /* 漏怪主要丟物資；單夜牆損有上限，健康圍牆不會一夜歸零（血月/最後一夜除外） */ S.base.wall = Math.max(0, Math.round(B.wall)); if (!r.bm && !r.last && r.w0 !== undefined) S.base.wall = Math.max(S.base.wall, Math.min(r.w0, Math.max(1, r.w0 - Math.ceil(WMAX[S.base.lv.wall] * .45)))); S.stat.kill += B.kill;
-  { const all = [...B.tr, ...(B.lost || [])].filter(t => !t.tmp), m = B.mode || 'lane', K = TPK[m], old = trs(S); if (m === 'lane') S.tr = all.map(t => { const o = old[t.ix] || {}; return { ...(o.ps ? { ps: o.ps } : {}), ...(o.ph ? { ph: o.ph } : {}), ...(o.pb ? { pb: o.pb } : {}), x: t.x, y: t.y, k: t.k, l: t.l }; }).filter((t, i, a) => a.findIndex(o => o.x === t.x && o.y === t.y) === i); else { all.filter(t => old[t.ix]).forEach(t => { const o = old[t.ix]; o.l = Math.max(o.l, t.l); o[K] = [t.x, t.y]; }); all.filter(t => t.ix === undefined).forEach(t => { const f = (t.k === 'bag' ? old.filter(o => o.k === 'bag').length < 4 : trN(old) < trCap(S) + 2) && tFree(old); if (f) old.push({ x: f[0], y: f[1], k: t.k, l: t.l, [K]: [t.x, t.y] }); }); } }
+  { const all = [...B.tr, ...(B.lost || [])].filter(t => !t.tmp && !(t.k === 'barrel' && t.hp <= 0)), m = B.mode || 'lane', K = TPK[m], old = trs(S); if (m === 'lane') S.tr = all.map(t => { const o = old[t.ix] || {}; return { ...(o.ps ? { ps: o.ps } : {}), ...(o.ph ? { ph: o.ph } : {}), ...(o.pb ? { pb: o.pb } : {}), x: t.x, y: t.y, k: t.k, l: t.l }; }).filter((t, i, a) => a.findIndex(o => o.x === t.x && o.y === t.y) === i); else { B.tr.filter(t => t.k === 'barrel' && t.hp <= 0 && old[t.ix]).forEach(t => { const j = old.indexOf(old[t.ix]); if (j >= 0) old.splice(j, 1); }); all.filter(t => old[t.ix]).forEach(t => { const o = old[t.ix]; o.l = Math.max(o.l, t.l); o[K] = [t.x, t.y]; }); all.filter(t => t.ix === undefined).forEach(t => { const f = (t.k === 'bag' ? old.filter(o => o.k === 'bag').length < 4 : trN(old) < trCap(S) + 2) && tFree(old); if (f) old.push({ x: f[0], y: f[1], k: t.k, l: t.l, [K]: [t.x, t.y] }); }); } }
   { const nm = i => S.P[i] ? N(S.P[i]) : NPC[i] ? NPC[i].n : '', seen = {}; (B.ev || []).forEach(e => { if (e.k === 'help' && np1(S, e.p) && np1(S, e.x)) relA(S, e.p, e.x, 8); }); let k = 0; (B.ev || []).forEach(e => { const n = np1(S, e.p); if (!n || seen[e.p] || k > 1 || !nm(e.x)) return; seen[e.p] = 1; k++; say(S, e.k === 'flee' ? 'act' : 'story', pick(RCT[e.k]).replaceAll('{a}', nm(e.p)).replaceAll('{b}', nm(e.x))); if (e.k !== 'flee') { trust(n, 2); const o = np1(S, e.x); if (o) trust(o, 1); if (o && !o.bd && !n.bd && ch(.5)) { o.bd = n.id; n.bd = o.id; } } }); }
   if (B.mode === 'base' && won && !B.band) bsLoss(S, B); if ((B.mode === 'home' || B.mode === 'base' && B.band) && won && B.steal > 0) { const g = {}; for (let i = 0; i < B.steal * 2; i++) { const k = Object.keys(S.stash).filter(k => IT[k] && !IT[k].q && S.stash[k] > 0); if (!k.length) break; const a = pick(k), n = Math.min(S.stash[a], ri(1, 3)); add(S.stash, a, -n); g[a] = (g[a] || 0) + n; } if (list(g)) say(S, 'bad', pick([`有 ${B.steal} 個人抱著東西跑掉了。少了${list(g)}。`, `天亮後清點倉庫，少了${list(g)}。地上留著一隻跑掉的鞋子。`])); }
   let anyd = [];
@@ -5273,7 +5283,7 @@ function noteTab(b) {
 let bodyHelp = false;
 Object.assign(PICS.i, { _coop: PICS.i.egg, _well: PICS.i._water, _cellar: PICS.i._item, _turret: PICS.i.xbow, _solar: PICS.i._power, _bike: PICS.i._garage, _gate: PICS.i._wall, _ebike: PICS.i._garage });
 for (const k in Game.LOC) { const c = Game.LOC[k].pic; if (c && !PICS.l[k]) PICS.l[k] = PICS.l[c]; if (c && !PICS.i['L_' + k]) PICS.i['L_' + k] = PICS.i['L_' + c]; }
-PICS.i._house = PICS.i._bed; PICS.i._bag = PICS.t.bag; PICS.i._npc = PICS.n.wu; let slot = 4;
+PICS.t.glass = PICS.t.spike; PICS.t.barrel = PICS.t.fire; PICS.i._house = PICS.i._bed; PICS.i._bag = PICS.t.bag; PICS.i._npc = PICS.n.wu; let slot = 4;
 /* 防線：三段，各兩格 */
 let upI = 0;
 let zhp = {}; /* 上一次看到的血量，用來跳出傷害數字 */
@@ -5436,7 +5446,7 @@ function notes(id, box) { if (id === 'craft' && me().at === 'home') weapBox(box)
 /* ================= 即時守城的畫面 ================= 房主每 0.1 秒算一次，每 0.25 秒送出精簡戰況；對方只送指令，畫面自己補間 */
 let bSel = null, bT = 0, bSent = 0, bSaved = 0, bRaf = 0, bLast = 0, bPos = {}, bFx = [], bFn = 0, bId = '', bGoT = 0, bRes = null, bDrag = null, bSpr = {}, bCS = '', bDec = [];
 const bB = () => S && S.phase === 'raid' && S.raid && S.raid.B, bAct = () => S && (S.solo || role === 'host');
-const TK2 = ['spike', 'net', 'bag', 'bolt', 'fire', 'lure', 'log', 'shock'], ITB = ['bandage', 'medkit', 'molo', 'cracker', 'ext'];
+const TK2 = ['spike', 'net', 'bag', 'bolt', 'fire', 'lure', 'log', 'shock', 'glass', 'barrel'], ITB = ['bandage', 'medkit', 'molo', 'cracker', 'ext'];
 const bWire = B => ({ id: B.id, t: +B.t.toFixed(1), ph: B.phase, ps: B.pause, sp: B.spd || 1, nq: B.q.length, na: B.q.length ? +B.q[0].at.toFixed(1) : 0, wv: B.wv || 0, w: +B.wall.toFixed(1), br: B.br, k: B.kill, fn: B.fn, rdy: B.rdy || 0, fire: B.fire, st: Object.fromEntries(['wood', 'nail', 'scrap', 'tape', 'elec', 'bottle', 'gas', 'cloth', 'arrow', 'ammo', ...ITB].map(i => [i, B.st[i] || 0])), cl: B.cool, lost: B.lost, gt: B.gates && B.gates.map(g => Math.round(g.hp)), hs: B.hs && +B.hs.toFixed(1), sl: B.steal, bl: B.brl, ...(BSM(B) ? { rk: B.rk, lk: B.lkT, pw: B.pw } : {}),
   en: B.en.map(e => [e.i, e.k, +e.x.toFixed(2), +e.y.toFixed(2), Math.ceil(e.hp), e.mx, e.el, e.dig ? 1 : 0, +e.st.toFixed(1), ...(B.gates ? [e.g, e.v, e.s, e.loot || 0] : [])]), tr: B.tr.map(t => [t.x, t.y, t.k, t.l, Math.round(t.hp), +Math.max(0, t.cd).toFixed(1), t.tmp ? 1 : 0, t.ix]),
   pp: B.pp.map(p => [p.x === null ? null : +p.x.toFixed(2), +p.y.toFixed(2), p.tx, p.ty, Math.round(p.hp), p.dn, +(p.re || 0).toFixed(1), p.w, p.fix, +(p.sc || 0).toFixed(1), Math.round(p.dt), p.sw || 0, p.am, +(p.scd || 0).toFixed(1), +(p.bz || 0).toFixed(1), +(p.rs || 0).toFixed(1)]), ral: B.ral || 0, duo: B.duo || 0, trq: B.trq || '', cmd: B.cmd || '', dawn: B.dawn || 0, fx: B.fx.slice(-14) });
@@ -5803,7 +5813,7 @@ function tdPage(box) {
 }
 const costT = (k, l) => Object.entries(Game.TD[k].c(l)).map(([i, n]) => Game.IT[i].n + n).join('、');
 const tdWhy = (k, l, m, T, cap, fr) => m.at !== 'home' ? '回家才能佈置' : Object.entries(Game.TD[k].c(l)).some(([i, n]) => (S.stash[i] || 0) < n) ? `材料不夠：${costT(k, l)}` : !l && Game.trFull(S, k) ? Game.trFull(S, k) : m.hrs < 1 && fr < 1 ? '時間不夠' : '';
-const TDX = { bag: l => `人站在後面，被近身打少受傷 ${[30, 38, 45][l]}%，被槍和丟東西打少 ${[55, 64, 72][l]}%。會幫忙擋，所以也會壞。最多 4 座，不佔陷阱數量`, spike: l => `踩到的每秒受傷 ${BT.TR.spike.v[l]}，最多 3 隻`, net: l => `擋住去路，耐久 ${BT.TR.net.hp[l]}`, bolt: l => `自動射附近的敵人，傷害 ${BT.TR.bolt.v[l]}`, fire: l => `燒傷整格，每秒 ${BT.TR.fire.v[l]}，每晚 1 罐汽油`, shock: l => `電住 ${BT.TR.shock.v[l]} 秒，要有電；沒電時只會讓敵人慢一點`, lure: l => `收音機一直響，把附近的殭屍引過來。耐久 ${BT.TR.lure.hp[l]}，對強盜沒用`, log: l => `守夜時點它，整路滾過去，傷害 ${BT.TR.log.v[l]}` };
+const TDX = { bag: l => `人站在後面，被近身打少受傷 ${[30, 38, 45][l]}%，被槍和丟東西打少 ${[55, 64, 72][l]}%。會幫忙擋，所以也會壞。最多 4 座，不佔陷阱數量`, spike: l => `踩到的每秒受傷 ${BT.TR.spike.v[l]}，最多 3 隻`, net: l => `擋住去路，耐久 ${BT.TR.net.hp[l]}`, bolt: l => `自動射附近的敵人，傷害 ${BT.TR.bolt.v[l]}`, fire: l => `燒傷整格，每秒 ${BT.TR.fire.v[l]}，每晚 1 罐汽油`, shock: l => `電住 ${BT.TR.shock.v[l]} 秒，要有電；沒電時只會讓敵人慢一點`, lure: l => `收音機一直響，把附近的殭屍引過來。耐久 ${BT.TR.lure.hp[l]}，對強盜沒用`, log: l => `守夜時點它，整路滾過去，傷害 ${BT.TR.log.v[l]}`, glass: l => `踩過去慢 25%，每秒受傷 ${BT.TR.glass.v[l]}，不擋路，耐久 ${BT.TR.glass.hp[l]}`, barrel: l => `敵人靠近 1 格就引爆，半徑 1.5 格傷害 ${BT.TR.barrel.v[l]} 並震退，爆完就沒了，不傷自己人` };
 
 function hint(m) {
   if (S.vote && S.vote.by !== m.id) return `${nameOf(S.vote.by)}提議${S.vote.k === 'out' ? '趕走' : '處決'}${Game.NPC[S.vote.id].n}。到「夥伴」表決。`;
