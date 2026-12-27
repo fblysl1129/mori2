@@ -328,9 +328,7 @@ body.brot #toast{bottom:auto}.bp{padding:2px 0!important}.bp b{font-size:11.5px!
 .ring-inj{box-shadow:0 0 0 2.5px #e0564c!important}
 .ring-hun{box-shadow:0 0 0 2.5px #e0a83c!important}
 .ring-sick{box-shadow:0 0 0 2.5px #a07fd0!important}
-.bondm{position:absolute;top:-4px;right:-4px;width:15px;height:15px;border-radius:50%;background:#8c4a5e;box-shadow:0 0 0 1.5px var(--bg);display:grid;place-items:center;z-index:1}
-.bondm svg{width:9px;height:9px;fill:#ffd9e4}
-.shwk .bondm{width:12px;height:12px;top:-3px;right:-3px}.shwk .bondm svg{width:7px;height:7px}
+.bondt{color:#d8a7b8}
 .lavw{display:inline-flex;gap:3px;margin-right:6px;vertical-align:-6px}
 .lav{width:22px;height:22px;border-radius:50%;object-fit:cover;object-position:50% 10%;box-shadow:0 0 0 1.5px #ffffff2e}
 #logf{flex:none;display:flex;gap:6px;padding:7px 16px 0}
@@ -384,7 +382,7 @@ html.lg .note{font-size:16.5px}html.lg #pal{font-size:15.5px}html.lg .gt{font-si
 <dialog id="end"><h2 id="endt"></h2><div id="epi"></div><p id="endp"></p><button id="endstay" class="main" type="button" hidden>留下來，繼續活下去</button><button id="endx" class="alt" type="button">先看看</button></dialog>
 <div id="hurt" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
-<script>window.__V='2026.12.27-1601';window.__N="介面整理：夥伴頭像有狀態圈（受傷紅、飢餓黃、生病紫），特別要好的一對有標記；日誌會顯示當事人頭像，還能依戰鬥、夥伴、物資篩選。字體可以調大小，狀態量表有圖示，說明頁分段摺疊，長清單可以收合。"</script>
+<script>window.__V='2026.12.27-1606';window.__N="小調整：特別要好的夥伴不再顯示愛心，改成直接寫「要好：某某」。"</script>
 <script>
 /* ================= 即時守城 ================= 5 路、8 列；y 0 是巷口、8 是圍牆。純計算，不碰畫面，所以能用程式快轉測試 */
 const BT = (() => {
@@ -5043,7 +5041,7 @@ const pic = (html, c) => { const e = el('span', c); e.innerHTML = html; return e
 /* 狀態圈：受傷紅、病／感染紫、餓黃（優先序 inj>sick>hun）；要好的夥伴加小愛心。.bdm 已被身體圖佔用，故標記用 .bondm */
 const ringN = n => n.inj ? 'ring-inj' : n.ill ? 'ring-sick' : n.hun ? 'ring-hun' : '';
 const ringP = p => p.bleed || p.down ? 'ring-inj' : p.sick || p.inf > 0 ? 'ring-sick' : '';
-const avWrap = (node, ring, bonded) => { const w = el('span', 'avw'); if (ring) node.classList.add(ring); w.append(node); if (bonded) { const b = el('span', 'bondm'); b.title = '有要好的夥伴'; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C12 21 4 15.5 4 9.8 4 6.9 6.2 5 8.6 5c1.5 0 2.8.8 3.4 2 .6-1.2 1.9-2 3.4-2C17.8 5 20 6.9 20 9.8c0 5.7-8 11.2-8 11.2z"/></svg>'; w.append(b); } return w; };
+const avWrap = (node, ring) => { const w = el('span', 'avw'); if (ring) node.classList.add(ring); w.append(node); return w; };
 let offT = Date.now(); setInterval(() => { if (links) offT = Date.now(); else if (S && !S.solo) drawLink(); }, 5000);
 function drawLink() {
   const e = $('link'); if (!S || S.solo) { e.textContent = S ? '單人' : ''; e.className = 'pill link solo'; return; }
@@ -5697,7 +5695,7 @@ function npcPage(box) {
   }
   L.forEach(n => { const D = Game.NPC[n.id], nw = n.st < 5 && n.tr >= Game.TRL[n.st], c = el('div', 'nc2'), top = nBtn('nct', undefined, () => { npSel = n.id; npAsk = ''; npT = nw ? 'story' : 'job'; go2(); }); top.disabled = false; const t = el('span', 'nt'), h = el('b', '', D.n); h.append(el('small', '', `${D.age} 歲・${D.per}`)); if (nw) h.append(el('em', '', '有話想說'));
     const bs = el('span', 'nbs'), bar = (k, v, tx) => { const r = el('span', 'nbr ' + k), i = el('i'); i.style.setProperty('--v', v + '%'); r.append(i, el('u', '', tx)); bs.append(r); }; bar('hp', n.hp, `血 ${Math.round(n.hp)}`); bar('tr', n.tr, `信任 ${Math.round(n.tr)}`);
-    const st = el('span', 'nst2'); st.append(el('u', n.hun ? 'bad' : '', Game.nState(S, n))); if (n.ill) st.append(el('u', n.ill.v >= 50 ? 'bad' : '', `${Game.illN(n.ill)} ${n.ill.v}/100`)); (n.pm || []).forEach(x => st.append(el('u', '', Game.pmN(x)))); { const f = Game.foes(S, n); if (f.length) st.append(el('u', 'bad', `和${Game.NPC[f[0].id].n}不合`)); } if (n.wep) st.append(el('u', '', Game.WI(n.wep).n)); if (n.arm) st.append(el('u', '', '背心')); if (n.bd && Game.NPC[n.bd]) st.append(el('u', 'fr', `跟${Game.NPC[n.bd].n}要好`)); t.append(h, bs, st); top.append(avWrap(nImg(n.id), ringN(n), !!n.bd), t); c.append(top);
+    const st = el('span', 'nst2'); st.append(el('u', n.hun ? 'bad' : '', Game.nState(S, n))); if (n.bd && Game.NPC[n.bd]) st.append(el('u', 'bondt', `要好：${Game.NPC[n.bd].n}`)); if (n.ill) st.append(el('u', n.ill.v >= 50 ? 'bad' : '', `${Game.illN(n.ill)} ${n.ill.v}/100`)); (n.pm || []).forEach(x => st.append(el('u', '', Game.pmN(x)))); { const f = Game.foes(S, n); if (f.length) st.append(el('u', 'bad', `和${Game.NPC[f[0].id].n}不合`)); } if (n.wep) st.append(el('u', '', Game.WI(n.wep).n)); if (n.arm) st.append(el('u', '', '背心')); if (n.bd && Game.NPC[n.bd]) st.append(el('u', 'fr', `跟${Game.NPC[n.bd].n}要好`)); t.append(h, bs, st); top.append(avWrap(nImg(n.id), ringN(n), !!n.bd), t); c.append(top);
     const w = nPct(n, n.job), jb = nBtn('ncj' + (npJob === n.id ? ' on' : ''), undefined, () => { npJob = npJob === n.id ? '' : n.id; drawDock(); }); jb.append(el('span', '', nJob(n.job)), el('small', n.job === 'rest' ? '' : wc(w), n.job === 'rest' ? '' : `${w}% 會做`), el('i', '', npJob === n.id ? '收起' : '換工作')); c.append(jb); if (npJob === n.id) c.append(jobGrid(n)); box.append(c); });
   if ((S.dead || []).length) { box.append(el('p', 'gh', '記得他們')); const w = el('div', 'ndw'); S.dead.forEach(d => { const p = el('div', 'nd'); p.append(nImg(d.id), el('span', '', `${Game.NPC[d.id].n}，第 ${d.day} 天`)); w.append(p); }); box.append(w); }
 }
@@ -5715,7 +5713,7 @@ function pmBox(box, t, id) {
 function npcOne(box, n) {
   const D = Game.NPC[n.id], m = me(), q = pal(), V = Game.nv(n), L = Game.npcs(S), at = L.indexOf(n), Q = Game.QK[n.q], nw = n.st < 5 && n.tr >= Game.TRL[n.st], home = m.at === 'home' && S.phase === 'day';
   const nav = el('div', 'nnv'); nav.append(nBtn('mbk', '‹ 全部', () => { npSel = ''; go2(); })); if (L.length > 1) { const r = el('span'); L.forEach(x => { const b = nBtn(x === n ? 'on' : '', undefined, () => { npSel = x.id; npAsk = ''; go2(); }); b.append(nImg(x.id)); b.setAttribute('aria-label', Game.NPC[x.id].n); r.append(b); }); nav.append(r); } box.append(nav);
-  const hd = el('div', 'nh'), ht = el('div', 'nt'); ht.append(el('b', '', D.n), el('small', '', `${D.age} 歲・${D.job}`), el('p', '', `${D.per}。${D.tr}`)); if (Q) { const k = el('p', 'nqk'); k.append(el('u', '', Q[0]), Q[1]); ht.append(k); } hd.append(nImg(n.id), ht); box.append(hd);
+  const hd = el('div', 'nh'), ht = el('div', 'nt'); ht.append(el('b', '', D.n), el('small', '', `${D.age} 歲・${D.job}${n.bd && Game.NPC[n.bd] ? `・要好：${Game.NPC[n.bd].n}` : ''}`), el('p', '', `${D.per}。${D.tr}`)); if (Q) { const k = el('p', 'nqk'); k.append(el('u', '', Q[0]), Q[1]); ht.append(k); } hd.append(nImg(n.id), ht); box.append(hd);
   const br = el('div', 'nbs big'), bar = (k, v, tx) => { const r = el('span', 'nbr ' + k), i = el('i'); i.style.setProperty('--v', v + '%'); r.append(i, el('u', '', tx)); br.append(r); }; bar('hp', n.hp, `血量 ${Math.round(n.hp)}`); bar('tr', n.tr, `信任 ${Math.round(n.tr)}・${Game.MOODN(n.tr)}`); box.append(br); if (n.ill) box.append(illBox(n)); pmBox(box, n, n.id);
   const a4 = el('div', 'na3'), ac = (t, s, f, off) => { const b = nBtn('alt', undefined, f, off || !home); b.append(el('b', '', t), el('small', '', s)); a4.append(b); }; ac('聊天', n.lk === S.day ? '今天聊過了' : '1 小時', () => send('ntalk', n.id), n.lk === S.day || m.hrs < 1); ac('加菜', n.fd === S.day ? '今天給過了' : '1 份食物', () => send('nfeed', n.id), n.fd === S.day || !Game.foodAll(S)); ac(`送${Game.IT[D.like].n}`, n.gf === S.day ? '今天送過了' : S.stash[D.like] ? `有 ${S.stash[D.like]}` : '沒有', () => send('ngift', n.id), n.gf === S.day || !(S.stash[D.like] > 0)); box.append(a4);
   const tb = el('div', 'ntb'); [['job', '工作'], ['gear', '裝備'], ['story', '故事'], ['info', '能力']].forEach(([k, t]) => { const b = nBtn(npT === k ? 'on' : '', t, () => { npT = k; drawDock(); }); b.disabled = false; if (k === 'story' && nw) b.append(el('i')); tb.append(b); }); box.append(tb);
