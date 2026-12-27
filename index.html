@@ -55,7 +55,7 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;f
       <p><b>行動靠的是時間。</b>每人每天有 12 小時，每個行動右邊都寫著要花幾小時。用完就收工過夜，隔天補滿。</p><p><b>一天的時間。</b>08:00 出發，17:00 進入黃昏，遇襲機率上升，20:00 天黑。之後是夜晚，兩人各選一件事，再看殭屍來不來。</p><p><b>遇襲。</b>搜刮時會寫「遇襲」和「多隻」的機率：前面是會不會碰到殭屍，後面是碰到時不只一隻的機率。越危險、越後期，越容易成群。戰鬥中，血條上的數字是剩餘血量，點一下殭屍可以看攻擊力和弱點。</p><p><b>守夜。</b>有人守夜就能先手攻擊，圍牆也不會被偷襲。戰鬥中還能「架住防守」，傷害減半，下一擊命中 +20%。</p><p>血量、飽足、水分、理智是身體狀況。太餓太渴會扣血，理智太低會看見幻覺，隔天能用的時間也會變少。</p><p><b>別被咬。</b>感染每天上升，用抗生素、消炎藥或急救包壓下來。到 100% 會用掉一次死裡逃生。</p>
       <p>兩人各自行動，不用輪流等。點畫面上對方那一列，可以看對方的狀況、趕去會合、快速呼叫。</p><p><b>一起行動。</b>去同一個地方，遇襲機率較低，抉擇要兩個人一起做，還會遇到只有兩人才有的共同事件：有的要分工，有的考默契。對方在外面倒下時，趕過去就救得回來。</p><p>儲物箱兩人共用，回家時背包會自動清空放進去；「隨身包」設定好要帶的東西，每次出門會自動補。</p><p>兩人都收工才會入夜。先收工的人可以做三件不花時間的雜務，也可以按「催」，60 秒後對方會自動回家收工。</p>
       <p>每 5 天有一次屍潮。<b>每 10 天是血月</b>：白天就更危險，晚上連續三波屍群，最後一波是魔王百手，守住的獎勵也最多。</p>
-      <p><b>地圖。</b>你們的家在竹北。第 3 天能去新豐，第 5 天湖口，第 6 天竹東，第 7 天新竹市。越遠越花時間，東西也越好。蓋了機車庫，遠路會快一些。</p><p><b>抉擇。</b>外出時會遇到還活著的人。幫、不幫、還是搶，都會被記住，幾天後才看得到後果，也會影響最後一夜和結局。有人找上門時，兩個人要一起決定。</p><p>目標：找齊天線、真空管、蓄電池（分別在湖口、新竹市、新豐），架起發報機，撐到直升機來。倒下可以互相扶起，全隊共有 3 次死裡逃生。</p>
+      <p><b>地圖。</b>你們的家在竹北。第 3 天能去新豐，第 5 天湖口，第 6 天竹東，第 7 天新竹市。越遠越花時間，東西也越好。有了機車，遠路會快一些；油不夠會自動從儲物箱倒汽油，不用手動加。</p><p><b>抉擇。</b>外出時會遇到還活著的人。幫、不幫、還是搶，都會被記住，幾天後才看得到後果，也會影響最後一夜和結局。有人找上門時，兩個人要一起決定。</p><p>目標：找齊天線、真空管、蓄電池（分別在湖口、新竹市、新豐），架起發報機，撐到直升機來。倒下可以互相扶起，全隊共有 3 次死裡逃生。</p>
       <p>其中一人斷線或鎖螢幕也沒關係，另一人可以繼續，回來會自動接上。</p>
       <p>連線經過免費的公共中繼站，聊天室請別打密碼或個資。</p><p>人物、殭屍、場景與物品圖皆由 AI（Gemini）生成，純屬虛構。</p></details>
     <details id="bkd" hidden><summary>自動備份</summary><p class="note">每天早上自動留一份，最多 5 份。兩人連線時，讀取的人會把對方也帶回那一天。</p><div id="bkl" class="stack"></div></details><details><summary>搬移存檔</summary><div class="stack"><textarea id="loadt" rows="3" aria-label="存檔文字" placeholder="MORI1.…"></textarea><button id="load" class="alt">讀取貼上的存檔</button><label class="alt fl">選擇存檔檔案<input id="loadf" type="file" accept=".txt,text/plain"></label></div></details>
@@ -352,7 +352,7 @@ body.sheeton #snews{padding:5px 14px!important;border-top:1px solid var(--line)}
 <dialog id="end"><h2 id="endt"></h2><div id="epi"></div><p id="endp"></p><button id="endstay" class="main" type="button" hidden>留下來，繼續活下去</button><button id="endx" class="alt" type="button">先看看</button></dialog>
 <div id="hurt" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
-<script>window.__V='2026.12.27-1438';window.__N="屍潮、血月、強盜會直接打進你們蓋的房子裡：可以鎖樓梯、撤退、守住最後一間。房間被翻亂，打完會恢復，只少一些東西。地圖多了楊梅埔心、芎林橫山、北埔峨眉、青草湖香山，共 16 個新地點"</script>
+<script>window.__V='2026.12.27-1519';window.__N="機車改自動加油：回家、出門時自己從儲物箱倒汽油，手動加油按鈕拿掉了，不用再找地方按。"</script>
 <script>
 /* ================= 即時守城 ================= 5 路、8 列；y 0 是巷口、8 是圍牆。純計算，不碰畫面，所以能用程式快轉測試 */
 const BT = (() => {
@@ -760,6 +760,7 @@ const dist = (p, k) => Math.max(1, LOC[k].dist - (p.job === 'rider' && LOC[k].di
 const fuelN = k => LOC[k].dist > 2 ? 2 : 1, fuelMax = S => 6 * (S.base.lv.garage || 0);
 /* 機車：幾台車就能同時幾個人騎；油箱不夠會自動倒汽油，一罐三格 */
 const canRide = (S, p, k) => S.base.lv.garage > Object.values(S.P).filter(q => q !== p && q.id !== p.id && q.ride).length && !p.foot && (S.fuel || 0) + (S.stash.gas || 0) * 3 >= fuelN(k) && dist({ ...p, ride: 0 }, k) > 1;
+const autoFuel = S => { let n = 0; while ((S.fuel || 0) < fuelMax(S) && (S.stash.gas || 0) > 0) { add(S.stash, 'gas', -1); S.fuel = Math.min(fuelMax(S), (S.fuel || 0) + 3); n++; } return n; }; /* 自動加油：回家、出門時自己從儲物箱倒，不用手動 */
 const goD = (S, p, k) => dist({ ...p, ride: canRide(S, p, k) ? 1 : 0 }, k);
 const dayH = p => DAYH + (p.job === 'coach' ? 1 : 0);
 const WEAR = ['pack', 'torch', 'amu'];
@@ -773,7 +774,7 @@ const BLD = {
   tower: { n: '瞭望台', max: 2, h: 2, c: l => ({ wood: 6 + 3 * l, nail: 6, tape: 1 }), d: () => '夜襲機率降低，從高處攻擊更準' },
   wire: { n: '鐵絲網', max: 2, h: 1, c: l => ({ scrap: 3 + 2 * l, nail: 3, tape: 1 }), d: () => '爬牆的殭屍會被割傷' },
   med: { n: '醫療角', max: 2, h: 2, c: l => ({ cloth: 3 + l, wood: 2, bandage: 1 + l, pills: l }), d: () => '感染惡化變慢，每天多回一點血' },
-  garage: { n: '機車', max: 2, h: 3, c: () => ({ scrap: 6, tape: 2, elec: 2, gas: 1 }), d: l => l ? '再拼一台，兩個人可以同時騎' : '自己拼一台。遠的地方單程少 1 小時，要加油。外面也撿得到現成的' },
+  garage: { n: '機車', max: 2, h: 3, c: () => ({ scrap: 6, tape: 2, elec: 2, gas: 1 }), d: l => l ? '再拼一台，兩個人可以同時騎' : '自己拼一台。遠的地方單程少 1 小時，自動加油。外面也撿得到現成的' },
   coop: { fr: 1, n: '雞舍', max: 2, h: 2, c: l => ({ wood: 4 + l, scrap: 2, spud: 2 }), d: () => '每天早上多 2 顆雞蛋' },
   well: { fr: 1, n: '水井', max: 2, h: 3, c: l => ({ scrap: 4 + l, tape: 2, wood: 3 }), d: () => '每天多 3 份乾淨的水，乾旱也有' },
   cellar: { fr: 1, n: '地窖', max: 1, h: 3, c: () => ({ wood: 6, nail: 6, scrap: 3 }), d: () => '食物可以多放 12 份才會壞，圍牆失守時少丟一半東西' },
@@ -3156,13 +3157,12 @@ function menu0(S, pid) {
     const g = S.L[k], wq = q && q.at === k ? `・${N(q)}在這裡` : '';
     const part = L.part && !S.parts[L.part] && !S.sent ? `・可能有${IT[L.part].n}` : '';
     go.push({ a: 'go', i: 'L_' + k, x: k, l: L.n, wh: g <= 0 ? '' : WHAT(k), dg: L.dg, rd: canRide(S, p, k) ? fuelN(k) : 0, b: L.b, lf: L.loot > 50 ? 2 : left(S, k), s: `${g <= 0 ? '搜空了' : ''}${part}${wq}`.replace(/^・/, ''), h: gd, g: L.g, off: p.hrs < gd * 2 + 1 ? '來不及在天黑前回來' : p.hp < 20 ? '傷太重了' : '' }); }
-  if (S.base.lv.garage) go.push({ a: 'foot', i: '_garage', l: p.foot ? '出門方式：走路' : '出門方式：騎機車', s: `油 ${S.fuel || 0}/${fuelMax(S)} 格・汽油 ${S.stash.gas || 0} 罐。${p.foot ? '點一下改成騎車' : '點一下改成走路省油'}` });
+  if (S.base.lv.garage) go.push({ a: 'foot', i: '_garage', l: p.foot ? '出門方式：走路' : '出門方式：騎機車', s: `油 ${S.fuel || 0}/${fuelMax(S)} 格・汽油 ${S.stash.gas || 0} 罐，自動加油。${p.foot ? '點一下改成騎車' : '點一下改成走路省油'}` });
   const kt = p.kit || {}, ks = sec('pack', '隨身包'); for (const i in IT) if (canKit(i)) { if (S.stash[i] && cnt(kt) < KITMAX) ks.push({ a: 'kit', x: i + ':+', l: `帶${IT[i].n}` }); if (kt[i]) ks.push({ a: 'kit', x: i + ':-', l: `不帶${IT[i].n}` }); }
   sec('plan', '庇護所').push({ a: 'x', l: ' ', off: ' ' });
   const b = sec('base', '基地'), B = S.base, wm = WMAX[B.lv.wall];
   b.push({ a: 'repair', i: '_wall', l: '修圍牆', s: `目前 ${B.wall}/${wm}`, cost: { wood: 1, nail: 1 }, h: 1, off: B.wall >= wm ? '完好' : need({ wood: 1, nail: 1 }) || hrs(1) });
   if (S.parts.ant && S.parts.tube && S.parts.batt && !S.sent) b.push({ a: 'send', l: '架設發報機求救', i: '_send', s: '呼叫直升機，三天後抵達', cost: { elec: 4 }, h: 4, hot: 1, off: need({ elec: 4 }) || hrs(4) });
-  if (B.lv.garage) b.push({ a: 'fuel', i: 'gas', l: '幫機車加油', s: `現在 ${S.fuel || 0}/${fuelMax(S)} 格，一罐加 3 格`, cost: { gas: 1 }, off: (S.fuel || 0) >= fuelMax(S) ? '油箱是滿的' : need({ gas: 1 }) });
   if (S.gl) { const t = gSt(S); if (t && !t.at) b.push({ a: 'gdo', x: '', i: GOAL[S.gl.k].i, l: `大目標：${t.t}`, s: GOAL[S.gl.k].d, cost: t.c, h: t.h, off: gWhy(S, p) }); } else (S.glo || []).forEach(k => b.push({ a: 'gpick', x: k, i: GOAL[k].i, l: `大目標：${GOAL[k].n}`, s: GOAL[k].d }));
   for (const k in PJ) { const P = PJ[k], n = pjs(S, k); if (n >= P.st || S.day < (P.d1 || 10)) continue; const c = P.c(n); b.push({ a: 'proj', x: k, i: P.i, l: `大工程：${P.n}`, s: `第 ${n + 1}/${P.st} 階段・${P.d}`, cost: c, h: 3, off: need(c) || hrs(3) }); }
   for (const k in BLD) { const D = BLD[k], l = B.lv[k]; if (l >= D.max || D.old || D.fr && !S.free) continue; const c = bcost(p, k, l), tg = q && !q.away && !q.down && q.at === 'home' && !q.ready && D.h > 1, hh = D.h - (tg ? 1 : 0);
@@ -3246,7 +3246,7 @@ const A = {
   give(S, p, i) { const q = mate(S, p); add(p.bag, i, -1); add(q.bag, i, 1); mood(q, 2); say(S, 'good', `${N(p)}把${IT[i].n}塞進${N(q)}的背包。`, p); },
   giveup(S) { if (S.sos) S.sos.n = 0; },
   kit(S, p, x) { const [i, d] = x.split(':'); p.kit = { ...(p.kit || {}) }; add(p.kit, i, d === '+' ? 1 : -1); },
-  go(S, p, k) { p.ride = canRide(S, p, k) ? 1 : 0; if (p.ride) { const u = fuelN(k); while ((S.fuel || 0) < u) { add(S.stash, 'gas', -1); S.fuel = (S.fuel || 0) + 3; } S.fuel -= u; } const tk = {}; for (const i in p.kit || {}) { const n = Math.min(p.kit[i], S.stash[i] || 0, cap(p) - cnt(p.bag)); if (n > 0) { add(S.stash, i, -n); add(p.bag, i, n); add(tk, i, n); } }  p.k0 = tk; p.at = k; S.stat.trip++; const L = LOC[k]; const f1 = !S.seen[k], qq = mate(S, p); S.seen[k] = (S.seen[k] || 0) + 1; say(S, 'act', `${N(p)}${p.ride ? '騎機車' : ''}到了${L.n}。${f1 ? L.t : S.L[k] <= 0 ? '這裡差不多被搬空了。' : L.r[S.seen[k] % L.r.length]}${wxArr2(S, k)}${qq && qq.at === k && !qq.away ? `${N(qq)}已經在這裡了。` : ''}`, p); wxGo(S, p); if (S.fights[k]) say(S, 'bad', `裡面已經打起來了。${N(p)}衝了進去！`, p); else if (S.wx === '颱風' && !p.coat && ch(.5)) { hurt(p, 6); const t = wound(S, p, 'cut', pick(['lh', 'bd', 'll'])); say(S, 'bad', `路上，一塊鐵皮被颱風掀起來，削中了${N(p)}。（血量 -6）${t}。`, p); } },
+  go(S, p, k) { p.ride = canRide(S, p, k) ? 1 : 0; if (p.ride) { autoFuel(S); S.fuel -= fuelN(k); } const tk = {}; for (const i in p.kit || {}) { const n = Math.min(p.kit[i], S.stash[i] || 0, cap(p) - cnt(p.bag)); if (n > 0) { add(S.stash, i, -n); add(p.bag, i, n); add(tk, i, n); } }  p.k0 = tk; p.at = k; S.stat.trip++; const L = LOC[k]; const f1 = !S.seen[k], qq = mate(S, p); S.seen[k] = (S.seen[k] || 0) + 1; say(S, 'act', `${N(p)}${p.ride ? '騎機車' : ''}到了${L.n}。${f1 ? L.t : S.L[k] <= 0 ? '這裡差不多被搬空了。' : L.r[S.seen[k] % L.r.length]}${wxArr2(S, k)}${qq && qq.at === k && !qq.away ? `${N(qq)}已經在這裡了。` : ''}`, p); wxGo(S, p); if (S.fights[k]) say(S, 'bad', `裡面已經打起來了。${N(p)}衝了進去！`, p); else if (S.wx === '颱風' && !p.coat && ch(.5)) { hurt(p, 6); const t = wound(S, p, 'cut', pick(['lh', 'bd', 'll'])); say(S, 'bad', `路上，一塊鐵皮被颱風掀起來，削中了${N(p)}。（血量 -6）${t}。`, p); } },
   search(S, p, how) {
     const L = LOC[p.at], slow = how === 'slow', sl = lv(p, 'loot'), rich = S.L[p.at] > 0;
     xp(S, p, 'loot', slow ? 6 : 4);
@@ -3273,7 +3273,7 @@ const A = {
   fish(S, p) { const n = ch(.45 + lv(p, 'loot') * .06) ? ri(1, 2) : 0; mood(p, 4); if (n) say(S, 'good', `浮標動了一下。${N(p)}${pick(['釣到魚了！', '用力一拉，是活的。'])}${got(S, p, 'fish', n)}`, p); else say(S, 'act', `${N(p)}坐了兩個小時，什麼都沒釣到。不過，好久沒有這麼安靜了。（理智 +4）`, p); },
   home(S, p) {
     const L = LOC[p.at], ds = dist(p, p.at); if (p.hrs < ds) { if (!p.torch && ch(.5)) { hurt(p, ri(8, 18)); mood(p, -8); say(S, 'bad', `天已經黑了。水溝裡伸出一隻手抓住${N(p)}的腳踝，扯了好幾下才掙脫。`, p); { const k = pick(['rl', 'll']); if (ch(.3)) bite(S, p, 10, k); else { const t = wound(S, p, 'scr', k); if (t) say(S, 'bad', `${N(p)}的${t}。`, p); } } if (p.hp <= 0) p.hp = 5; } else say(S, 'act', p.torch ? `${N(p)}靠著手電筒摸黑回家。照不到的地方，一直有腳步聲。` : `${N(p)}摸黑回家。後面一直有腳步聲，跟自己的一樣快。`, p); }
-    spend(p, ds); p.at = 'home'; p.ride = 0; const l = unload(S, p); p.qd = 0; say(S, 'act', `${N(p)}回到家，${l ? '帶回' + l + '。' : '兩手空空。人回來就好。'}`, p); if (p.warm) { p.warm = 0; p.food = cl(p.food + 12); mood(p, 6); say(S, 'love', `桌上有一份用碗蓋著的飯菜，還是熱的。是${N(mate(S, p))}留給${N(p)}的。（飽足 +12、理智 +6）`); } const q = mate(S, p); if (q && q.at === 'home' && !q.away) mood(p, 3); if (p.deed) { const d = p.deed; p.deed = ''; if (S.day - ((S.rxd || {})[d] || -9) >= 3) { (S.rxd = S.rxd || {})[d] = S.day; rxTell(S, d, p); } }
+    spend(p, ds); p.at = 'home'; p.ride = 0; const l = unload(S, p); p.qd = 0; if (autoFuel(S)) say(S, 'good', `機車自己加好油了。（油 ${S.fuel}/${fuelMax(S)} 格）`, p); say(S, 'act', `${N(p)}回到家，${l ? '帶回' + l + '。' : '兩手空空。人回來就好。'}`, p); if (p.warm) { p.warm = 0; p.food = cl(p.food + 12); mood(p, 6); say(S, 'love', `桌上有一份用碗蓋著的飯菜，還是熱的。是${N(mate(S, p))}留給${N(p)}的。（飽足 +12、理智 +6）`); } const q = mate(S, p); if (q && q.at === 'home' && !q.away) mood(p, 3); if (p.deed) { const d = p.deed; p.deed = ''; if (S.day - ((S.rxd || {})[d] || -9) >= 3) { (S.rxd = S.rxd || {})[d] = S.day; rxTell(S, d, p); } }
   },
   ev(S, p, i) { const e = EV[p.ev]; p.ev = ''; runEv(S, p, e, +i); },
 
