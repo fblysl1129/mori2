@@ -382,7 +382,7 @@ html.lg .note{font-size:16.5px}html.lg #pal{font-size:15.5px}html.lg .gt{font-si
 <dialog id="end"><h2 id="endt"></h2><div id="epi"></div><p id="endp"></p><button id="endstay" class="main" type="button" hidden>留下來，繼續活下去</button><button id="endx" class="alt" type="button">先看看</button></dialog>
 <div id="hurt" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
-<script>window.__V='2026.12.27-2054';window.__N="門大幅加強：圍牆門耐久178→335、前後門74→126、窗88、樓梯門70；防爆門減傷-36%→-54%；同一扇門第3隻起打門傷害減半，殭屍擠在一起拆門變慢。血月集火從約20秒破門變成約1分鐘以上。"</script>
+<script>window.__V='2026.12.27-2108';window.__N="武器掉落：強盜死了會掉裝備——槍手必掉手槍/霰彈槍+子彈、頭目必掉好武器、盾牌手60%掉近戰、一般強盜35%掉球棒菜刀鐵管、爆破手50%掉汽油彈，討伐據點和白天搜屍也適用。夥伴戰死裝備本來就會收回倉庫。"</script>
 <script>
 /* ================= 即時守城 ================= 5 路、8 列；y 0 是巷口、8 是圍牆。純計算，不碰畫面，所以能用程式快轉測試 */
 const BT = (() => {
@@ -596,7 +596,7 @@ function spawn(B, k, hp, el, x, y) { const E = EK[k] || EK.walk; if (el) hp = Ma
 function wfB2(B, p, e, rg) { const F = p.wf; if (!F || !!F.r !== !!rg || e.dig) return; if (F.st && !(EK[e.k] || {}).big && R() < F.st) e.st = Math.max(e.st || 0, B.t + 1.2); if (F.dp && R() < F.dp) { e.dtt = B.t + 3; e.dot = F.dot; } if (F.sw && R() < F.sw) { const o = B.en.filter(x => x !== e && x.hp > 0 && !x.dig && Math.hypot(x.x - e.x, x.y - e.y) < 1.4)[0]; if (o) hurtE(B, o, (rg ? p.rd : p.md) * .6, rg); } }
 function hurtE(B, e, d, rg) { const E = EK[e.k] || {}; if (e.dig || e.hp <= 0) return; if (E.ar && !rg) d *= E.ar + .25; else if (E.ar) d *= E.ar + .1; if (E.sh && rg) d *= .35; if (e.el === 'iron') d *= .6; d = Math.max(1, d); e.hp -= d; e.hit = B.t; fx(B, 'd', e.x, e.y, Math.round(d)); }
 function dead(B, e) { if ((EK[e.k] || {}).big && B.phase === 'run') { B.ral = Math.max(B.ral || 0, B.t + 5); const w = B.pp.filter(p => !p.dn && p.x !== null); if (w.length) { const p = pick(w); fx(B, 's', p.x, p.y, pick(['倒了！牠倒了！', '看到沒有！', '再來啊！'])); } }
-  B.kill++; const E = EK[e.k] || {}; fx(B, 'x', e.x, e.y, e.k);
+  B.kill++; (B.kk = B.kk || {})[e.k] = (B.kk[e.k] || 0) + 1; const E = EK[e.k] || {}; fx(B, 'x', e.x, e.y, e.k);
   if (E.boom) { fx(B, 'b', e.x, e.y); B.pp.forEach(p => { if (!p.dn && p.x !== null && Math.abs(p.x - e.x) < 1.2 && Math.abs(p.y - e.y) * VS < 1.2) hurtP(B, p, 14); }); B.tr.forEach(t => { if (Math.abs(t.x - e.x) < .6 && Math.abs(t.y - e.y) * VS < 1.1) t.hp -= 25; }); }
   if (e.el) { const i = pick(['wood', 'scrap', 'nail', 'tape']); B.st[i] = (B.st[i] || 0) + 3; fx(B, 'h', e.x, e.y, '撿到材料'); }
   if (e.el === 'split') for (const dx of [-1, 1]) spawn(B, 'crawl', Math.max(5, Math.round(e.mx * .22)), '', Math.max(0, Math.min(W - 1, e.x + dx)), e.y);
@@ -1743,7 +1743,14 @@ function btStart(S) {
 }
 /* 打完了，把結果寫回去 */
 function btEnd(S, B) {
-  const r = S.raid; if (!r || S.phase !== 'raid') return; const li0 = S.li; const won = B.phase === 'won', keep = B.st; for (const i in keep) if (keep[i] > 0) S.stash[i] = keep[i]; else delete S.stash[i]; r.kill = B.kill; if (r.band && !r.camp) { r.bandHit = bandHit(S, B.kill); campPoolChk(S); if (B.kill >= 2) campIntel(S, 'kill'); } /* 強盜夜打死的從總量池扣，逃掉的不扣；打死 2 人以上可能搜到據點情報 */ if (!r.camp) { S.base.wall = Math.max(0, Math.round(B.wall)); if (!r.bm && !r.last && r.w0 !== undefined) S.base.wall = Math.max(S.base.wall, Math.min(r.w0, Math.max(1, r.w0 - Math.ceil(WMAX[S.base.lv.wall] * .45)))); } S.stat.kill += B.kill;
+  const r = S.raid; if (!r || S.phase !== 'raid') return; const li0 = S.li; const won = B.phase === 'won', keep = B.st; for (const i in keep) if (keep[i] > 0) S.stash[i] = keep[i]; else delete S.stash[i]; r.kill = B.kill; if (r.band || r.camp) { const kk = B.kk || {}, got = []; const dg = (id, q) => { S.weps.push(mkW(S, id, null, q)); got.push(IT[id].n); };
+    for (let i = 0; i < (kk.gunner || 0); i++) { dg(ch(.35) ? 'shotgun' : 'pistol'); add(S.stash, 'ammo', ri(2, 5)); }
+    for (let i = 0; i < (kk.chief || 0); i++) dg(pick(['machete', 'axe', 'shotgun']), 2);
+    for (let i = 0; i < (kk.shield || 0); i++) if (ch(.6)) dg(pick(['bat', 'pipe', 'axe']));
+    for (let i = 0; i < (kk.bomber || 0); i++) if (ch(.5)) add(S.stash, 'molo', 1);
+    for (let i = 0; i < (kk.thug || 0); i++) if (ch(.35)) dg(pick(['bat', 'knife', 'pipe', 'spear']));
+    if (got.length) say(S, 'good', `從倒下的強盜身上繳獲了：${got.join('、')}，都收進武器庫了。`); }
+  if (r.band && !r.camp) { r.bandHit = bandHit(S, B.kill); campPoolChk(S); if (B.kill >= 2) campIntel(S, 'kill'); } /* 強盜夜打死的從總量池扣，逃掉的不扣；打死 2 人以上可能搜到據點情報 */ if (!r.camp) { S.base.wall = Math.max(0, Math.round(B.wall)); if (!r.bm && !r.last && r.w0 !== undefined) S.base.wall = Math.max(S.base.wall, Math.min(r.w0, Math.max(1, r.w0 - Math.ceil(WMAX[S.base.lv.wall] * .45)))); } S.stat.kill += B.kill;
   if (!r.camp) { const all = [...B.tr, ...(B.lost || [])].filter(t => !t.tmp && !(t.k === 'barrel' && t.hp <= 0)), m = B.mode || 'lane', K = TPK[m], old = trs(S); if (m === 'lane') S.tr = all.map(t => { const o = old[t.ix] || {}; return { ...(o.ps ? { ps: o.ps } : {}), ...(o.ph ? { ph: o.ph } : {}), ...(o.pb ? { pb: o.pb } : {}), x: t.x, y: t.y, k: t.k, l: t.l }; }).filter((t, i, a) => a.findIndex(o => o.x === t.x && o.y === t.y) === i); else { B.tr.filter(t => t.k === 'barrel' && t.hp <= 0 && old[t.ix]).forEach(t => { const j = old.indexOf(old[t.ix]); if (j >= 0) old.splice(j, 1); }); all.filter(t => old[t.ix]).forEach(t => { const o = old[t.ix]; o.l = Math.max(o.l, t.l); o[K] = [t.x, t.y]; }); all.filter(t => t.ix === undefined).forEach(t => { const f = (t.k === 'bag' ? old.filter(o => o.k === 'bag').length < 4 : trN(old) < trCap(S) + 2) && tFree(old); if (f) old.push({ x: f[0], y: f[1], k: t.k, l: t.l, [K]: [t.x, t.y] }); }); } }
   { const nm = i => S.P[i] ? N(S.P[i]) : NPC[i] ? NPC[i].n : '', seen = {}; (B.ev || []).forEach(e => { if (e.k === 'help' && np1(S, e.p) && np1(S, e.x)) relA(S, e.p, e.x, 8); }); let k = 0; (B.ev || []).forEach(e => { const n = np1(S, e.p); if (!n || seen[e.p] || k > 1 || !nm(e.x)) return; seen[e.p] = 1; k++; say(S, e.k === 'flee' ? 'act' : 'story', pick(RCT[e.k]).replaceAll('{a}', nm(e.p)).replaceAll('{b}', nm(e.x))); if (e.k !== 'flee') { trust(n, 2); const o = np1(S, e.x); if (o) trust(o, 1); if (o && !o.bd && !n.bd && ch(.5)) { o.bd = n.id; n.bd = o.id; } } }); }
   if (B.mode === 'base' && won && !B.band) bsLoss(S, B); if (B.band && (B.mode === 'home' || B.mode === 'base') && won && B.steal > 0) { const g = {}; for (let i = 0; i < B.steal * 2; i++) { const k = Object.keys(S.stash).filter(k => IT[k] && !IT[k].q && S.stash[k] > 0); if (!k.length) break; const a = pick(k), n = Math.min(S.stash[a], ri(1, 3)); add(S.stash, a, -n); g[a] = (g[a] || 0) + n; } if (list(g)) say(S, 'bad', pick([`有 ${B.steal} 個人抱著東西跑掉了。少了${list(g)}。`, `天亮後清點倉庫，少了${list(g)}。地上留著一隻跑掉的鞋子。`])); }
@@ -1858,7 +1865,7 @@ function hWon(S, p, at, f) {
 /* 身上有什麼，看得出來就搜得到 */
 const OUTF = [['穿著一件還很挺的防水外套，拉鍊拉到頂，像隨時準備騎車去湖口營區報到', 'coat', 1], ['腰上掛著一支手電筒，開關用膠帶固定在亮的位置', 'torch', 1], ['褲袋露出半包營養口糧，邊角被捏得粉碎', 'snack', 2], ['手上纏著乾淨繃帶，口袋裡還有一捲新的，連包裝都沒拆', 'bandage', 2], ['腳邊滾出一瓶沒開過的水，瓶身凝著最後一點涼意', 'water', 2], ['口袋鼓鼓的，塞著兩捲膠帶和一包檳榔，檳榔已經乾了', 'tape', 2], ['背著登山背包，斷掉的背帶用鐵絲和束帶修過，修得很醜但很牢', 'pack', 1], ['胸前掛著小藥盒，格子裡分著早上、晚上，標籤是手寫的', 'pills', 1], ['腰帶上插著菜刀，刀柄纏著防滑的橡皮筋', 'knife', 1], ['外套內袋露出鯖魚罐頭的邊，藏在最靠近心口的位置', 'can', 2]];
 const outf = p => OUTF[(mt(p).s || 0) % OUTF.length], cz = p => mt(p).cz && mt(p).cz.length ? mt(p).cz : ['thug'];
-const bodyL = (X, n) => { cz(X.p).slice(0, 3).forEach(k => { if (k === 'gunner') X.g('ammo', n + 1); else if (k === 'shield') X.g('scrap', n + 1); else if (k === 'bomber') X.g('molo', 1); else X.g(pick(['snack', 'cloth', 'water', 'bandage', 'tape', 'cloth']), 1); }); };
+const bodyL = (X, n) => { cz(X.p).slice(0, 3).forEach(k => { if (k === 'gunner') { X.g('ammo', n + 1); if (ch(.7)) { const w = ch(.35) ? 'shotgun' : 'pistol'; X.S.weps.push(mkW(X.S, w)); X.g('ammo', 2); } } else if (k === 'chief') X.S.weps.push(mkW(X.S, pick(['machete', 'axe']), null, 2)); else if (k === 'shield') X.g('scrap', n + 1); else if (k === 'bomber') X.g('molo', 1); else X.g(pick(['snack', 'cloth', 'water', 'bandage', 'tape', 'cloth']), 1); }); };
 const alive = X => { X.next = 'beg'; X.p.mt = { ...mt(X.p), pd: 0, cz: cz(X.p).slice(1), bz: 'thug' }; if (!X.p.mt.cz.length) X.p.mt.nc = 1; return pick(['手剛伸進口袋，手腕忽然被死死抓住。他睜開眼睛，瞳孔還沒對焦，嘴先動了：「不要殺我……我有錢，佇鞋底，我全部給你。」', '翻到第二個口袋才發現胸口還在起伏，起伏得小心翼翼。他裝死裝了全程，眼淚流進耳朵裡也不敢擦，怕一動就真的死了。']); };
 const toBody = X => { const M = mt(X.p); if (M.cz && M.cz.length && !M.nc && (M.bz || M.pd)) X.next = 'corpse'; };
 const KEEP = [
