@@ -323,6 +323,7 @@ body.sheeton #snews{padding:5px 14px!important;border-top:1px solid var(--line)}
 #log p,#log div,.note.big{white-space:pre-line}
 .ilb{background:#1b1715;border-radius:12px;padding:12px;margin:10px 0}.ilb.m{background:#241a14}.ilb.x{background:#2a1513}.ilh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.ilh b{font-size:16px}.ilh span,.ilw span{font-size:13px}.ilb .g{color:#8fcfa8}.ilb .b{color:#ee8a6c}.ilr{position:relative;height:18px;border-radius:9px;background:#0c0a09;margin:8px 0;overflow:hidden}.ilr i{position:absolute;inset:0;width:var(--v);background:linear-gradient(90deg,#8a6a2c,#c0392b)}.ilr u{position:absolute;inset:0;text-align:center;font:600 12px/18px system-ui;text-decoration:none;color:#fff}.ilw{display:flex;flex-wrap:wrap;gap:4px 12px}.ilt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 4px}.ilt button,.ilp{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 8px;margin:0;width:100%;text-align:left;background:#26201c;border:1px solid #ffffff14;border-radius:10px;color:inherit;font:inherit}.ilt button:disabled{opacity:.45}.ilt .tx,.ilp .tx,.pmi .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}.ilt b{font-size:14px}.ilt small{font-size:12px;color:#b5ada0}.ilp{margin-top:6px}.ilp .nav1{width:36px;height:44px;border-radius:8px;object-fit:cover}.ilp .ilb{padding:0;margin:0;background:none}.ilp .ilh b{font-size:13px;font-weight:500}.ilp .ilr{margin:4px 0 0;height:14px}.ilp .ilr u{line-height:14px;font-size:11px}
 .pml{display:flex;flex-direction:column;gap:6px}.pmi{display:flex;align-items:center;gap:10px;background:#1b1715;border-radius:10px;padding:8px 10px}.pmi b{font-size:14.5px}.pmi small{font-size:13px;color:#b5ada0}.spw{color:#d9b46a!important}.shpp small.b{color:#ee7565}
+#toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 132px);transform:translate(-50%,20px)}.ls #toast{bottom:auto!important}.bp{padding:2px 0!important}.bp b{font-size:11.5px!important}.bp .bpi{margin:0 2px}
 #mtime{background:#1b1715;border-radius:12px;padding:12px 14px;margin:10px 0}#mtime .tmt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}#mtime .tmt small{font-size:14px;color:#c9b98f}#mtime .tmt b{font:900 22px/1.3 var(--ser)}.tmg{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:8px}.tmg div{display:flex;flex-direction:column;line-height:1.35;min-width:0}.tmg small{font-size:12.5px;color:#a59d90}.tmg b{font-size:15px;white-space:nowrap}#mtime .note{margin:8px 0 0;font-size:12.5px}
 </style>
 <div id="game" hidden>
@@ -347,7 +348,7 @@ body.sheeton #snews{padding:5px 14px!important;border-top:1px solid var(--line)}
 <dialog id="end"><h2 id="endt"></h2><div id="epi"></div><p id="endp"></p><button id="endstay" class="main" type="button" hidden>留下來，繼續活下去</button><button id="endx" class="alt" type="button">先看看</button></dialog>
 <div id="hurt" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
-<script>window.__V='2026.12.27-0803';window.__N="選單最上面多了「遊玩時間」：兩人合計、各玩多久、同時在線、這一局和今天。"</script>
+<script>window.__V='2026.12.27-0832';window.__N="整體測試後的修正：夥伴不會一個晚上死光、新夥伴的閒聊變多、水有存放上限、選留誰時看得到年紀和專長、提示訊息不再擋住血量。"</script>
 <script>
 /* ================= 即時守城 ================= 5 路、8 列；y 0 是巷口、8 是圍牆。純計算，不碰畫面，所以能用程式快轉測試 */
 const BT = (() => {
@@ -1564,7 +1565,7 @@ function btEnd(S, B) {
   let anyd = [];
   B.pp.forEach(u => { if (u.pl) { const p = S.P[u.id]; if (!p) return; p.hp = Math.max(0, Math.min(mx(p), Math.round(u.hp))); p.down = u.dn ? 1 : 0; if (u.dn) permR(S, p, .3); xp(S, p, 'fight', Math.min(60, 8 + Math.round((u.sw || 0) * 1.4))); if (p.wep) { p.wep.u -= Math.ceil((u.sw || 0) / 5); if (p.wep.u <= 0) { say(S, 'bad', `${N(p)}的${WI(p.wep).n}在守夜時斷了。`, p); p.wep = null; } } let c = Math.floor(u.dt / 24 + R() * .6); while (c-- > 0) { if (!r.band && ch(.22)) bite(S, p, 14, pick(Object.keys(BP))); else { const t = wound(S, p, pick(['scr', 'cut', 'bru', 'cut', 'spr']), pick(Object.keys(BP))); if (t) say(S, 'bad', `${N(p)}的${t}。`, p); } } mood(p, -Math.min(14, u.dt * .15)); }
     else { const n = np1(S, u.id); if (!n) return; if (n.wep && (n.wep.u -= Math.ceil((u.sw || 0) / 6)) <= 0) { say(S, 'bad', `${NPC[u.id].n}的${WI(n.wep).n}打到斷了。`); n.wep = null; } n.hp = Math.max(10, Math.round(u.hp / u.mx * 100)); nxp(S, n, 'fight', Math.min(40, 6 + (u.sw || 0))); if (u.dn) anyd.push(n); else { trust(n, 1.5); if (n.hp < 45 && !n.ill && ch(.6)) n.inj = n.hp < 25 ? 3 : 2; } } });
-  anyd.forEach(n => { if (ch((won ? .42 : .7) * (crew(S, 'med', 10) ? .5 : 1))) npcDie(S, n.id, pick([`${NPC[n.id].n}倒在牆邊，手裡還握著武器。天亮的時候，已經涼了。`, `${NPC[n.id].n}說沒事，坐一下就好。坐下以後，就沒有再站起來。`, `${NPC[n.id].n}擋在缺口前面，擋到最後一隻倒下，才跟著倒下。`, `找到${NPC[n.id].n}的時候，外套蓋在別人身上，自己只穿著一件短袖。`]), 1); else { n.inj = 4; say(S, 'bad', `${NPC[n.id].n}撿回一條命，要躺上幾天。`); } });
+  let dd = 0; anyd.sort(() => R() - .5).forEach(n => { if (ch((dd ? .22 : 1) * (won ? .42 : .7) * (crew(S, 'med', 10) ? .5 : 1)) && ++dd) npcDie(S, n.id, pick([`${NPC[n.id].n}倒在牆邊，手裡還握著武器。天亮的時候，已經涼了。`, `${NPC[n.id].n}說沒事，坐一下就好。坐下以後，就沒有再站起來。`, `${NPC[n.id].n}擋在缺口前面，擋到最後一隻倒下，才跟著倒下。`, `找到${NPC[n.id].n}的時候，外套蓋在別人身上，自己只穿著一件短袖。`]), 1); else { n.inj = 4; say(S, 'bad', `${NPC[n.id].n}撿回一條命，要躺上幾天。`); } });
   S.lastB = { w: won ? 1 : 0, k: B.kill, t: B.t, li: li0 }; if (won) raidWon(S); else raidLost(S); settle(S); S.v++;
 }
 /* 給平衡測試：用自動站位快轉打完一場 */
@@ -3345,7 +3346,7 @@ function dawn0(S) {
   if (WARN[S.day] && !S.free) say(S, 'moon', WARN[S.day]);
   utiDay(S);
   { const gl = pjd(S, 'glass'); if (S.day % (gl ? 2 : 4) === 0) for (const i in S.soil || {}) S.soil[i] = Math.max(0, S.soil[i] - 1); }
-  trauDay(S); awyDay(S); shDay(S); npcDay(S); triage(S);
+  trauDay(S); awyDay(S); { const c = 60 + 25 * (S.base.lv.rain || 0) + 10 * npcs(S).length; if ((S.stash.water || 0) > c) { S.stash.water = c; if (S.day - (S.wcd || -99) > 9) { S.wcd = S.day; say(S, 'act', `能裝水的東西都滿了，連浴缸和鍋子都是。多出來的，拿去澆菜。（乾淨的水最多放 ${c} 份，升級集水塔可以放更多）`); } } } shDay(S); npcDay(S); triage(S);
   if (S.day >= 7 && S.day % 5 !== 1 && ch(lit(S) ? .15 : .32)) { S.spk = ((S.spk === undefined ? ri(0, 15) : S.spk) + 7) % SPOOK.length; each(S, p => mood(p, lit(S) ? -2 : -5)); say(S, 'mad', SPOOK[S.spk]); }
   each(S, p => { if (p.mood < 40 && ch(.4)) { p.hrs = Math.max(4, p.hrs - 1); say(S, 'mad', `${N(p)}${pick(NMARE)}（今天少 1 小時）`, p); } });
   const nt = !S.parts.tube && !S.sent;
@@ -4217,7 +4218,7 @@ const SHL = [
   ['rec', '沙發中間凹下去一塊，剛好可以坐兩個人。那兩個人是誰，每天都不一樣，可是沒有人把它修好。', S => { each(S, p => mood(p, 4)); return '理智 +4'; }], ['rec', '收音機只收得到一個台，在播很久以前的廣播劇，播到第七集就沒有了。大家輪流猜第八集，猜了一個晚上。', S => { each(S, p => mood(p, 5)); return '理智 +5'; }],
   ['vent', '通風管裡傳來聲音。拆開來看，是一窩小鳥。那根管子，後來大家都說它「壞了」，壞了兩個禮拜。', S => { each(S, p => mood(p, 5)); return '理智 +5'; }], ['sto', '清點儲藏室，多出兩個罐頭。算了三遍，都是多兩個。有人站在門口，耳朵紅紅的，說：「我之前拿的，還回來了。」', S => { stow(S, 'can', 2); each(S, p => mood(p, 2)); return '罐頭 +2、理智 +2'; }],
   ['heat', '有人把地瓜埋在暖爐的灰裡，忘了是誰埋的。香味出來以後，每個人都說是自己。', S => { stow(S, 'spud', 2); each(S, p => mood(p, 3)); return '地瓜 +2、理智 +3'; }], ['bed', '上鋪的人半夜翻身，掉下來一隻襪子，蓋在下鋪的臉上。下鋪的人沒有醒，還抱著睡了一夜。', S => { each(S, p => mood(p, 3)); return '理智 +3'; }],
-  ['well', '井底傳來回音。有人對著它說晚安，過了一會兒，井也說了晚安。聲音好像，低了一點點。', S => { each(S, p => mood(p, -2)); return '理智 -2'; }], ['work', '工坊裡不知道誰做了一個小小的木房子，六層，連樓梯都有，每個房間裡，放著一粒米。數一數，跟家裡的人一樣多。', S => { each(S, p => mood(p, 6)); return '理智 +6'; }],
+  ['well', '井底傳來回音。有人對著它說晚安，過了一會兒，井也說了晚安。聲音好像，低了一點點。', S => { each(S, p => mood(p, -2)); return '理智 -2'; }], ['work', '工坊裡不知道誰做了一個小小的木房子，連樓梯都有，每個房間裡，放著一粒米。數一數，跟家裡的人一樣多。', S => { each(S, p => mood(p, 6)); return '理智 +6'; }],
   ['ug', '從地下上來的時候，天已經亮了。在下面待太久，都忘了外面還有顏色。', S => { each(S, p => mood(p, 2)); return '理智 +2'; }], ['ug', '夜裡，地板底下有人在敲，三下，停，三下。拿著燈下去看，什麼都沒有。只是，牆上的土，掉了一點下來。', S => { each(S, p => mood(p, -4)); return '理智 -4'; }]
 ];
 function shLife(S) { if (!S.sh || S.day - (S.sh.ld === undefined ? -9 : S.sh.ld) < 3 || !ch(.34)) return 0; const ks = Object.values(S.sh.c).map(x => x.k), u = S.sh.lu = S.sh.lu || {}, l = SHL.map((_, i) => i).filter(i => (SHL[i][0] === 'ug' ? Object.keys(S.sh.d).length > 1 : ks.includes(SHL[i][0]) && (SHL[i][0] !== 'gen' || genOn(S))) && !(S.day - (u[i] === undefined ? -99 : u[i]) < 26)); if (!l.length) return 0; const i = pick(l), r = SHL[i][2](S); u[i] = S.sh.ld = S.day; say(S, 'love', SHL[i][1] + `（${r}）`); return 1; }
@@ -4270,7 +4271,7 @@ const FK = (o => { const m = {}; for (const [id, n, sx, age, job, per, tr, v, sk
     ['紙箱', '「有些人搬家，會在箱子上寫字。易碎。媽媽的。不要丟。」他想了一下，「寫不要丟的，我都拿最穩。」'], ['五樓', '有一個老太太搬家，東西很少，一趟就搬完了。她請他喝茶，坐了一下午，一直說以前。\n「我那天還有兩攤。」他說。過了很久，又說：「我沒有去。扣了我三千。」'], ['最重的', '問他扛過最重的東西是什麼。他想了整個晚上，第二天早上才回答。\n「我爸。」他說，「醫院沒有電梯，我從七樓把他扛下來。他很輕，四十公斤。」\n他低下頭，把毛巾拉下來蓋住臉。\n「最重。」'], ['一個人把水塔換了方向，換完才問，這樣可以嗎。', '坐在門口，讓一隻麻雀在他膝蓋上站了十分鐘。']],
   ['bin', '阿斌', 'm', 40, '關過八年，出來開早餐店', '防備心重', '做菜很好吃。有人走到他背後，他會先放下手上的刀。', [7, 6, 7, 8, 7], { cook: 3, fight: 1 }, 'rice', 'heal', 'shout', '手臂有刺青的男人', '一個手臂有刺青的男人站在離門很遠的地方，把一把菜刀放在地上，退後三步：「我會做早餐。先講，我關過。」', '一個手臂有刺青的男人在路邊煎蛋，香味把活人都引來了。他看了看人數，又打了三顆蛋。',
     ['蛋餅', '「出來那天，沒有人來接。」他說，「我走進一家早餐店，老闆問我要什麼。八年沒有人問過我要什麼。」\n「我說，蛋餅。他問加不加起司，我就站在那裡哭了。」'], ['那個人', '他寫了八年的信，寫給那個人的媽媽，一個月一封，都沒有寄出去。\n「寫對不起，寫到後來，自己都不信。」\n出來以後，他每天早上會在一戶人家的門口放一份早餐。從來沒有被退過。'], ['有一天', '有一天，那戶人家的門開了。老太太站在裡面，說：「太鹹了。」\n他第二天少放了一點鹽。她又開門，說：「這樣才對。」\n「就這樣，講了三年的鹽。」他說，「出事那天，我第一個跑去的，是她家。」\n他把圍裙的帶子重新綁好。\n「她先把門鎖起來，叫我快走。她說，你還要做早餐。」'], ['煎了一盤蔥油餅，說麵粉快沒了，下次要等很久，叫大家慢慢吃。', '有人從後面拍他的肩膀，他整個人僵住，過了一會兒才說沒事。']],
-  ['qiu', '秋菊阿嬤', 'f', 72, '做了一輩子的裁縫', '嘴硬', '眼睛不好，還是自己穿針，不准別人幫忙。說不用，就是要。', [2, 2, 5, 7, 9], { build: 1, cook: 2 }, 'moon', 'scav', 'rally', '脖子掛皮尺的老太太', '一個老太太站在門口，脖子上掛著皮尺，把你從頭看到腳：「褲子長了三公分。進去，脫下來，我改。」', '一個老太太坐在公車亭裡縫東西，殭屍從後面走過去。她頭也不抬：「不要擋光。」',
+  ['qiu', '秋菊嬤', 'f', 72, '做了一輩子的裁縫', '嘴硬', '眼睛不好，還是自己穿針，不准別人幫忙。說不用，就是要。', [2, 2, 5, 7, 9], { build: 1, cook: 2 }, 'moon', 'scav', 'rally', '脖子掛皮尺的老太太', '一個老太太站在門口，脖子上掛著皮尺，把你從頭看到腳：「褲子長了三公分。進去，脫下來，我改。」', '一個老太太坐在公車亭裡縫東西，殭屍從後面走過去。她頭也不抬：「不要擋光。」',
     ['三公分', '她看人一眼，就知道衣服要改多少。「你爸媽一定常常說，你走路有一邊比較重。」\n沒有人告訴過她。你看了看自己的鞋底，真的是。'], ['白紗', '她做過兩百多件白紗，沒有一件是自己的。\n「我結婚的時候，跟人家借的，腰太大，用別針別了一排。」\n「我說沒關係，以後自己做一件來穿。」她把線咬斷，「後來就忘記了。忙啊。」'], ['最後一件', '她在縫一件衣服，誰問都說是抹布。\n有一天早上，那件衣服摺好放在你的床上。你穿起來，剛剛好，連比較重的那一邊，都多縫了一層。\n「我眼睛快要看不見了。」她把皮尺拿下來，捲好，「這是最後一件，做給自己人的。」'], ['說不用幫忙，過了一會兒，把針和線放在離你最近的地方。', '替每一件破掉的衣服，都縫了一片不同顏色的葉子。']],
   ['yi', '一鳴', 'm', 35, '國中的校工', '孤僻', '不喜歡人多，喜歡在外面走。晚上不睡覺，剛好可以站哨。', [5, 6, 8, 6, 6], { build: 1, farm: 1, loot: 1 }, 'comic', 'cook', 'snipe', '滿臉鬍渣的瘦男人', '一個滿臉鬍渣的男人坐在離門口十公尺的地方，坐了一整天。天黑了，他才說：「你們家門口的燈，會閃。我可以修。」', '圍牆上有個人坐著看月亮。底下的殭屍走來走去，他把腳縮上來一點，繼續看。',
     ['最後走的人', '「學校晚上很安靜。」他說，「我喜歡一間一間把燈關掉。關到最後一間，整個學校都是我的。」'], ['置物櫃', '有個學生每天都最後走，坐在樓梯間，不說話。他也不說話，就在旁邊掃地，掃很久。\n「後來我在自己的置物櫃裡，看到一張紙條。」他說，「寫：謝謝你掃得很慢。」'], ['鑰匙', '他的腰上掛著一大串鑰匙，每一間教室的。出事那天，他把所有的門都打開，讓學生跑。跑完，他又一間一間地鎖回去。\n「三樓最後一間，我沒有鎖。」他說，「那個學生平常坐在那裡。我想，他如果回來，總要有一間是開的。」'], ['說外面的星星變多了，說完發現自己說了一整句話，就走開了。', '一整天沒有出現，後來才發現，他在屋頂上把破洞都補好了。']],
@@ -4296,7 +4297,7 @@ const HE = id => FK[id].sx === 'f' ? '她' : '他';
     NPC[id] = { n: f.n, age: f.age, job: f.job, per: f.per, tr: f.tr, v: { str, agi, per, gut, dil }, sk: f.sk, like: f.like, hate: f.hate, fk: 1, st: [f.s[0], null, f.s[1], null, f.s[2]] };
     ARR[id] = f.arr; ARR2[id] = [f.arr]; LIKE[id] = T(['doll', 'comic', 'book'].includes(f.like) ? LKD[ix % 2] : LK[ix % 4]); CHAT[id] = [...f.c]; NSK[id] = f.sg; BARK[id] = BK[f.sg]; NPW[id] = [f.look, h]; NPO[id] = [f.met]; BACK[id] = T([`${f.n}又來了，這次站得離門口很近：「你們說過，不夠住。我可以睡走廊。」`, `${f.n}又站在門口，瘦了一圈，手上還拿著上次給的那個空罐子，洗得很乾淨。`, `${f.n}回來了。{h}說外面走了一圈，沒有比這裡更亮的地方。`][ix % 3]);
     for (const k in RXP) RX[k][id] = [T(RXP[k][(ix + k.length) % 4][0]), RXP[k][(ix + k.length) % 4][1]]; NEND[id] = [EN[ix % 3](f.n), ED[ix % 2](f.n)]; }
-  for (const id in FK) for (const x of [1, 2, 3]) { /* 每個人再多幾句共用的閒聊，和自己的話混在一起 */ const P = ['說昨天夢到以前的房間，連牆上的裂縫都一樣。', '把鞋子脫下來倒了倒，倒出一顆小石頭，說它跟了三天了。', '問今天是星期幾。大家算了很久，得到兩個答案。', '說等有電了，第一件事要洗一個很燙的澡。', '靠著牆睡著了，嘴巴還在說話。', '把口袋裡的東西全部拿出來，擺在桌上，說這就是全部的財產了。', '說了一個笑話，說完自己解釋了三遍。', '看著窗外，忽然說：「好像很久沒有聽到狗叫了。」']; CHAT[id].push(P[(id.charCodeAt(0) * 3 + id.charCodeAt(1) + x * 3) % P.length]); }
+  for (const id in FK) for (const x of [0, 1, 2, 3, 4, 5, 6]) { /* 每個人再多幾句共用的閒聊，和自己的話混在一起 */ const P = ['說昨天夢到以前的房間，連牆上的裂縫都一樣。', '把鞋子脫下來倒了倒，倒出一顆小石頭，說它跟了三天了。', '問今天是星期幾。大家算了很久，得到兩個答案。', '說等有電了，第一件事要洗一個很燙的澡。', '靠著牆睡著了，嘴巴還在說話。', '把口袋裡的東西全部拿出來，擺在桌上，說這就是全部的財產了。', '說了一個笑話，說完自己解釋了三遍。', '看著窗外，忽然說：「好像很久沒有聽到狗叫了。」', '問大家，以前每天早上，鬧鐘是哪一首歌。每個人都哼了一段，都很難聽。', '把一顆糖含了很久，說這樣可以分成三次高興。', '在口袋裡摸到一張發票，對了日期，說這一期還沒有開獎。', '說這裡的樓梯是十四階。大家去數，真的是十四階。', '幫忙摺衣服，每一件都摺得一樣大。', '說起以前塞車會生氣，說完覺得很好笑，那時候居然是在氣那個。', '練習把手機解鎖，畫面早就不亮了，手指還記得。', '問有沒有人會怕黑。沒有人回答，過了一會兒，有三個人舉手。', '把自己的名字寫在杯子底下，說這樣就不會拿錯。', '說起一家麵店，連老闆娘的圍裙是什麼顏色都記得。', '學隔壁房間的人打呼，學得很像，被本人聽見了。', '盯著牆上的影子看，說那個角落，看起來像一隻鴨子。']; const t = P[(id.charCodeAt(0) * 3 + id.charCodeAt(1) * 5 + id.length + x * 3) % P.length]; if (!CHAT[id].includes(t)) CHAT[id].push(t); }
 }
 /* ================= 傷勢 ================= 夥伴的傷有輕重（0～100），每天早上會變好或變壞。年紀、營養、有沒有懂醫的人，都算在裡面
    n.ill = { k 種類, at 部位, v 嚴重, w 處理過到哪天, pk 最重到多少 }；n.pm / p.pm = 永久的傷 [{ k, at, pr 義肢 }] */
@@ -4387,6 +4388,7 @@ function trPick(S) {
 const outN = (S, id, k, d) => { const n = np1(S, id); if (!n) return; nDrop(S, n); S.np = npcs(S).filter(x => x !== n); S.gone = { ...(S.gone || {}), [id]: k }; if (d) (S.awy = S.awy || []).push({ id, d: S.day + d, n: { tr: n.tr, st: n.st, sk: n.sk, q: n.q, v: n.v, pm: n.pm, cs: n.cs } }); };
 const nmS = id => NPC[id].n, trO = (S, d, ...not) => npcs(S).forEach(n => { if (!not.includes(n.id)) trust(n, d); }), dsc = id => { const D = NPC[id], b = Object.keys(D.sk).sort((x, y) => D.sk[y] - D.sk[x])[0]; return `${D.n}（${D.age} 歲，${D.job}，會${SK[b]}）`; };
 /* 兩個人同時到門口 */
+const dsS = (S, id) => { const n = np1(S, id), D = NPC[id], b = Object.keys(D.sk).sort((x, y) => nrl(n, y) - nrl(n, x))[0]; return [`${D.age} 歲`, `信任 ${Math.round(n.tr)}`, `${SK[b]} ${nrl(n, b)} 級`, n.ill && `${illN(n.ill)} ${n.ill.v}/100`, (n.pm || []).length && pmN(n.pm[0])].filter(Boolean).join('・'); };
 const TWO = [
   ['下著雨，兩個人站在門口的屋簷下，隔得很遠，不認識。{A}先到的，{B}比較濕。屋子裡，只剩一張床。', 0],
   ['{A}扶著{B}走到門口。{B}的腳在流血。{A}說：「讓{HB}進去就好，我可以走。」說的時候，嘴唇是白的。', 1],
@@ -4424,11 +4426,11 @@ const GPD = {
     { t: '都留下，擠一擠', s: '其他人信任 -4，多一張嘴', off: S => npcs(S).length >= 9 ? '真的擠不下了' : '', r: X => { const S = X.S, g = S.gp; X.hum(2); sq(S, g.a, g.v === 3 ? 'gift' : 'none'); joinB(S, g.b, g.v === 1 ? 'hurt' : 'none'); if (g.v === 2) { const z = np1(S, ch(.5) ? g.a : g.b); setIll(S, z, 'bit', 55, pick(['rh', 'lh'])); return `兩個人都進來了。晚上，${NPC[z.id].n}自己把袖子拉起來：「對不起。我怕你們不開門。」牙印很深。`; } return '客廳的地板上，多鋪了兩床棉被。半夜起來喝水的人，要用跨的。跨過去的時候，聽見有人小聲說：「好久沒有睡得這麼擠了。」'; } },
     { t: '家裡住不下，給一點吃的，請他們走', off: S => foodAll(S) < 2 ? '沒有食物可以給' : '', r: X => { const S = X.S; takeFood(S, 2); X.hum(-1); X.all(-5); S.jl = S.day; return '兩個人接過吃的，互相看了一眼，往同一個方向走了。走到巷口，{B}把自己的外套，披在{A}身上。'; } }] },
   gp_full: { t: S => nqT(S, gpT(S, FULL[S.gp.v][0] + '\n{DA}')), c: [
-    { t: '請{x}離開，讓{A}住進來', r: X => fulJ(X, 'x') }, { t: '請{y}離開，讓{A}住進來', r: X => fulJ(X, 'y') },
+    { t: '請{x}離開，讓{A}住進來', s: '{DX}', r: X => fulJ(X, 'x') }, { t: '請{y}離開，讓{A}住進來', s: '{DY}', r: X => fulJ(X, 'y') },
     { t: '大家擠一擠，都留下', s: '其他人信任 -4，多一張嘴', off: S => npcs(S).length >= 9 ? '真的擠不下了' : '', r: X => { X.hum(2); sq(X.S, X.S.gp.a, 'none'); return '有人把自己的床墊拖到走廊，說本來就嫌房間太熱。{A}站在旁邊，抱著自己的包包，不知道該跟誰說謝謝，就對著每一個人，都說了一次。'; } },
     { t: '家裡滿了，請{A}去別的地方', r: X => { X.hum(-2); X.all(-6); X.S.jl = X.S.day; X.S.jv = { ...(X.S.jv || {}), [X.S.gp.a]: 1 }; return '「我懂。」{A}說，還幫忙把門關好，關得很輕。那天晚上，大家都睡得很早，也都沒有睡著。'; } }] },
   gp_ult: { t: S => nqT(S, ULT[S.gp.v][0]), c: [
-    { t: '留{x}', s: '{y}會離開', r: X => ultJ(X, 'x', 'y') }, { t: '留{y}', s: '{x}會離開', r: X => ultJ(X, 'y', 'x') },
+    { t: '留{x}', s: '{DX}', r: X => ultJ(X, 'x', 'y') }, { t: '留{y}', s: '{DY}', r: X => ultJ(X, 'y', 'x') },
     { t: '「誰都不准走。」', s: '兩人信任 -8，可能半夜還是走了', r: X => { const S = X.S, q = S.nq0 || S.nq; [q.a, q.b].forEach(i => { const n = np1(S, i); if (n) trust(n, -8); }); if (ch(.4)) { const id = ch(.5) ? q.a : q.b; outN(S, id, 'aw', ri(4, 9)); X.all(-6); return `兩個人都沒有再說話，各自回房間。第二天早上，${NPC[id].n}的位子是空的。桌上留了一把鑰匙，壓著一張紙：「這樣比較好。」`; } return '兩個人瞪著你，瞪了很久，最後都笑出來了，不是和好的那種笑。行李又搬了回去。膠帶貼的那條線，還在。'; } },
     { t: '把兩個人關在一起，談到好為止', pr: (S, p) => .42 + (sv(p, 'wil') - 5) * .05, tk: 'talk', h: 1, r: X => { const S = X.S, q = S.nq0 || S.nq; if (X.ok) { relA(S, q.a, q.b, 60); X.all(6); return '前半個鐘頭在吵，後半個鐘頭沒有聲音，大家在門外面，開始擔心。門打開，{x}的眼睛是紅的，{y}的也是。「沒事了。」兩個人說的時候，還是沒有看對方，可是，是一起走出來的。'; } relA(S, q.a, q.b, -10); const n = np1(S, ch(.5) ? q.a : q.b); n.inj = 2; triage(S); X.all(-6); return `裡面傳來椅子倒掉的聲音。門打開的時候，${NPC[n.id].n}坐在地上，手按著額頭，血從指縫流下來。沒有人贏。`; } }] },
   gp_sto: { t: S => gpT(S, STO[S.gp.v][0]), c: [
@@ -4451,11 +4453,11 @@ function gpPick(S) {
   if (S.rtn) { const w = S.rtn; S.rtn = null; S.gp = { v: vG(S, 'ret', RET.length), a: w.id, w, A: NPC[w.id].n, HA: hE(w.id), o: ch(.45) ? 'hurt' : 'gift' }; return 'gp_ret'; }
   if (S.day < 6 || S.day - (S.gpd === undefined ? -9 : S.gpd) < 4) return ''; const L = npcs(S), H = L.filter(n => !n.ill), set = (k, g) => { S.gpd = S.day; S.gp = g; return k; };
   if (S.nq) { S.nq0 = S.nq; } const P = []; for (let i = 0; i < H.length; i++) for (let j = i + 1; j < H.length; j++) P.push([H[i].id, H[j].id, rel(S, H[i].id, H[j].id)]);
-  const ul = P.filter(q => q[2] <= -42); if (ul.length && ch(.5)) { const [a, b] = pick(ul).slice(0, 2).sort(() => R() - .5); S.nq = { a, b }; return set('gp_ult', { v: vG(S, 'ult', ULT.length) }); }
+  const ul = P.filter(q => q[2] <= -42); if (ul.length && ch(.5)) { const [a, b] = pick(ul).slice(0, 2).sort(() => R() - .5); S.nq = { a, b }; return set('gp_ult', { v: vG(S, 'ult', ULT.length), DX: dsS(S, a), DY: dsS(S, b) }); }
   const st = P.filter(q => q[2] <= -20).flatMap(q => [[q[0], q[1]], [q[1], q[0]]]).filter(([a]) => np1(S, a).tr < 58); if (st.length && ch(.42)) { const [a, b] = pick(st); return set('gp_sto', { v: vG(S, 'sto', STO.length), a, b, A: nmS(a), B: nmS(b), HA: hE(a) }); }
   const F = npcFree(S).sort(() => R() - .5); if (S.day - (S.jl || 0) < 2) return '';
   if (roomN(S) >= 1 && F.length >= 2 && ch(.34)) { const v = vG(S, 'two', TWO.length), [a, b] = F; return set('gp_two', { v, a, b, A: nmS(a), B: nmS(b), HA: hE(a), HB: hE(b), DA: dsc(a), DB: dsc(b) }); }
-  if (roomN(S) < 1 && L.length >= 3 && F.length && ch(.26)) { const o = [...L].sort((a, b) => a.tr - b.tr), x = o[0], y = L.filter(n => n !== x).sort((a, b) => (b.ill ? 40 : 0) + NPC[b.id].age - (a.ill ? 40 : 0) - NPC[a.id].age)[0], a = F[0]; S.nq = { a: x.id, b: y.id }; return set('gp_full', { v: vG(S, 'full', FULL.length), a, A: nmS(a), HA: hE(a), DA: dsc(a) }); }
+  if (roomN(S) < 1 && L.length >= 3 && F.length && ch(.26)) { const o = [...L].sort((a, b) => a.tr - b.tr), x = o[0], y = L.filter(n => n !== x).sort((a, b) => (b.ill ? 40 : 0) + NPC[b.id].age - (a.ill ? 40 : 0) - NPC[a.id].age)[0], a = F[0]; S.nq = { a: x.id, b: y.id }; return set('gp_full', { v: vG(S, 'full', FULL.length), a, A: nmS(a), HA: hE(a), DA: dsc(a), DX: dsS(S, x.id), DY: dsS(S, y.id) }); }
   return '';
 }
 /* ================= 只有那裡才有的東西 ================= 每個危險的地方都有一樣。a 硬闖 b 用腦袋 c 先離開 */
