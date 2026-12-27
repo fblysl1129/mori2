@@ -382,7 +382,7 @@ html.lg .note{font-size:16.5px}html.lg #pal{font-size:15.5px}html.lg .gt{font-si
 <dialog id="end"><h2 id="endt"></h2><div id="epi"></div><p id="endp"></p><button id="endstay" class="main" type="button" hidden>留下來，繼續活下去</button><button id="endx" class="alt" type="button">先看看</button></dialog>
 <div id="hurt" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
-<script>window.__V='2026.12.27-1702';window.__N="大門入口整理：圍牆詳情固定顯示目前大門（木門/鐵門/鋼門/防爆門），升級列改為固定顯示、不再依賴選單有沒有那列。"</script>
+<script>window.__V='2026.12.27-1706';window.__N="守城加強：大場面前後門耐久 109→178（圍牆滿級時，防爆門減傷後等效約 278），側門 46→74、地下室門 32→52。自動弩傷害 8/12/18→12/18/27，射速 1.5 秒→1.2 秒，耐久也提高。"</script>
 <script>
 /* ================= 即時守城 ================= 5 路、8 列；y 0 是巷口、8 是圍牆。純計算，不碰畫面，所以能用程式快轉測試 */
 const BT = (() => {
@@ -393,7 +393,7 @@ const EK = {
   boss: { sp: .13, big: 1, spawn: 1 }, thug: { sp: .42 }, gunner: { sp: .34, r: 3.2 }, shield: { sp: .3, sh: 1 }, bomber: { sp: .4, r: 2.4, bomb: 1 }, chief: { sp: .24, big: 1, aura: 1 }
 };
 const EL = { rage: '狂暴', iron: '鐵皮', regen: '再生', split: '分裂' };
-const TR = { spike: { hp: [40, 70, 110], v: [7, 11, 16] }, net: { hp: [70, 120, 190], block: 1 }, bolt: { hp: [40, 60, 90], v: [8, 12, 18], block: 1 }, fire: { hp: [50, 80, 120], v: [5, 8, 12] }, shock: { hp: [45, 70, 100], v: [.9, 1.3, 1.7] }, log: { hp: [60, 80, 100], v: [24, 36, 52] }, lure: { hp: [110, 170, 250], block: 1 }, bag: { hp: [90, 150, 230] } };
+const TR = { spike: { hp: [40, 70, 110], v: [7, 11, 16] }, net: { hp: [70, 120, 190], block: 1 }, bolt: { hp: [50, 75, 110], v: [12, 18, 27], block: 1 }, fire: { hp: [50, 80, 120], v: [5, 8, 12] }, shock: { hp: [45, 70, 100], v: [.9, 1.3, 1.7] }, log: { hp: [60, 80, 100], v: [24, 36, 52] }, lure: { hp: [110, 170, 250], block: 1 }, bag: { hp: [90, 150, 230] } };
 const cell = (B, x, y) => B.tr.find(t => t.x === x && t.y === y);
 const fx = (B, k, x, y, v) => { B.fx.push({ n: ++B.fn, k, x: +x.toFixed(2), y: +y.toFixed(2), v }); if (B.fx.length > 40) B.fx.splice(0, B.fx.length - 40); };
 /* ================= 圍城與守屋 ================= 7×11 的俯視地圖。siege：四面圍籬、中間是房子；home：看進屋裡，六個門窗 */
@@ -455,7 +455,7 @@ const nearC = (B, x, y) => { let b = null, d = 99; for (const k in B.ok) { const
 function walkB(p, gx, gy, s) { if (Math.abs(p.y - gy) < .03) { p.y = gy; const d = gx - p.x; if (Math.abs(d) <= s) { p.x = gx; return 1; } p.x += Math.sign(d) * s; return 0; } if (Math.abs(p.y - Math.round(p.y)) < .03 && Math.abs(p.x - UPX) > .3) { p.y = Math.round(p.y); p.x += Math.sign(UPX - p.x) * Math.min(s, Math.abs(UPX - p.x)); return 0; } const d = gy - p.y; p.y += Math.sign(d) * Math.min(s * .6, Math.abs(d)); return 0; }
 function lungeB(B, p) { p.lg = 0; const h = [p.tx, p.ty]; if (B.cmd === 'back' || p.sc > B.t || p.bz > B.t || p.rs > B.t || p.fix || p.w === 'r' && B.st[p.am] > 0 || p.hp < p.mx * .25 || Math.abs(p.y - p.ty) > .05 || Math.abs(p.x - p.tx) > 2.2) return h; let b = null, bd = 2.15; for (const e of B.en) { if (e.hp <= 0 || e.dig || Math.abs(e.y - p.y) > .4 || sepB(B, e, p)) continue; const d = Math.abs(e.x - p.tx) - (e.i === p.lt ? .3 : 0); if (d < bd) { bd = d; b = e; } } if (!b) { p.lt = 0; return h; } p.lt = b.i; const D = Math.abs(b.x - p.x); if (D <= 1) return [p.x, p.ty]; const x = b.x - Math.sign(b.x - p.x) * .85, c = Math.round(x); if (!B.ok[c + ',' + Math.round(p.ty)] || OUT(x) !== OUT(p.tx)) return h; p.lg = 1; return [x, p.ty]; }
 function makeB(B, o) {
-  const L = o.lay, m = 24 + o.wmx * .34, w = o.wall / o.wmx, ho = 16 + o.wmx * .12; Object.assign(B, { ok: L.ok, rm: L.rm, core: L.core, goal: L.goal, nr: L.nr, lay: L.id, cn: L.cn, rk: {}, rw: {}, lkT: 0 });
+  const L = o.lay, m = 40 + o.wmx * .55, w = o.wall / o.wmx, ho = 24 + o.wmx * .2; Object.assign(B, { ok: L.ok, rm: L.rm, core: L.core, goal: L.goal, nr: L.nr, lay: L.id, cn: L.cn, rk: {}, rw: {}, lkT: 0 });
   B.gates = [m, m, ho, ho, ho * .7, ho * .7, 50, 50].map((v, i) => ({ hp: Math.round(i < 2 ? v * Math.max(.12, w) : i > 5 ? 0 : v), mx: Math.round(v) })); B.brl = GN.base.map(() => 0); B.steal = 0; B.lim = B.band ? Math.max(3, Math.round(6 * (1 - .2 * (B.gate || 0)))) : 5; B.hmx = 0; B.hs = 0;
   const K = { ...KS[B.band ? 'baseB' : 'base'] }; if (B.pp.filter(p => p.pl).length < 2) { K.h *= .82; K.g *= .85; } if (B.bm) { K.h *= .8; K.p *= .86; } B.ez *= K.p; B.gk = K.g / K.p; const lw = o.lw || [1, 1], ug = L.nr > 3;
   B.q.forEach(q => { q.hp = Math.round(q.hp * K.h); if (B.band) q.at = +(1 + (q.at - 1) * .5).toFixed(1); const E = EK[q.k] || {}, s = R() * ((lw[0] || 1) + (lw[1] || 1)) < (lw[0] || 1) ? 0 : 1; q.g = s; if (E.dig || ug && !B.band && ['walk', 'crawl', 'office'].includes(q.k) && R() < .2) { q.g = 4 + s; q.dig = 1; } else if (!E.big && !E.low && ['walk', 'run', 'office', 'scr', 'thug', 'bomber', 'dance'].includes(q.k) && R() < (B.band ? .28 : .26)) q.g = 2 + s; q.v = ri(0, 4); });
@@ -472,7 +472,7 @@ function stepB(B, dt) {
     if (t.k === 'fire' && B.fire && t.cd <= 0 && on.length) { t.cd = 1; on.forEach(e => hurtE(B, e, D.v[t.l] * (OUT(t.x) ? md === 'rain' ? .5 : md === 'heat' ? 1.4 : 1 : 1), 1)); t.hp -= .8; }
     if (t.k === 'shock' && B.pw && t.cd <= 0 && on.length) { t.cd = 3.2; on.forEach(e => { e.st = T + D.v[t.l]; hurtE(B, e, 3, 1); }); t.hp -= 2; fx(B, 'z', t.x, t.y); }
     if (t.k === 'lure' && t.cd <= 0) { t.cd = 1.2; if (B.en.some(e => near2(e, t, 2.7) && !e.dig)) fx(B, 's', t.x, t.y, '♪'); }
-    if (t.k === 'bolt' && t.cd <= 0) { const e = B.en.filter(e => e.hp > 0 && !e.dig && seeB(t, e, RA + .4)).sort((a, b) => Math.abs(a.x - t.x) - Math.abs(b.x - t.x))[0]; if (e) { t.cd = 1.5; hurtE(B, e, D.v[t.l], 1); fx(B, 'a', t.x, t.y, [+e.x.toFixed(2), +e.y.toFixed(2)]); } } }
+    if (t.k === 'bolt' && t.cd <= 0) { const e = B.en.filter(e => e.hp > 0 && !e.dig && seeB(t, e, RA + .4)).sort((a, b) => Math.abs(a.x - t.x) - Math.abs(b.x - t.x))[0]; if (e) { t.cd = 1.2; hurtE(B, e, D.v[t.l], 1); fx(B, 'a', t.x, t.y, [+e.x.toFixed(2), +e.y.toFixed(2)]); } } }
   for (const p of B.pp) {
     if (p.x === null) continue; const rk = rmA(p.x, p.y); if (p.dn) { const h = alive.find(q => q !== p && near2(q, p, 1.5)), md2 = rk === 'med'; if (h || md2) { p.re += dt * (h && h.med || h && md2 ? 1.6 : 1) * (h ? 1 : .5); if (p.re > 3.5) { p.dn = 0; p.hp = p.mx * .3; p.re = 0; fx(B, 'h', p.x, p.y, '起來了'); } } else p.re = 0; continue; }
     if (rk === 'med' && p.hp < p.mx) p.hp = Math.min(p.mx, p.hp + 1.5 * dt); impulse(B, p); if (p.sc > T) { p.tx = B.core[0]; p.ty = B.core[1]; } const [gx, gy] = lungeB(B, p), L = Math.abs(gx - p.x) + Math.abs(gy - p.y); if (L > .04) { walkB(p, gx, gy, p.spd * dt * 1.15); if (L > .9 && !p.lg) p.cd = Math.max(p.cd, .2); } else { p.x = gx; p.y = gy; }
@@ -533,7 +533,7 @@ function stepS(B, dt) {
     if (t.k === 'fire' && B.fire && t.cd <= 0 && on.length) { t.cd = 1; on.forEach(e => hurtE(B, e, D.v[t.l] * (md === 'rain' ? .5 : md === 'heat' ? 1.4 : 1), 1)); t.hp -= .8; }
     if (t.k === 'shock' && B.pw && t.cd <= 0 && on.length) { t.cd = 3.2; on.forEach(e => { e.st = T + D.v[t.l]; hurtE(B, e, 3, 1); }); t.hp -= 2; fx(B, 'z', t.x, t.y); }
     if (t.k === 'lure' && t.cd <= 0) { t.cd = 1.2; if (B.en.some(e => near2(e, t, 2.7) && !e.dig)) fx(B, 's', t.x, t.y, '♪'); }
-    if (t.k === 'bolt' && t.cd <= 0) { const e = B.en.filter(e => e.hp > 0 && !e.dig && near2(e, t, RA + .4)).sort((a, b) => Math.hypot(a.x - t.x, a.y - t.y) - Math.hypot(b.x - t.x, b.y - t.y))[0]; if (e) { t.cd = 1.5; hurtE(B, e, D.v[t.l], 1); fx(B, 'a', t.x, t.y, [+e.x.toFixed(2), +e.y.toFixed(2)]); } } }
+    if (t.k === 'bolt' && t.cd <= 0) { const e = B.en.filter(e => e.hp > 0 && !e.dig && near2(e, t, RA + .4)).sort((a, b) => Math.hypot(a.x - t.x, a.y - t.y) - Math.hypot(b.x - t.x, b.y - t.y))[0]; if (e) { t.cd = 1.2; hurtE(B, e, D.v[t.l], 1); fx(B, 'a', t.x, t.y, [+e.x.toFixed(2), +e.y.toFixed(2)]); } } }
   for (const p of B.pp) {
     if (p.x === null) continue; if (p.dn) { const h = alive.find(q => q !== p && near2(q, p, 1.5)); if (h) { p.re += dt * (h.med ? 1.6 : 1); if (p.re > 3.5) { p.dn = 0; p.hp = p.mx * .3; p.re = 0; fx(B, 'h', p.x, p.y, '起來了'); } } else p.re = 0; continue; }
     impulse(B, p); if (p.sc > T) { p.tx = 3; p.ty = B.mode === 'home' ? 6 : 5; } const [gx, gy] = lunge(B, p), dx = gx - p.x, dy = gy - p.y, L = Math.hypot(dx, dy); if (L > .05) { const s = Math.min(L, p.spd * dt * 1.1); p.x += dx / L * s; p.y += dy / L * s; if (L > .9 && !p.lg) p.cd = Math.max(p.cd, .2); } else { p.x = gx; p.y = gy; }
@@ -607,7 +607,7 @@ function step(B, dt) {
     if (t.k === 'fire' && B.fire && t.cd <= 0 && on.length) { t.cd = 1; on.forEach(e => hurtE(B, e, D.v[t.l] * (md === 'rain' ? .5 : md === 'heat' ? 1.4 : 1), 1)); t.hp -= .8; }
     if (t.k === 'shock' && B.pw && t.cd <= 0 && on.length) { t.cd = 3.2; on.forEach(e => { e.st = T + D.v[t.l]; hurtE(B, e, 3, 1); }); t.hp -= 2; fx(B, 'z', t.x, t.y); }
     if (t.k === 'lure' && t.cd <= 0) { t.cd = 1; const l = B.en.filter(e => e.hp > 0 && !e.dig && !EK[e.k].big && !B.band && Math.abs(e.x - t.x) === 1 && e.y > t.y - 3.6 && e.y < t.y - .4 && R() < .55); l.forEach(e => { e.x = t.x; }); if (l.length) fx(B, 's', t.x, t.y, '♪'); }
-    if (t.k === 'bolt' && t.cd <= 0) { const e = B.en.filter(e => e.hp > 0 && !e.dig && Math.abs(e.x - t.x) <= 1 && e.y > -.2 && e.y < t.y + .6 && t.y - e.y < RA + .3).sort((a, b) => b.y - a.y)[0]; if (e) { t.cd = 1.5; hurtE(B, e, D.v[t.l], 1); fx(B, 'a', t.x, t.y, [e.x, +e.y.toFixed(2)]); } }
+    if (t.k === 'bolt' && t.cd <= 0) { const e = B.en.filter(e => e.hp > 0 && !e.dig && Math.abs(e.x - t.x) <= 1 && e.y > -.2 && e.y < t.y + .6 && t.y - e.y < RA + .3).sort((a, b) => b.y - a.y)[0]; if (e) { t.cd = 1.2; hurtE(B, e, D.v[t.l], 1); fx(B, 'a', t.x, t.y, [e.x, +e.y.toFixed(2)]); } }
   }
   /* 自己人 */
   for (const p of B.pp) {
@@ -1507,7 +1507,7 @@ const ZONE = ['巷口', '空地', '牆邊'];
 const TD = {
   spike: { n: '尖刺坑', i: '_spike', c: l => ({ wood: 2 + l, nail: 2 }), v: [3, 5, 8], d: l => `踩進這一段的，每回合最多 3 隻受傷 ${TD.spike.v[l]}` },
   net: { n: '路障', i: '_net', c: l => ({ wood: 2 + l, scrap: 1 }), v: [30, 42, 54], d: l => `這一段的腳步慢 ${TD.net.v[l]}%` },
-  bolt: { n: '自動弩', i: '_turret', c: l => ({ wood: 2, scrap: 3 + 2 * l, tape: 1 }), v: [4, 6, 9], d: l => `每回合射最前面的一隻，傷害 ${TD.bolt.v[l]}，放哪裡都射得到` },
+  bolt: { n: '自動弩', i: '_turret', c: l => ({ wood: 2, scrap: 3 + 2 * l, tape: 1 }), v: [12, 18, 27], d: l => `每 1.2 秒射最前面的一隻，傷害 ${TD.bolt.v[l]}，放哪裡都射得到` },
   fire: { n: '火溝', i: '_fire', c: l => ({ scrap: 2 + l, bottle: 2, gas: 1 }), v: [2, 3, 5], d: l => `這一段全部燒傷 ${TD.fire.v[l]}，每晚用 1 罐汽油` },
   lure: { n: '誘餌', i: '_lure', c: l => ({ scrap: 2, cloth: 1 + l, elec: 1 }), v: [110, 170, 250], d: l => '收音機一直響，把旁邊兩路的敵人引過來' },
   bag: { n: '掩體', i: '_bag', c: l => ({ cloth: 1, wood: 1 + l, ...(l ? { scrap: l } : {}) }), v: [0, 0, 0], d: () => '站在後面比較不容易被打中' },
