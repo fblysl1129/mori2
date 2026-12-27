@@ -323,6 +323,7 @@ body.sheeton #snews{padding:5px 14px!important;border-top:1px solid var(--line)}
 #log p,#log div,.note.big{white-space:pre-line}
 .ilb{background:#1b1715;border-radius:12px;padding:12px;margin:10px 0}.ilb.m{background:#241a14}.ilb.x{background:#2a1513}.ilh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.ilh b{font-size:16px}.ilh span,.ilw span{font-size:13px}.ilb .g{color:#8fcfa8}.ilb .b{color:#ee8a6c}.ilr{position:relative;height:18px;border-radius:9px;background:#0c0a09;margin:8px 0;overflow:hidden}.ilr i{position:absolute;inset:0;width:var(--v);background:linear-gradient(90deg,#8a6a2c,#c0392b)}.ilr u{position:absolute;inset:0;text-align:center;font:600 12px/18px system-ui;text-decoration:none;color:#fff}.ilw{display:flex;flex-wrap:wrap;gap:4px 12px}.ilt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 4px}.ilt button,.ilp{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 8px;margin:0;width:100%;text-align:left;background:#26201c;border:1px solid #ffffff14;border-radius:10px;color:inherit;font:inherit}.ilt button:disabled{opacity:.45}.ilt .tx,.ilp .tx,.pmi .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}.ilt b{font-size:14px}.ilt small{font-size:12px;color:#b5ada0}.ilp{margin-top:6px}.ilp .nav1{width:36px;height:44px;border-radius:8px;object-fit:cover}.ilp .ilb{padding:0;margin:0;background:none}.ilp .ilh b{font-size:13px;font-weight:500}.ilp .ilr{margin:4px 0 0;height:14px}.ilp .ilr u{line-height:14px;font-size:11px}
 .pml{display:flex;flex-direction:column;gap:6px}.pmi{display:flex;align-items:center;gap:10px;background:#1b1715;border-radius:10px;padding:8px 10px}.pmi b{font-size:14.5px}.pmi small{font-size:13px;color:#b5ada0}.spw{color:#d9b46a!important}.shpp small.b{color:#ee7565}
+.shl,.shh small,.shh b,.shn{white-space:nowrap}#me small,#me span,#me b{white-space:nowrap}.shmo{position:absolute;font:700 11px/16px system-ui;color:#f3e9e0;background:#0c0a09d0;border-radius:8px;padding:0 4px}
 #toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 132px);transform:translate(-50%,20px)}.ls #toast{bottom:auto!important}.bp{padding:2px 0!important}.bp b{font-size:11.5px!important}.bp .bpi{margin:0 2px}
 #mtime{background:#1b1715;border-radius:12px;padding:12px 14px;margin:10px 0}#mtime .tmt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}#mtime .tmt small{font-size:14px;color:#c9b98f}#mtime .tmt b{font:900 22px/1.3 var(--ser)}.tmg{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:8px}.tmg div{display:flex;flex-direction:column;line-height:1.35;min-width:0}.tmg small{font-size:12.5px;color:#a59d90}.tmg b{font-size:15px;white-space:nowrap}#mtime .note{margin:8px 0 0;font-size:12.5px}
 </style>
@@ -348,7 +349,7 @@ body.sheeton #snews{padding:5px 14px!important;border-top:1px solid var(--line)}
 <dialog id="end"><h2 id="endt"></h2><div id="epi"></div><p id="endp"></p><button id="endstay" class="main" type="button" hidden>留下來，繼續活下去</button><button id="endx" class="alt" type="button">先看看</button></dialog>
 <div id="hurt" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
-<script>window.__V='2026.12.27-0832';window.__N="整體測試後的修正：夥伴不會一個晚上死光、新夥伴的閒聊變多、水有存放上限、選留誰時看得到年紀和專長、提示訊息不再擋住血量。"</script>
+<script>window.__V='2026.12.27-0852';window.__N="小修正：按鈕上的名字會正確顯示、手機字體調大時不會斷行、同一個房間太多人時改用數字表示。"</script>
 <script>
 /* ================= 即時守城 ================= 5 路、8 列；y 0 是巷口、8 是圍牆。純計算，不碰畫面，所以能用程式快轉測試 */
 const BT = (() => {
@@ -4693,7 +4694,7 @@ function showInvite() { drawInvite(); }
 function drawInvite() { const s = S && !S.solo && !pal(); $('invite').hidden = !s; if (s) $('roomcode').textContent = room; }
 
 /* ---------- 畫面 ---------- */
-let tt; function toast(t, c) { const e = $('toast'); e.textContent = t; e.className = c || ''; void e.offsetWidth; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2800); }
+let tt; function toast(t, c) { const e = $('toast'); e.textContent = String(t).replace(/\{([ab])\}/g, (x, k) => S && S.P[k] ? (S.P[k].cid === cid ? '你' : S.P[k].name) : x); e.className = c || ''; void e.offsetWidth; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2800); }
 const pic = (html, c) => { const e = el('span', c); e.innerHTML = html; return e; }; /* html 只來自 Art 內建圖 */
 let offT = Date.now(); setInterval(() => { if (links) offT = Date.now(); else if (S && !S.solo) drawLink(); }, 5000);
 function drawLink() {
@@ -4903,7 +4904,7 @@ const DG = ['安全', '危險 低', '危險 中', '危險 高', '危險 很高']
 function button(x, row) {
   const m = me(), o = m.at === 'home' ? S.stash : m.bag, b = el('button', 'do' + (row ? ' row' : '') + (x.a === 'go' ? ' go' : '') + (x.hot && !x.off ? ' hot' : '')); b.type = 'button'; b.dataset.x = x.a + (x.x || '');
   const im = x.i && Art.item(x.i); if (im) { const e = pic(im, 'bi'); if (x.lo) e.append(el('em', 'brk', '快斷了')); if (x.cb) e.append(el('em', 'brk cb', '合擊 +40%')); b.append(e); } const t = el('span', 'tx'), l = el('span', 'al'); rich(l, x.l, { k: 'x' }); t.append(l);
-  const off = (x.off || '').trim(), lack = x.cost && off.startsWith('缺'); if (off && !lack) t.append(el('small', 'no', off)); if (x.s && !(off && !row && !lack)) { const d = el('small'); rich(d, x.s, { k: 'x' }); t.append(d); }
+  const off = (x.off || '').trim(), lack = x.cost && off.startsWith('缺'); if (off && !lack) { const z = el('small', 'no'); rich(z, off, { k: 'x' }); t.append(z); } if (x.s && !(off && !row && !lack)) { const d = el('small'); rich(d, x.s, { k: 'x' }); t.append(d); }
   if (x.a === 'go') { const z = Game.SPC[String(x.x).split(':')[0]]; if (z) t.append(el('small', 'spw', `只有這裡有${Game.IT[z.i].n}`)); } if (x.a === 'go' && S.bc && S.day <= S.bc.u && String(x.x).split(':')[0] === S.bc.at) t.append(el('small', 'bcw', S.day === S.bc.u ? `${S.bc.k === 'box' || S.bc.k === 'drop' ? '空投掉在這裡' : '廣播提到這裡'}・今天最後一天` : S.bc.k === 'box' || S.bc.k === 'drop' ? '空投掉在這裡' : '廣播提到這裡')); if (x.wh) t.append(el('small', 'wh', x.wh + (x.rd ? `・油 ${x.rd} 格` : '')));
   if (x.lf !== undefined) { const e = el('span', 'lfm ' + (x.lf > .7 ? 'r3' : x.lf > .35 ? 'r2' : x.lf > 0 ? 'r1' : 'r0')); const i = el('i'); i.style.setProperty('--v', Math.min(1, x.lf) * 100 + '%'); e.append(i, x.lf > 1 ? '取不完' : Game.leftW(x.lf)); t.append(e); }
   if (x.pct !== undefined) { const e = el('span', 'pct ' + (x.pct >= 75 ? 'g' : x.pct >= 50 ? 'm' : 'b'), `${x.pn || '命中'} ${x.pct}%`); l.after(e); }
@@ -4960,7 +4961,7 @@ let shPos = {};
 function shWalk(g, L) {
   const lay = el('div', 'shpl'), by = {}, np = {}, quiet = matchMedia('(prefers-reduced-motion:reduce)').matches; g.append(lay); L.forEach(p => { if (p.at !== undefined) (by[p.at] = by[p.at] || []).push(p); });
   const cell = k => g.querySelector(`[data-k="${k}"]`), st = cell(12), sx = st.parentNode.offsetLeft + st.offsetLeft + st.offsetWidth / 2 - 11;
-  for (const k in by) { const c = cell(k), l = by[k]; if (!c) continue; const W = c.offsetWidth, n = l.length, gap = Math.min(16, (W - 24) / Math.max(1, n - 1)), nr = +k % 5 === 2; l.forEach((p, a) => {
+  for (const k in by) { const c = cell(k), al = by[k]; if (!c) continue; const W = c.offsetWidth, mxn = +k % 5 === 2 ? 2 : W < 90 ? 2 : 5, l = al.slice(0, mxn), n = l.length; if (al.length > n) { const e = el('span', 'shmo', '+' + (al.length - n)); e.style.left = c.offsetLeft + c.parentNode.offsetLeft + 3 + 'px'; e.style.top = c.offsetTop + c.parentNode.offsetTop + 3 + 'px'; lay.append(e); } gap = Math.min(16, (W - 24) / Math.max(1, n - 1)), nr = +k % 5 === 2; l.forEach((p, a) => {
     const T = c.offsetTop + c.parentNode.offsetTop, X = c.offsetLeft + c.parentNode.offsetLeft, x = nr ? X + W / 2 - 11 + (n > 1 ? (a - (n - 1) / 2) * gap : 0) : X + W - 23 - (n - 1 - a) * gap, y = T + (nr ? c.offsetHeight / 2 - 11 : 13), e = p.mk(); e.classList.add('shm'); if (p.wk) e.classList.add('wk'); const w = el('span', 'shwk'); w.style.left = x + 'px'; w.style.top = y + 'px'; e.style.setProperty('--d', (a * 7 + (+k || 3)) % 9 / 10 + 's'); w.append(e); lay.append(w);
     const o = shPos[p.id], q = np[p.id] = { x, y, s: g.offsetWidth }; if (!o || o.s !== q.s || quiet || !w.animate) return;
     if (Math.abs(o.x - x) + Math.abs(o.y - y) < 3) { if (o.kf && Date.now() < o.t0 + o.ms) { const an = w.animate(o.kf, { duration: o.ms, easing: 'linear' }); an.currentTime = Date.now() - o.t0; Object.assign(q, { kf: o.kf, t0: o.t0, ms: o.ms }); } return; }
