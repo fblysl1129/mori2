@@ -323,6 +323,7 @@ body.sheeton #snews{padding:5px 14px!important;border-top:1px solid var(--line)}
 #log p,#log div,.note.big{white-space:pre-line}
 .ilb{background:#1b1715;border-radius:12px;padding:12px;margin:10px 0}.ilb.m{background:#241a14}.ilb.x{background:#2a1513}.ilh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.ilh b{font-size:16px}.ilh span,.ilw span{font-size:13px}.ilb .g{color:#8fcfa8}.ilb .b{color:#ee8a6c}.ilr{position:relative;height:18px;border-radius:9px;background:#0c0a09;margin:8px 0;overflow:hidden}.ilr i{position:absolute;inset:0;width:var(--v);background:linear-gradient(90deg,#8a6a2c,#c0392b)}.ilr u{position:absolute;inset:0;text-align:center;font:600 12px/18px system-ui;text-decoration:none;color:#fff}.ilw{display:flex;flex-wrap:wrap;gap:4px 12px}.ilt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 4px}.ilt button,.ilp{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 8px;margin:0;width:100%;text-align:left;background:#26201c;border:1px solid #ffffff14;border-radius:10px;color:inherit;font:inherit}.ilt button:disabled{opacity:.45}.ilt .tx,.ilp .tx,.pmi .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}.ilt b{font-size:14px}.ilt small{font-size:12px;color:#b5ada0}.ilp{margin-top:6px}.ilp .nav1{width:36px;height:44px;border-radius:8px;object-fit:cover}.ilp .ilb{padding:0;margin:0;background:none}.ilp .ilh b{font-size:13px;font-weight:500}.ilp .ilr{margin:4px 0 0;height:14px}.ilp .ilr u{line-height:14px;font-size:11px}
 .pml{display:flex;flex-direction:column;gap:6px}.pmi{display:flex;align-items:center;gap:10px;background:#1b1715;border-radius:10px;padding:8px 10px}.pmi b{font-size:14.5px}.pmi small{font-size:13px;color:#b5ada0}.spw{color:#d9b46a!important}.shpp small.b{color:#ee7565}
+#mtime{background:#1b1715;border-radius:12px;padding:12px 14px;margin:10px 0}#mtime .tmt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}#mtime .tmt small{font-size:14px;color:#c9b98f}#mtime .tmt b{font:900 22px/1.3 var(--ser)}.tmg{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:8px}.tmg div{display:flex;flex-direction:column;line-height:1.35;min-width:0}.tmg small{font-size:12.5px;color:#a59d90}.tmg b{font-size:15px;white-space:nowrap}#mtime .note{margin:8px 0 0;font-size:12.5px}
 </style>
 <div id="game" hidden>
   <header id="top"><div id="scene" class="scene" aria-hidden="true"><div class="ph0"></div></div>
@@ -341,12 +342,12 @@ body.sheeton #snews{padding:5px 14px!important;border-top:1px solid var(--line)}
 <dialog id="newsd"><div class="nwh"><h2>經過</h2><div id="newsk" class="seg"><button type="button" data-k="st">故事</button><button type="button" data-k="ch">雜事</button></div></div><div id="newsl"></div><div class="stick"><button id="nclose" class="main" type="button">關閉</button></div></dialog>
 <dialog id="bodyd" aria-label="身體狀況"><div id="bin"></div><div class="stick"><button id="bclose" class="main" type="button">關閉</button></div></dialog>
 <dialog id="wxd" aria-label="天氣"><div id="wxin"></div><div class="stick"><button id="wxc" class="main" type="button">關閉</button></div></dialog><dialog id="qd" aria-label="能用的東西"><div id="qin"></div><div class="stick"><button id="qclose" class="main" type="button">關閉</button></div></dialog><dialog id="pald"><div id="pin"></div><div class="stick"><button id="pclose" class="main" type="button">關閉</button></div></dialog>
-<dialog id="menu"><h2 id="mroom"></h2><section id="invite" hidden><div>把代碼傳給對方<strong id="roomcode"></strong></div><button id="invitebtn" class="main" type="button">邀請</button></section><div hidden><p id="mlife"></p><p id="mhum"></p><div id="mstat"></div><div id="mskill"></div></div><div class="mls"><button id="mcopy" type="button"><b>邀請對方</b><small>複製房間代碼</small></button><button id="mnews" type="button"><b>翻看經過</b><small>故事和雜事分開看</small></button><button id="mcx" type="button"><b>圖鑑</b><small>角色、殭屍、物品、料理做法</small></button></div><div id="fs"><b>文字大小</b><div class="seg"><button type="button" data-z="sm">小</button><button type="button" data-z="lg">大</button></div></div><p class="mgh">存檔與更新</p><div class="three"><button id="msave" class="alt" type="button">複製存檔</button><button id="mfile" class="alt" type="button">下載存檔</button><button id="mver" class="alt" type="button">檢查更新</button></div><button id="mleave" class="mlv" type="button">回到首頁</button><p class="note" id="mkeep">進度會自動保留。能力和技能，點頭像就看得到。<span id="vtxt"></span></p><div class="stick"><button id="mclose" class="main" type="button">繼續玩</button></div></dialog>
+<dialog id="menu"><h2 id="mroom"></h2><section id="invite" hidden><div>把代碼傳給對方<strong id="roomcode"></strong></div><button id="invitebtn" class="main" type="button">邀請</button></section><div hidden><p id="mlife"></p><p id="mhum"></p><div id="mstat"></div><div id="mskill"></div></div><section id="mtime" aria-label="遊玩時間"></section><div class="mls"><button id="mcopy" type="button"><b>邀請對方</b><small>複製房間代碼</small></button><button id="mnews" type="button"><b>翻看經過</b><small>故事和雜事分開看</small></button><button id="mcx" type="button"><b>圖鑑</b><small>角色、殭屍、物品、料理做法</small></button></div><div id="fs"><b>文字大小</b><div class="seg"><button type="button" data-z="sm">小</button><button type="button" data-z="lg">大</button></div></div><p class="mgh">存檔與更新</p><div class="three"><button id="msave" class="alt" type="button">複製存檔</button><button id="mfile" class="alt" type="button">下載存檔</button><button id="mver" class="alt" type="button">檢查更新</button></div><button id="mleave" class="mlv" type="button">回到首頁</button><p class="note" id="mkeep">進度會自動保留。能力和技能，點頭像就看得到。<span id="vtxt"></span></p><div class="stick"><button id="mclose" class="main" type="button">繼續玩</button></div></dialog>
 <dialog id="codex"><div class="cxh"><h2>圖鑑</h2><button id="cxx" class="alt" type="button">關閉</button></div><div id="cxt"><button type="button" data-k="man">角色</button><button type="button" data-k="zom">殭屍</button><button type="button" data-k="item">物品</button></div><div id="cxl"></div></dialog>
 <dialog id="end"><h2 id="endt"></h2><div id="epi"></div><p id="endp"></p><button id="endstay" class="main" type="button" hidden>留下來，繼續活下去</button><button id="endx" class="alt" type="button">先看看</button></dialog>
 <div id="hurt" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
-<script>window.__V='2026.12.27-0755';window.__N="夥伴變成 36 個人，每個都有自己的故事，會受傷、會死、會負氣出走。傷勢看年紀和有沒有醫生，嚴重時要決定救不救。危險的地方有專屬物品，電台會報空投地點。"</script>
+<script>window.__V='2026.12.27-0803';window.__N="選單最上面多了「遊玩時間」：兩人合計、各玩多久、同時在線、這一局和今天。"</script>
 <script>
 /* ================= 即時守城 ================= 5 路、8 列；y 0 是巷口、8 是圍牆。純計算，不碰畫面，所以能用程式快轉測試 */
 const BT = (() => {
@@ -4592,7 +4593,7 @@ let bkDay = '', warnV = 0;
 function adopt(n) { const o = bB(); S = Game.fix(n); if (o && bB() && bB().id === o.id && o.t > bB().t) S.raid.B = o; role = 'guest'; wait = null; save(); draw(); }
 function hello() { Net.send({ f: cid, t: 'hello', name: $('name').value.trim() || (me() || {}).name || '', job: job(), look: look(), v: S ? S.v : 0 }); }
 function onMsg(m) {
-  if (m.f === cid) return; last = Date.now(); if (m.t === 'ping') { const o = m.V || ''; if (o === VER) { if (warnV) { warnV = 0; $('verb').hidden || verOff(); } } else if (Date.now() - warnV > 90000) { warnV = Date.now(); if (o > VER) { chkV(); verBar('對方已經是新版，你的還是舊版。更新後進度會保留。', 1); } else verBar(`${pal() ? pal().name : '對方'}的手機還是舊版。請 TA 按「更新」，或重新打開網頁。`, 0); } }
+  if (m.f === cid) return; last = Date.now(); if (m.t === 'ping') { tmGet(m); const o = m.V || ''; if (o === VER) { if (warnV) { warnV = 0; $('verb').hidden || verOff(); } } else if (Date.now() - warnV > 90000) { warnV = Date.now(); if (o > VER) { chkV(); verBar('對方已經是新版，你的還是舊版。更新後進度會保留。', 1); } else verBar(`${pal() ? pal().name : '對方'}的手機還是舊版。請 TA 按「更新」，或重新打開網頁。`, 0); } }
   const host = role === 'host';
   if (host && S) { const p = Object.values(S.P).find(q => q.cid === m.f); if (p && p.away) { p.away = 0; Game.say(S, 'good', `{${p.id}}回來了。`, p); S.v++; push(); save(); draw(); } }
   if (m.t === 'state' && m.S && m.S.P && m.S.ver === 3) {
@@ -4615,12 +4616,30 @@ function onMsg(m) {
   else if (m.t === 'full' && m.to === cid && role === 'join') { toast('這個房間已經有兩個人了'); leave(); }
 }
 function onLink(n) { const was = links; links = n; if (!was && n) { if (role === 'join' || role === 'wake' || role === 'guest') hello(); else push(); } drawLink(); }
+/* ---------- 遊玩時間 ---------- 各自記自己的，跟著 ping 交換。a 全部 s 單人 g 一起在線 d 今天，單位是秒 */
+let tmAct = Date.now(), tmN = 0; const tm0 = () => { try { return JSON.parse(store.get('tm') || '{}'); } catch (e) { return {}; } }, TM = Object.assign({ a: 0, s: 0, g: 0, r: {}, t0: Date.now() }, tm0()), tmDay = () => new Date().toDateString(), tmSave = () => { store.set('tm', JSON.stringify(TM)); };
+for (const e of ['pointerdown', 'keydown', 'scroll']) addEventListener(e, () => { tmAct = Date.now(); }, { passive: true, capture: true });
+addEventListener('pagehide', tmSave); document.addEventListener('visibilitychange', () => { if (document.hidden) tmSave(); else tmAct = Date.now(); });
+const tmPal = () => { const q = pal(); return q && TM.f && TM.f.c === q.cid ? TM.f : null; }, tmOn = () => { const q = pal(); return !!(S && !S.solo && links && q && !q.away && Date.now() - last < 9000); };
+function tmTick(gap) {
+  if (!S || role === 'join' || document.hidden || gap > 9000 || gap <= 0 || Date.now() - tmAct > 180000 && !bB()) return; const d = gap / 1000; if (TM.dk !== tmDay()) { TM.dk = tmDay(); TM.d = 0; } TM.a += d; TM.d += d; if (S.solo) TM.s += d; if (tmOn()) TM.g += d;
+  const R = TM.r[S.room] = TM.r[S.room] || { a: 0, g: 0 }; R.a += d; if (tmOn()) R.g += d; R.t = Date.now(); const k = Object.keys(TM.r); if (k.length > 12) delete TM.r[k.sort((a, b) => (TM.r[a].t || 0) - (TM.r[b].t || 0))[0]]; if (++tmN % 5 === 0) tmSave();
+}
+const tmMsg = () => { const R = (S && TM.r[S.room]) || {}; return [TM.a - TM.s, TM.g, R.a || 0, R.g || 0, TM.dk === tmDay() ? TM.d : 0].map(Math.round); };
+const tmGet = m => { if (!Array.isArray(m.T) || m.T.length < 5 || !m.T.every(x => Number.isFinite(x) && x >= 0)) return; const q = pal(); if (!q || q.cid !== m.f) return; const [a, g, ra, rg, d] = m.T; TM.f = { c: m.f, n: q.name, a, g, ra, rg, d, r: S.room, k: tmDay() }; TM.g = Math.max(TM.g, Math.min(g, TM.g + 60)); };
+const tmF = s => { const m = Math.floor(s / 60), h = Math.floor(m / 60); return h ? `${h} 小時 ${m % 60} 分` : `${m} 分鐘`; };
+function tmBox() {
+  const b = $('mtime'); b.textContent = ''; if (!S) return; const f = tmPal(), q = pal(), R = TM.r[S.room] || { a: 0, g: 0 }, my = S.solo ? TM.a : TM.a - TM.s, row = (a, v, c) => { const e = el('div', c || ''); e.append(el('small', '', a), el('b', '', v)); return e; }, g = el('div', 'tmg');
+  if (S.solo) { b.append(row('總共玩了', tmF(TM.a), 'tmt')); g.append(row('這一局', tmF(R.a)), row('今天', tmF(TM.dk === tmDay() ? TM.d : 0)), row('兩人連線', tmF(TM.a - TM.s))); }
+  else { b.append(row('兩人合計', tmF(my + (f ? f.a : 0)), 'tmt')); const G = Math.max(TM.g, f ? f.g : 0), fr = f && f.r === S.room; g.append(row('你', tmF(my)), row(q ? q.name : '對方', f ? tmF(f.a) : '還沒連上'), row('同時在線', tmF(G)), row('這一局合計', tmF(R.a + (fr ? f.ra : 0))), row('今天合計', tmF((TM.dk === tmDay() ? TM.d : 0) + (f && f.k === tmDay() ? f.d : 0)))); }
+  b.append(g, el('p', 'note', `從 ${new Date(TM.t0).getMonth() + 1} 月 ${new Date(TM.t0).getDate()} 日開始計算。畫面關掉，或 3 分鐘沒有操作，就不會算。`));
+}
 function loop() {
-  const now = Date.now(), gap = now - lastTick; lastTick = now; if (!S && role !== 'join') return;
+  const now = Date.now(), gap = now - lastTick; lastTick = now; tmTick(gap); if (!S && role !== 'join') return;
   if (role === 'join') { if (links) hello(); return; }
   if (!S || S.solo) return;
   if (gap > 9000) return wake();
-  Net.send({ f: cid, t: 'ping', V: VER, v: S.v, h: role === 'host' ? 1 : 0 }); if (now % 24000 < 2000) Net.beat();
+  Net.send({ f: cid, t: 'ping', T: tmMsg(), V: VER, v: S.v, h: role === 'host' ? 1 : 0 }); if (now % 24000 < 2000) Net.beat();
   const q = pal();
   if (role === 'guest' && links && now - last > 13000) { role = 'host'; if (q) { q.away = 1; Game.say(S, 'act', `{${q.id}}暫時離線。你可以繼續玩，TA 回來會自動接上。`); Game.settle(S); } S.v++; save(); draw(); push(); }
   else if (role === 'host' && q && !q.away && links && now - last > 13000) { q.away = 1; Game.say(S, 'act', `{${q.id}}暫時離線。你可以繼續玩，TA 回來會自動接上。`); Game.settle(S); S.v++; save(); draw(); }
@@ -5412,7 +5431,7 @@ function draw() {
   if (S.day > best()) store.set('best', String(S.day)); drawLink(); drawInvite(); drawDue(); watch(); if (m) { const u = S.log.filter(x => x.i > upI && x.k === 'up' && x.p === m.id && /升到 \d 級/.test(x.t)).pop(); if (upI && u) toast(u.t.replace(/^\{[ab]\}的/, '').replace(/：.*/, ''), 'say'); upI = S.li; } drawPald(); drawBody(); drawQ(); if (!$('chatf').hidden) calls($('cq')); drawPeople(); drawBt(); drawFoes(); drawLog(); drawDock(); Scene.draw($('scene'), S, S.phase === 'day' && m ? m.at : 'home'); pin(); drawEnd();
 }
 const best = () => +store.get('best') || 0;
-let ended = ''; function drawEnd() { const k = S.phase === 'win' || S.phase === 'over' ? S.room + S.phase + S.day : ''; if (!k) { ended = ''; if ($('end').open) $('end').close(); return; } if (ended === k) return; ended = k; const s = S.stat; $('endstay').hidden = S.phase !== 'win'; $('endt').textContent = S.phase === 'win' ? (S.P.b ? '你們活下來了' : '你活下來了') : '燈沒有再亮起來'; $('endp').textContent = `一起過了 ${S.day} 天，外出 ${s.trip} 次，吃了 ${s.meal} 頓飯，打倒 ${s.kill} 隻殭屍，聊了 ${S.bond} 個晚上。`; if (S.free) $('endp').textContent += ` 稱號：${Game.title(S.day)}。`; const bs = best(); if (bs) $('endp').textContent += ` 最高紀錄：第 ${bs} 天。`; const ep = $('epi'); ep.textContent = ''; Game.epi(S).forEach(t => { const e = el('p'); rich(e, t, { k: 'x' }); ep.append(e); }); $('end').showModal(); }
+let ended = ''; function drawEnd() { const k = S.phase === 'win' || S.phase === 'over' ? S.room + S.phase + S.day : ''; if (!k) { ended = ''; if ($('end').open) $('end').close(); return; } if (ended === k) return; ended = k; const s = S.stat; $('endstay').hidden = S.phase !== 'win'; $('endt').textContent = S.phase === 'win' ? (S.P.b ? '你們活下來了' : '你活下來了') : '燈沒有再亮起來'; $('endp').textContent = `一起過了 ${S.day} 天，外出 ${s.trip} 次，吃了 ${s.meal} 頓飯，打倒 ${s.kill} 隻殭屍，聊了 ${S.bond} 個晚上。`; { const R = TM.r[S.room], f = tmPal(); if (R) $('endp').textContent += `${S.solo ? '' : '兩個人合計，'}玩了 ${tmF(R.a + (f && f.r === S.room ? f.ra : 0))}。`; } if (S.free) $('endp').textContent += ` 稱號：${Game.title(S.day)}。`; const bs = best(); if (bs) $('endp').textContent += ` 最高紀錄：第 ${bs} 天。`; const ep = $('epi'); ep.textContent = ''; Game.epi(S).forEach(t => { const e = el('p'); rich(e, t, { k: 'x' }); ep.append(e); }); $('end').showModal(); }
 
 /* ---------- 圖鑑 ---------- */
 let cx = 'man'; function codex() {
@@ -5425,14 +5444,14 @@ let cx = 'man'; function codex() {
 
 /* ---------- 選單 ---------- */
 function openMenu() {
-  const m = me(); drawInvite(); $('mroom').textContent = S.solo ? '單人遊戲' : pal() ? `房間代碼 ${room}` : '邀請對方'; $('mlife').textContent = `死裡逃生還剩 ${S.lives} 次・打倒 ${S.stat.kill} 隻殭屍・稱號「${Game.title(S.day)}」・最高紀錄第 ${best()} 天${S.free ? '・長期生存' : ''}`; $('mhum').textContent = `人性：${Game.HUMW(S.hum || 0)}${S.P.b ? `　默契：${Game.SYNW[Game.synL(S)]}` : ''}`; $('mcopy').hidden = S.solo || !pal(); $('mroom').hidden = false; const k = $('mskill'); k.textContent = '';
+  const m = me(); tmBox(); drawInvite(); $('mroom').textContent = S.solo ? '單人遊戲' : pal() ? `房間代碼 ${room}` : '邀請對方'; $('mlife').textContent = `死裡逃生還剩 ${S.lives} 次・打倒 ${S.stat.kill} 隻殭屍・稱號「${Game.title(S.day)}」・最高紀錄第 ${best()} 天${S.free ? '・長期生存' : ''}`; $('mhum').textContent = `人性：${Game.HUMW(S.hum || 0)}${S.P.b ? `　默契：${Game.SYNW[Game.synL(S)]}` : ''}`; $('mcopy').hidden = S.solo || !pal(); $('mroom').hidden = false; const k = $('mskill'); k.textContent = '';
   if (m) for (const s in Game.SK) { const l = Game.rlv(m, s), r = el('div', 'sk'); r.append(el('span', '', Game.SK[s]), el('b', '', l + ' 級')); const i = el('i'), a = Game.XPT[l], b = Game.XPT[l + 1] || a; i.style.setProperty('--v', (b > a ? ((m.sk[s] || 0) - a) / (b - a) * 100 : 100) + '%'); r.append(i); k.append(r); } const z = $('mstat'); z.textContent = ''; if (m) bars(z, Game.JOB[m.job] || Game.JOB.rider); $('menu').showModal(); $('menu').scrollTop = 0;
 }
 function lobby() {
   let u = {}; try { u = JSON.parse(store.get('me') || '{}'); } catch (e) {} if (u.n && !$('name').value) $('name').value = u.n; if (u.j) { const r = document.querySelector(`[name=job][value=${/^\w+$/.test(u.j) ? u.j : 'rider'}]`); if (r) r.checked = true; } if (u.l === 'm') $('look-m').checked = true; faces();
   let sv = null; try { sv = mig(JSON.parse(store.get('save') || 'null')); } catch (e) {} const b = $('resume'); b.hidden = !(sv && sv.S && sv.S.ver === 3); if (!b.hidden) { b.textContent = `繼續上次：第 ${sv.S.day} 天${sv.S.solo ? '（單人）' : ''}`; b.onclick = () => resume(sv); }
   const hc = location.hash.slice(1).toUpperCase(); if (/^[A-Z0-9]{6}$/.test(hc)) { $('code').value = hc; $('hint').hidden = false; $('cta').classList.add('inv'); }
-  const bd = best(); $('bestd').hidden = !bd; $('bestd').textContent = `最久活到第 ${bd} 天・${Game.title(bd)}`;
+  const bd = best(); $('bestd').hidden = !bd; $('bestd').textContent = `最久活到第 ${bd} 天・${Game.title(bd)}`; if (TM.a >= 60) { const t = TM.a + (TM.f ? TM.f.a : 0); $('bestd').hidden = false; $('bestd').textContent += `${bd ? '　' : ''}${TM.f ? `兩人合計玩了 ${tmF(t)}` : `玩了 ${tmF(t)}`}`; if (!bd) $('bestd').textContent = $('bestd').textContent.replace(/^.*?　?(?=兩人|玩了)/, ''); }
   Scene.draw($('lscene'), { wx: '雨' }, 'home');
 }
 const bars = (box, J) => Object.keys(Game.ST).forEach(k => { const r = el('div', 'sb'); r.append(el('span', '', Game.ST[k]), el('i'), el('b', '', J.st[k])); r.children[1].style.setProperty('--v', J.st[k] * 10 + '%'); box.append(r); });
