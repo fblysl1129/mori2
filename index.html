@@ -382,7 +382,7 @@ html.lg .note{font-size:16.5px}html.lg #pal{font-size:15.5px}html.lg .gt{font-si
 <dialog id="end"><h2 id="endt"></h2><div id="epi"></div><p id="endp"></p><button id="endstay" class="main" type="button" hidden>留下來，繼續活下去</button><button id="endx" class="alt" type="button">先看看</button></dialog>
 <div id="hurt" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
-<script>window.__V='2026.12.27-1649';window.__N="小調整：建設選單的大門改顯示「升級大門：木門 → 鐵門」，圍牆顯示材質階梯，不再藏在「建造大門」名字後面。"</script>
+<script>window.__V='2026.12.27-1656';window.__N="修 bug：舊存檔（雙人同步進來的狀態）沒有大門等級欄位時，建設選單算到大門會出錯、整排建築消失。現在缺欄位一律當 Lv0，大門升級列正常出現。"</script>
 <script>
 /* ================= 即時守城 ================= 5 路、8 列；y 0 是巷口、8 是圍牆。純計算，不碰畫面，所以能用程式快轉測試 */
 const BT = (() => {
@@ -3282,7 +3282,7 @@ function menu0(S, pid) {
   if (S.parts.ant && S.parts.tube && S.parts.batt && !S.radio && !S.rescue) b.push({ a: 'send', l: '架設廣播站', i: '_send', s: '讓巷子重新有聲音：每天理智 +3、訪客變多、預警更準；但強盜也聽得到', cost: { elec: 4 }, h: 4, hot: 1, off: need({ elec: 4 }) || hrs(4) });
   if (S.gl) { const t = gSt(S); if (t && !t.at) b.push({ a: 'gdo', x: '', i: GOAL[S.gl.k].i, l: `大目標：${t.t}`, s: GOAL[S.gl.k].d, cost: t.c, h: t.h, off: gWhy(S, p) }); } else (S.glo || []).forEach(k => b.push({ a: 'gpick', x: k, i: GOAL[k].i, l: `大目標：${GOAL[k].n}`, s: GOAL[k].d }));
   for (const k in PJ) { const P = PJ[k], n = pjs(S, k); if (n >= P.st || S.day < (P.d1 || 10)) continue; const c = P.c(n); b.push({ a: 'proj', x: k, i: P.i, l: `大工程：${P.n}`, s: `第 ${n + 1}/${P.st} 階段・${P.d}`, cost: c, h: 3, off: need(c) || hrs(3) }); }
-  for (const k in BLD) { const D = BLD[k], l = B.lv[k]; if (l >= D.max || D.old || D.fr && !S.free) continue; const c = bcost(p, k, l), tg = q && !q.away && !q.down && q.at === 'home' && !q.ready && D.h > 1, hh = D.h - (tg ? 1 : 0);
+  for (const k in BLD) { const D = BLD[k], l = B.lv[k] || 0; if (l >= D.max || D.old || D.fr && !S.free) continue; const c = bcost(p, k, l), tg = q && !q.away && !q.down && q.at === 'home' && !q.ready && D.h > 1, hh = D.h - (tg ? 1 : 0);
     b.push({ a: 'build', x: k, lv: l, mx: D.max, l: k === 'gate' ? `升級大門：${GN2[l]} → ${GN2[l + 1]}` : k === 'wall' ? `加高圍牆：${WN[l]} → ${WN[l + 1]}` : `${l ? '升級' : '建造'}${D.n}${l ? ` Lv${l + 1}` : ''}`, i: '_' + k, s: D.d(l) + (tg ? '。兩人都在家，少 1 小時' : ''), cost: c, h: hh, off: need(c) || hrs(hh) }); }
   const df = sec('def', '防線'); df.push({ a: 'tdauto', i: '_net', l: '幫我自動佈置', s: '用現有材料，放好路障、尖刺和自動弩', h: 1, off: trN(trs(S)) >= trCap(S) ? '陷阱已經放滿了' : (S.stash.wood || 0) < 2 ? '木板不夠' : hrs(1) });
   const nq = sec('npc', '夥伴'); nq.push({ a: 'x', l: ' ', off: ' ' });
