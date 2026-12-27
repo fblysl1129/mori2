@@ -270,7 +270,7 @@ body.brot #toast{left:auto;right:52px;top:50vh;transform:translate(50%,-50%) rot
 #logdn{align-self:center;position:relative;z-index:3;height:30px;margin:-36px 0 6px;padding:0 16px;border:0;border-radius:15px;background:#a5312a;color:#fff;font:700 13px/30px system-ui}#logdn[hidden],body.sheeton #logdn{display:none}
 html body:not(.fight) #top .scene,html.sm body:not(.fight) #top .scene{height:46px}#top .hud{padding-top:calc(6px + env(safe-area-inset-top))!important}
 #time,html.sm #time{display:flex;align-items:center;gap:8px;background:none;padding:0;margin:0 14px 5px;height:20px;font-size:13px;white-space:nowrap}#time[hidden]{display:none}#time b{color:var(--hot);font-size:14px}#time .pl{color:var(--ink)}#time .pips{flex:1;margin:0;gap:2px}#time .pips i{height:5px!important}#time .te{color:#d2a54e;margin-left:auto}
-#hrow{display:flex;align-items:center;gap:10px}#hint1{flex:1;min-width:0}#say1{flex:none;height:32px;margin:0 0 6px;padding:0 14px;border:1px solid #4d6f69;border-radius:16px;background:#1b2b29;color:#cfe8e2;font:700 13px/30px system-ui}#say1[hidden]{display:none}
+#hrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}#hint1{order:3;flex:1 1 100%;min-width:0;overflow-wrap:break-word}#raid1{order:1}#say1{order:2;margin-left:auto}#say1{flex:none;height:32px;margin:0 0 6px;padding:0 14px;border:1px solid #4d6f69;border-radius:16px;background:#1b2b29;color:#cfe8e2;font:700 13px/30px system-ui}#say1[hidden]{display:none}
 .nav{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}.nv{position:relative;border:0;background:none;color:var(--dim);min-height:54px;padding:3px 0 2px;border-radius:10px;font-size:12px;line-height:16px;font-weight:700}.nvi{display:block;width:34px;height:32px;margin:0 auto 2px;border-radius:7px;overflow:hidden;filter:saturate(.7) brightness(.85)}.nvi>*{width:100%;height:100%;object-fit:cover}.nv.on{background:#ffffff12;color:var(--ink)}.nv.on .nvi{filter:none;box-shadow:0 0 0 2px #d9d2c6}.nv.hot{color:#ffb9ae}.nv .bdg{position:absolute;top:0;right:4px;font:700 11px/16px system-ui;padding:0 5px;border-radius:6px;background:#e2b45c;color:#1b1206}.nv .bdg.r{background:var(--acc);color:#fff}html.lg .nv{font-size:14px;min-height:60px}
 html.sm #dock{padding:5px 10px calc(5px + env(safe-area-inset-bottom))}#acts.hub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}body.sheeton #dock{display:block!important}body.sheeton #hrow,body.sheeton #chatf{display:none}
 body.sheeton #snews{padding:5px 14px!important;border-top:1px solid var(--line)}#snews>span{-webkit-line-clamp:1!important}
@@ -330,7 +330,7 @@ body.brot #toast{bottom:auto}.bp{padding:2px 0!important}.bp b{font-size:11.5px!
 .ring-sick{box-shadow:0 0 0 2.5px #a07fd0!important}
 #btordf,#btordb,#btordx{min-height:48px!important}#btz button.on{background:#e2b45c!important;color:#1b1206!important;border-color:#e2b45c!important;font-weight:900}.ls #btz button{min-height:48px!important;height:48px!important}
 .ringlg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);margin:0 0 10px}.ringlg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-#raid1{flex:none;margin:0 0 6px;padding:4px 10px;border:1px solid var(--line);border-radius:14px;background:var(--btn);font-size:12.5px;font-weight:700;color:var(--dim);white-space:nowrap}#raid1.bad{color:#ff9288;border-color:#7a2a22}#raid1.mid{color:#dcb765}
+#raid1{flex:0 1 auto;min-width:0;max-width:100%;box-sizing:border-box;margin:0 0 6px;padding:4px 10px;border:1px solid var(--line);border-radius:14px;background:var(--btn);font-size:12.5px;font-weight:700;color:var(--dim);overflow-wrap:break-word}#raid1.bad{color:#ff9288;border-color:#7a2a22}#raid1.mid{color:#dcb765}
 .helpd h4{margin:14px 0 4px;font-size:15px;color:#e0bf7c}.updl{margin:6px 0;padding-left:20px;line-height:1.65}#infod{max-height:86dvh}.clv{border-top:1px solid #ffffff22;padding:10px 0 4px}.clv h3{margin:0 0 2px;font-size:15px;color:#e0bf7c}.clv h3 .cld{color:#9a958a;font-weight:400;font-size:12.5px;margin-left:6px}.clb{display:inline-block;background:#e0bf7c;color:#241c0d;border-radius:8px;padding:0 7px;font-size:11.5px;font-weight:700;margin-left:8px;vertical-align:1px}#infob .helpd{margin-top:8px}.shh b{font-size:14px}
 .bondt{color:#d8a7b8}
 .lavw{display:inline-flex;gap:3px;margin-right:6px;vertical-align:-6px}
@@ -386,7 +386,7 @@ html.lg .note{font-size:16.5px}html.lg #pal{font-size:15.5px}html.lg .gt{font-si
 <dialog id="end"><h2 id="endt"></h2><div id="epi"></div><p id="endp"></p><button id="endstay" class="main" type="button" hidden>留下來，繼續活下去</button><button id="endx" class="alt" type="button">先看看</button></dialog>
 <div id="hurt" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
-<script>window.__V='2026.12.28-0354';window.__N="新增更新紀錄頁面：選單點「更新紀錄」可看歷次 26 版更新內容，最新版在最上。"</script>
+<script>window.__V='2026.12.28-0359';window.__N="修復主畫面文字跑版：提示文字改整行橫排，遇襲率和說話按鈕同一行，不再擠成直排。"</script>
 <script>
 /* ================= 即時守城 ================= 5 路、8 列；y 0 是巷口、8 是圍牆。純計算，不碰畫面，所以能用程式快轉測試 */
 const BT = (() => {
