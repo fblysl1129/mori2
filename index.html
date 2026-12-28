@@ -25,6 +25,12 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 #ctrlbar{display:flex;gap:8px;padding:6px 10px;background:#1b2b29;border-top:1px solid #4d6f69}
 #ctrlbar button{flex:1;min-height:44px;border-radius:12px;border:1px solid #4d6f69;background:#243b37;color:#cfe8e2;font:700 15px system-ui}
 #ctrlbar button.on{background:#c9a227;color:#1a1a1a;border-color:#c9a227}
+#ctrlbar button{min-height:36px;font-size:14px}
+#mctrl{margin:14px 0 4px}
+#mctrl .mctrlb{display:flex;gap:8px;flex-wrap:wrap}
+#mctrl button{flex:1;min-height:46px;border-radius:12px;border:1px solid #4d6f69;background:#243b37;color:#cfe8e2;font:700 15px system-ui;padding:6px 10px}
+#mctrl button.on{background:#c9a227;color:#1a1a1a;border-color:#c9a227}
+#mctrl[hidden]{display:none}
 #ctrlbar[hidden]{display:none}
 </style>
 </head>
@@ -406,12 +412,12 @@ body.sheeton #logx{display:none}
 <dialog id="newsd"><div class="nwh"><h2>經過</h2><div id="newsk" class="seg"><button type="button" data-k="st">故事</button><button type="button" data-k="ch">雜事</button></div></div><div id="newsl"></div><div class="stick"><button id="nclose" class="main" type="button">關閉</button></div></dialog>
 <dialog id="bodyd" aria-label="身體狀況"><div id="bin"></div><div class="stick"><button id="bclose" class="main" type="button">關閉</button></div></dialog>
 <dialog id="wxd" aria-label="天氣"><div id="wxin"></div><div class="stick"><button id="wxc" class="main" type="button">關閉</button></div></dialog><dialog id="qd" aria-label="能用的東西"><div id="qin"></div><div class="stick"><button id="qclose" class="main" type="button">關閉</button></div></dialog><dialog id="pald"><div id="pin"></div><div class="stick"><button id="pclose" class="main" type="button">關閉</button></div></dialog>
-<dialog id="menu"><h2 id="mroom"></h2><section id="invite" hidden><div>把代碼傳給對方<strong id="roomcode"></strong></div><button id="invitebtn" class="main" type="button">邀請</button></section><div hidden><p id="mlife"></p><p id="mhum"></p><div id="mstat"></div><div id="mskill"></div></div><section id="mtime" aria-label="遊玩時間"></section><div class="mls"><button id="mcopy" type="button"><b>邀請對方</b><small>複製房間代碼</small></button><button id="mnews" type="button"><b>翻看經過</b><small>故事和雜事分開看</small></button><button id="mcx" type="button"><b>圖鑑</b><small>角色、殭屍、物品、料理做法</small></button><button id="mhelp" type="button"><b>怎麼玩</b><small>時間、遇襲、夥伴、目標</small></button><button id="mupd" type="button"><b>更新紀錄</b><small>歷次更新一覽</small></button></div><div id="fs"><b>文字大小</b><div class="seg"><button type="button" data-z="sm">小</button><button type="button" data-z="md">中</button><button type="button" data-z="lg">大</button></div></div><p class="mgh">存檔與更新</p><div class="three"><button id="msave" class="alt" type="button">複製存檔</button><button id="mfile" class="alt" type="button">下載存檔</button><button id="mver" class="alt" type="button">檢查更新</button></div><button id="mleave" class="mlv" type="button">回到首頁</button><p class="note" id="mkeep">進度會自動保留。能力和技能，點頭像就看得到。<span id="vtxt"></span></p><div class="stick"><button id="mclose" class="main" type="button">繼續玩</button></div></dialog>
+<dialog id="menu"><h2 id="mroom"></h2><section id="invite" hidden><div>把代碼傳給對方<strong id="roomcode"></strong></div><button id="invitebtn" class="main" type="button">邀請</button></section><div hidden><p id="mlife"></p><p id="mhum"></p><div id="mstat"></div><div id="mskill"></div></div><section id="mtime" aria-label="遊玩時間"></section><div class="mls"><button id="mcopy" type="button"><b>邀請對方</b><small>複製房間代碼</small></button><button id="mnews" type="button"><b>翻看經過</b><small>故事和雜事分開看</small></button><button id="mcx" type="button"><b>圖鑑</b><small>角色、殭屍、物品、料理做法</small></button><button id="mhelp" type="button"><b>怎麼玩</b><small>時間、遇襲、夥伴、目標</small></button><button id="mupd" type="button"><b>更新紀錄</b><small>歷次更新一覽</small></button></div><section id="mctrl" hidden><p class="mgh">接管模式</p><div class="mctrlb" id="mctrlb"></div></section><div id="fs"><b>文字大小</b><div class="seg"><button type="button" data-z="sm">小</button><button type="button" data-z="md">中</button><button type="button" data-z="lg">大</button></div></div><p class="mgh">存檔與更新</p><div class="three"><button id="msave" class="alt" type="button">複製存檔</button><button id="mfile" class="alt" type="button">下載存檔</button><button id="mver" class="alt" type="button">檢查更新</button></div><button id="mleave" class="mlv" type="button">回到首頁</button><p class="note" id="mkeep">進度會自動保留。能力和技能，點頭像就看得到。<span id="vtxt"></span></p><div class="stick"><button id="mclose" class="main" type="button">繼續玩</button></div></dialog>
 <dialog id="codex"><div class="cxh"><h2>圖鑑</h2><button id="cxx" class="alt" type="button">關閉</button></div><div id="cxt"><button type="button" data-k="man">角色</button><button type="button" data-k="zom">殭屍</button><button type="button" data-k="item">物品</button></div><div id="cxl"></div></dialog>
 <dialog id="end"><h2 id="endt"></h2><div id="epi"></div><p id="endp"></p><button id="endstay" class="main" type="button" hidden>留下來，繼續活下去</button><button id="endx" class="alt" type="button">先看看</button></dialog>
 <div id="hurt" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
-<script>window.__V="2026.12.28-2034";window.__N="備份加強：雙庫鏡像＋自動回復"</script>
+<script>window.__V="2026.12.28-2039";window.__N="接管模式搬進選單"</script>
 <script>
 /* ================= 即時守城 ================= 5 路、8 列；y 0 是巷口、8 是圍牆。純計算，不碰畫面，所以能用程式快轉測試 */
 const BT = (() => {
@@ -6576,19 +6582,28 @@ function drawDock() {
 }
 const evText = m => { const x = [...S.log].reverse().find(l => l.k === 'story' && l.p === m.id); return x ? x.t : ''; };
 function drawCtrl() {
-  const bar = $('ctrlbar'), m = me(), q = pal();
-  if (!S || S.solo || !m || !q) { bar.hidden = true; return; }
+  const bar = $('ctrlbar'), sec = $('mctrl'), mb = $('mctrlb'), m = me(), q = pal();
+  if (!S || S.solo || !m || !q) { bar.hidden = true; if (sec) sec.hidden = true; return; }
   const mine = (S.ctrl || {})[m.id] === q.id, theirs = canCtrl(), cur = opP();
-  if (!mine && !theirs) { bar.hidden = true; bar.textContent = ''; const b = el('button', '', `接管模式：把我的角色交給${q.name}`); b.type = 'button'; b.onclick = sendCtrl; bar.append(b); bar.hidden = false; return; }
-  bar.hidden = false; bar.textContent = '';
-  if (theirs) {
-    const b1 = el('button', cur.id === m.id ? 'on' : '', `操控：${m.name}（自己）`), b2 = el('button', cur.id === q.id ? 'on' : '', `操控：${q.name}`);
-    b1.type = b2.type = 'button';
-    b1.onclick = () => { opId = ''; draw(); };
-    b2.onclick = () => { opId = q.id; draw(); };
-    bar.append(b1, b2);
+  /* 選單裡的完整接管區塊：交出/收回/操控切換 */
+  if (sec && mb) {
+    sec.hidden = false; mb.textContent = '';
+    if (!mine && !theirs) { const b = el('button', '', `把我的角色交給${q.name}`); b.type = 'button'; b.onclick = sendCtrl; mb.append(b); }
+    if (theirs) {
+      const b1 = el('button', cur.id === m.id ? 'on' : '', `操控：${m.name}（自己）`), b2 = el('button', cur.id === q.id ? 'on' : '', `操控：${q.name}`);
+      b1.type = b2.type = 'button';
+      b1.onclick = () => { opId = ''; draw(); };
+      b2.onclick = () => { opId = q.id; draw(); };
+      mb.append(b1, b2);
+    }
+    if (mine) { const b = el('button', '', `${q.name}正在操控你的角色・點我收回`); b.type = 'button'; b.onclick = () => { opId = ''; sendCtrl(); }; mb.append(b); }
   }
-  if (mine) { const b = el('button', '', `${q.name}正在操控你的角色・點我收回`); b.type = 'button'; b.onclick = () => { opId = ''; sendCtrl(); }; bar.append(b); }
+  /* dock 上方只在接管生效中顯示精簡狀態，點開選單操作 */
+  bar.textContent = '';
+  if (!mine && !theirs) { bar.hidden = true; return; }
+  const b = el('button', '', theirs ? `操控：${cur.name}・點開選單切換` : `${q.name}正在操控你的角色・點開選單收回`);
+  b.type = 'button'; b.onclick = () => openMenu();
+  bar.append(b); bar.hidden = false;
 }
 function draw() {
   if (!S) return; const m = opP(), ph = S.phase, h = m ? m.hrs : 12;
@@ -6610,7 +6625,7 @@ let cx = 'man'; function codex() {
 
 /* ---------- 選單 ---------- */
 function openMenu() {
-  const m = me(); tmBox(); drawInvite(); $('mroom').textContent = S.solo ? '單人遊戲' : pal() ? `房間代碼 ${room}` : '邀請對方'; $('mlife').textContent = `死裡逃生還剩 ${S.lives} 次・打倒 ${S.stat.kill} 隻殭屍・稱號「${Game.title(S.day)}」・最高紀錄第 ${best()} 天${S.free ? '・長期生存' : ''}`; $('mhum').textContent = `人性：${Game.HUMW(S.hum || 0)}${S.P.b ? `　默契：${Game.SYNW[Game.synL(S)]}` : ''}`; $('mcopy').hidden = S.solo || !pal(); $('mroom').hidden = false; const k = $('mskill'); k.textContent = '';
+  drawCtrl(); const m = me(); tmBox(); drawInvite(); $('mroom').textContent = S.solo ? '單人遊戲' : pal() ? `房間代碼 ${room}` : '邀請對方'; $('mlife').textContent = `死裡逃生還剩 ${S.lives} 次・打倒 ${S.stat.kill} 隻殭屍・稱號「${Game.title(S.day)}」・最高紀錄第 ${best()} 天${S.free ? '・長期生存' : ''}`; $('mhum').textContent = `人性：${Game.HUMW(S.hum || 0)}${S.P.b ? `　默契：${Game.SYNW[Game.synL(S)]}` : ''}`; $('mcopy').hidden = S.solo || !pal(); $('mroom').hidden = false; const k = $('mskill'); k.textContent = '';
   if (m) for (const s in Game.SK) { const l = Game.rlv(m, s), r = el('div', 'sk'); r.append(el('span', '', Game.SK[s]), el('b', '', l + ' 級')); const i = el('i'), a = Game.XPT[l], b = Game.XPT[l + 1] || a; i.style.setProperty('--v', (b > a ? ((m.sk[s] || 0) - a) / (b - a) * 100 : 100) + '%'); r.append(i); k.append(r); } const z = $('mstat'); z.textContent = ''; if (m) bars(z, Game.JOB[m.job] || Game.JOB.rider); $('menu').showModal(); $('menu').scrollTop = 0;
 }
 function lobby() {
@@ -6642,7 +6657,7 @@ const openWx = () => { if (!S || !Game.WXI[S.wx]) return; const b = $('wxin'), I
 { const q = $('day').parentElement; q.setAttribute('role', 'button'); q.tabIndex = 0; q.onclick = openWx; q.onkeydown = e => { if (e.key === 'Enter') openWx(); }; $('wxc').onclick = () => $('wxd').close(); }
 $('invitebtn').onclick = invite; $('mcopy').onclick = invite; $('gear').onclick = openMenu; $('pal').onclick = () => { if (pal()) { $('pald').showModal(); drawPald(); $('pald').scrollTop = 0; } }; $('hint1').onclick = () => { const m = opP(); if (m && $('hint1').classList.contains('gl')) openBody(m.id, 'note'); else if (m && /狀態列/.test($('hint1').textContent)) openBody(m.id); }; $('mskill').onclick = () => { $('menu').close(); openBody(opP().id, 'skill'); }; $('qclose').onclick = () => $('qd').close(); $('qd').addEventListener('click', e => { if (e.target === $('qd')) $('qd').close(); }); $('bclose').onclick = () => $('bodyd').close(); $('me').onclick = () => { if (opP()) openBody(opP().id); }; $('nclose').onclick = () => $('newsd').close(); $('snews').onclick = openNews; $('mnews').onclick = () => { $('menu').close(); openNews(); };
 /* 更新紀錄：新版往陣列最前面加一筆 ["版號","標題",["條列",...]]，日期自動取版號前段；若版號比第一筆新，頁面會自動把 __N 補在最上面 */
-const CHANGELOG = [["2026.12.28-2034","備份加強",["存檔雙庫鏡像，遺失自動從備份庫回復","備份5份瘦身，每7天提醒匯出","寫入失敗自動瘦身並警告"]],["2026.12.28-2033","存檔防護",["存檔寫入失敗不再靜默：自動瘦身重試並警告","自動備份改3份降低空間占用"]],["2026.12.28-1544","黑屏修復",["巷口守城畫面全黑修好","接管操控時裝備/交換/提示對象修正","收回與重連身分修正"]],["2026.12.28-1505","接管下線",["交出角色後可關網頁下線，對方接手繼續，不卡夜晚推進"]],["2026.12.28-1435","接管模式",["雙人可把自己角色交給對方操控，對方切換兩個角色玩","隨時可收回；被接管者離線也能繼續","戰鬥整備確認一人按算兩邊"]],["2026.12.28-1349","卡關修復",["雙人夜晚兩人都選好卻卡住時，出現繼續按鈕","對方重連後自動推進，不再卡在等對方決定"]],["2026.12.28-1242","介面整理",["移除玩家說話選項"]],["2026.12.28-1240","動畫優化",["敵人多時移動更順，3倍速不再拖尾","低階手機卡頓自動減少特效","不影響戰鬥結果"]],["2026.12.28-1238","人會受傷了",["屠夫隔牆甩刀專打人，波間補血變重要","工業區廣播電台科學園區電子零件變多，精英也會掉","day45後敵人數量上限調降，成長不被吃掉"]],["2026.12.28-1230","資源平衡",["保護費後期封頂，不會付不起","血月獎勵抽數14降11，對應整備消耗","武器數值浮動±8%縮小到±4%","拆步槍可回收電子零件"]],["2026.12.28-1212","整備有感",["血月屍潮敵人品質提高，門和陷阱真的會損耗","波間整備修門補血價值提升","裝備成長對應難度，有成長守得更穩","雙人與普通夜壓力打折，不會突然暴斃"]],["2026.12.28-1156","搜刮節奏",["搜刮事件冷卻，連續中斷大幅減少","背包滿了地上物品可交換進包","夥伴搜刮可指定找食物材料醫療，避開你搜過的地點","搜空地點遇襲減半，危險標籤數字化"]],["2026.12.28-1151","試玩修正",["血月/屍潮數量保底，波數分滿，預報與實際一致","整備修門只修大門前門，價格調整","夥伴頁加菜按鈕唯一，補血門檻防浪費","搜刮中斷給部分收穫，自動佈置材料不足不扣時間"]],["2026.12.28-1145","波次整備",["夜襲2波、屍潮3波、血月4波，清完一波進整備：補血治療維修換位，按開始下一波才進","整備不吃天亮時間","裝備成長綁基地：工作台3級精煉與陷阱4級、醫療角補血加強、圍牆5級、大門4級","夥伴可幫補血，回復量明寫，與治傷勢分開"]],["2026.12.28-1138","守城玩法包",["敵人一波一波來，波間喘息8秒，提示下一波倒數","陷阱相鄰協同：火溝引燃汽油桶、玻璃導電、拒馬後尖刺反傷加倍","汽油桶可手動引爆，指令切換冷卻6秒，絕招時機提示","防線頁自動佈置、全部升級、兩組佈置預設","每30擊殺多一次獎勵"]],["2026.12.28-1117","建議包",["搶修的人倒下自動有人接手，被貼近會還手","職業守夜加成套進即時守城：店員命中、軍人遠程、肉攤刀斧、消防員滅火","66位夥伴討厭的工作全部對齊，派工意願真的受影響","託管花掉的材料結算明寫；狙擊沒遠程武器不浪費冷卻"]],["2026.12.28-1113","加壓品質化",["準備越好，來的精英和特殊殭屍越多，數量不再灌爆","預報含加壓估計，誤差從125%降到約1%","第15天難度斷崖消除，平滑上升","精英掉落每夜封頂，不再一夜上百份材料","開戰前推演拿掉，進戰鬥不再凍結"]],["2026.12.28-0932","必修修復包",["汽油桶爆了不再復活、被打爛的陷阱正確消失","強盜夜不再被加敵灌水，預報幾人就來幾人","趕人事件趕對人，不再當機","信任不能再靠穿脫裝備無限刷","存檔缺欄位自動補齊，壞存檔有提示不卡死","雙人結算斷線不再重打不同結局，指令會重送","弓手切換按鈕修好，搜空的地點真的搜不到東西"]],["2026.12.28-0841","守城小修＋搜刮資訊",["誘餌電網救回，指令有感，結算MVP","3倍速，預報組成提示","搜刮遇襲率預估、剩量時間預算、滿包警告","修更新紀錄當機與版號誤報"]],["2026.12.28-0426","介面整理",["戰鬥加天亮倒數進度條","點陷阱顯示效果說明，玻璃毯汽油桶加小標籤","大字體真的放大戰鬥防線","日誌區可展開"]],["2026.12.28-0414","守城改單一大門",["後門和窗戶封死，敵人全部從左邊穿四格深的前院進來","舊後院陷阱自動搬到前院，不會消失","佈防集中一面，門前縱深拉開"]],
+const CHANGELOG = [["2026.12.28-2039","接管搬家",["接管模式入口移到選單，主畫面只留精簡狀態"]],["2026.12.28-2034","備份加強",["存檔雙庫鏡像，遺失自動從備份庫回復","備份5份瘦身，每7天提醒匯出","寫入失敗自動瘦身並警告"]],["2026.12.28-2033","存檔防護",["存檔寫入失敗不再靜默：自動瘦身重試並警告","自動備份改3份降低空間占用"]],["2026.12.28-1544","黑屏修復",["巷口守城畫面全黑修好","接管操控時裝備/交換/提示對象修正","收回與重連身分修正"]],["2026.12.28-1505","接管下線",["交出角色後可關網頁下線，對方接手繼續，不卡夜晚推進"]],["2026.12.28-1435","接管模式",["雙人可把自己角色交給對方操控，對方切換兩個角色玩","隨時可收回；被接管者離線也能繼續","戰鬥整備確認一人按算兩邊"]],["2026.12.28-1349","卡關修復",["雙人夜晚兩人都選好卻卡住時，出現繼續按鈕","對方重連後自動推進，不再卡在等對方決定"]],["2026.12.28-1242","介面整理",["移除玩家說話選項"]],["2026.12.28-1240","動畫優化",["敵人多時移動更順，3倍速不再拖尾","低階手機卡頓自動減少特效","不影響戰鬥結果"]],["2026.12.28-1238","人會受傷了",["屠夫隔牆甩刀專打人，波間補血變重要","工業區廣播電台科學園區電子零件變多，精英也會掉","day45後敵人數量上限調降，成長不被吃掉"]],["2026.12.28-1230","資源平衡",["保護費後期封頂，不會付不起","血月獎勵抽數14降11，對應整備消耗","武器數值浮動±8%縮小到±4%","拆步槍可回收電子零件"]],["2026.12.28-1212","整備有感",["血月屍潮敵人品質提高，門和陷阱真的會損耗","波間整備修門補血價值提升","裝備成長對應難度，有成長守得更穩","雙人與普通夜壓力打折，不會突然暴斃"]],["2026.12.28-1156","搜刮節奏",["搜刮事件冷卻，連續中斷大幅減少","背包滿了地上物品可交換進包","夥伴搜刮可指定找食物材料醫療，避開你搜過的地點","搜空地點遇襲減半，危險標籤數字化"]],["2026.12.28-1151","試玩修正",["血月/屍潮數量保底，波數分滿，預報與實際一致","整備修門只修大門前門，價格調整","夥伴頁加菜按鈕唯一，補血門檻防浪費","搜刮中斷給部分收穫，自動佈置材料不足不扣時間"]],["2026.12.28-1145","波次整備",["夜襲2波、屍潮3波、血月4波，清完一波進整備：補血治療維修換位，按開始下一波才進","整備不吃天亮時間","裝備成長綁基地：工作台3級精煉與陷阱4級、醫療角補血加強、圍牆5級、大門4級","夥伴可幫補血，回復量明寫，與治傷勢分開"]],["2026.12.28-1138","守城玩法包",["敵人一波一波來，波間喘息8秒，提示下一波倒數","陷阱相鄰協同：火溝引燃汽油桶、玻璃導電、拒馬後尖刺反傷加倍","汽油桶可手動引爆，指令切換冷卻6秒，絕招時機提示","防線頁自動佈置、全部升級、兩組佈置預設","每30擊殺多一次獎勵"]],["2026.12.28-1117","建議包",["搶修的人倒下自動有人接手，被貼近會還手","職業守夜加成套進即時守城：店員命中、軍人遠程、肉攤刀斧、消防員滅火","66位夥伴討厭的工作全部對齊，派工意願真的受影響","託管花掉的材料結算明寫；狙擊沒遠程武器不浪費冷卻"]],["2026.12.28-1113","加壓品質化",["準備越好，來的精英和特殊殭屍越多，數量不再灌爆","預報含加壓估計，誤差從125%降到約1%","第15天難度斷崖消除，平滑上升","精英掉落每夜封頂，不再一夜上百份材料","開戰前推演拿掉，進戰鬥不再凍結"]],["2026.12.28-0932","必修修復包",["汽油桶爆了不再復活、被打爛的陷阱正確消失","強盜夜不再被加敵灌水，預報幾人就來幾人","趕人事件趕對人，不再當機","信任不能再靠穿脫裝備無限刷","存檔缺欄位自動補齊，壞存檔有提示不卡死","雙人結算斷線不再重打不同結局，指令會重送","弓手切換按鈕修好，搜空的地點真的搜不到東西"]],["2026.12.28-0841","守城小修＋搜刮資訊",["誘餌電網救回，指令有感，結算MVP","3倍速，預報組成提示","搜刮遇襲率預估、剩量時間預算、滿包警告","修更新紀錄當機與版號誤報"]],["2026.12.28-0426","介面整理",["戰鬥加天亮倒數進度條","點陷阱顯示效果說明，玻璃毯汽油桶加小標籤","大字體真的放大戰鬥防線","日誌區可展開"]],["2026.12.28-0414","守城改單一大門",["後門和窗戶封死，敵人全部從左邊穿四格深的前院進來","舊後院陷阱自動搬到前院，不會消失","佈防集中一面，門前縱深拉開"]],
 ["2026.12.28-0330","廢鐵木板加強＋介面整理＋守軍名牌",["廢鐵、木板產出加強：搜到一次拿比較多，五金行、物流倉庫更好找","夥伴搜刮和夜襲獎勵也偏向材料，30 天材料收入約 +40%","食物和水顯示約幾天份（算入夥伴），快不夠會變色提醒","選單加「怎麼玩」和「更新紀錄」，更新說明改條列","命令按鈕放大、啟用整顆變色；白天顯示今晚遇襲率","守軍加名牌血條，搶修有扳手標記、集火有準星標記"]],
 ["2026.12.28-0318","掉落與裝備調整",["守夜一人一把弓各算傷害，不再全隊共用最好那把弩","鋒利／輕巧詞綴守夜生效；精英殭屍會掉材料","箭不再掉落，改掉釘子；舊箭存量自動轉木板","打輸強盜繳獲減半，頭目打輸不掉好武器","武器升級改 2 把同品質；製作耐久全滿，工作台 2 產物至少綠色品質","強盜掉槍率下修，子彈補償增加"]],
 ["2026.12.28-0258","前期難度下修",["前 10 天是教學期：敵人數量和血量下調，準備得越好不再被加倍懲罰","特殊殭屍慢慢出現，精英殭屍第 9 天後才來","強盜槍手第 8 天、盾牌兵第 14 天、炸彈兵第 16 天才出現","修掉強盜夜結算可能當機的 bug"]],
